@@ -2,67 +2,108 @@
 
 *Learned Adaptive Responsibility Sharing for Reciprocal Velocity Obstacles*
 
-Cuatro robots diferenciales cruzan una arena sin comunicarse entre sí. Una política de aprendizaje por refuerzo, ejecutada a
-bordo de cada robot, decide quién cede el paso según una prioridad privada.
+Four differential-drive robots cross an arena without communicating with each other. A reinforcement-learning policy, running
+on board each robot, decides how much of each avoidance manoeuvre the robot takes on, given a private priority.
 
-Proyecto integrador de Sistemas Multi-Robóticos, Tecnológico de Monterrey, 2026. Autor: Emiliano Rafael Renteria Flores.
+Integrative project, Multi-Robot Systems, Tecnológico de Monterrey, 2026. Author: Emiliano Rafael Renteria Flores.
 
-## Problema
+![Final physical series replayed from OptiTrack](media/arena_final_series.gif)
 
-Cada robot SWAN conoce sólo su LIDAR, su odometría, su meta y su prioridad σ ∈ [0, 1]. Ningún robot recibe datos de otro, ni
-directamente ni a través de la laptop. Cuando dos trayectorias se cruzan, debe pasar primero el de mayor σ, sin contacto y sin
-interbloqueo, en una arena de 3.94 m.
+*Final physical series, 11 Dec 2026: one run per planner in the same scenario, replayed from OptiTrack at 4× speed. Each
+robot crosses to the opposite corner; colour is its priority σ.*
 
-## Método
+## Problem
 
-1. **Planificador nominal N13.** Convierte las pistas del LIDAR en restricciones de velocidad tipo ORCA, resuelve el programa
-   lineal de RVO2 y traduce el resultado a un mando no holónomo.
-2. **Política MAPPO con red recurrente.** Ajusta α, la parte de la evasión que asume cada robot, a partir de σ y de lo que
-   percibe. V14 la entrena sobre N13; V15 la entrena con las capas de despliegue dentro del entorno y aprende el derecho de paso
-   sin regla a mano.
-3. **Capas de despliegue.** Escudo de seguridad, desbloqueo y llegada por pose estimada.
-4. **Ejecución a bordo.** Todo el lazo corre en la Jetson Nano de cada robot, con localización por mapa de la arena e ICP. La
-   laptop envía inicio, meta y arranque, y mide con OptiTrack.
+The robots are four Manchester Robotics differential-drive platforms ([manchester-robotics.com](https://manchester-robotics.com)),
+each with a Jetson Nano 2GB and an RPLIDAR A1. Each robot knows only its LIDAR scan, its odometry, its goal and its priority
+σ ∈ [0, 1]. No robot receives data from another, directly or through the laptop. When two paths cross, the robot with the
+higher σ should pass first, without contact and without deadlock, in a 3.94 m arena.
 
-```
-laptop ──SSH──> Jetson Nano (contenedor ROS 2 Humble)
-   │              relevo ── controlador: percepción → N13 → política → escudo → mando
-   │              micro-ROS ── ESP32: PI por rueda, odometría        RPLIDAR A1
-   └── OptiTrack: posición inicial y medición
-```
+## Method
 
-## Resultados
+1. **Nominal planner N13.** Turns LIDAR tracks into ORCA velocity constraints, solves the RVO2 linear program and maps the
+   result to a nonholonomic command.
+2. **MAPPO policy with a recurrent network.** Adjusts α, the share of each avoidance the robot takes on, from σ and what it
+   perceives. V14 trains it on top of N13. V15 trains it with the deployment layers inside the environment and learns the
+   right of way without a hand-written rule.
+3. **Deployment layers.** Safety shield, deadlock release and arrival by estimated pose.
+4. **On-board execution.** The whole loop runs on each robot's Jetson Nano; the laptop only starts the runs and measures.
 
-Los confirmatorios en simulación se prerregistraron en `theory_sim/LAB_NOTEBOOK.md` antes de correrse; una hipótesis pasa
-sólo si pasa en los dos bancos de semillas. Las series físicas son descriptivas.
+![V15 in simulation](media/sim_v15.gif)
 
-| estudio | resultado | fuente |
+*One V15 episode in simulation with six robots (seed 149 000 101), 4× speed.*
+
+## Methodology: from the arena to the policy
+
+**Measurement.** The arena is a 3.94 m square with boxes along the walls and boards across the corners. An OptiTrack system
+(Motive, NatNet 4.2, about 124 Hz) tracks one rigid body per robot. A single client on the laptop
+(`theory_sim/despliegue_v14/ot_difusor.py`) records the stream and relays poses to the robots. OptiTrack is not part of the
+control loop. All physical metrics are computed afterwards from the OptiTrack record: arrival (robot within 0.25 m of its
+goal), robot–robot contact (distance between footprints) and arrival time.
+
+**Localization.** The first deployment used `slam_toolbox` on each robot. On 11 Nov its pose jumped 1.0–1.5 m and robots
+stopped up to 1.6 m from their goals ([§74](theory_sim/LAB_NOTEBOOK.md#s74)). A localizer that fits the four walls replaced it
+([§75](theory_sim/LAB_NOTEBOOK.md#s75)), but the real arena is not a rectangle. The deployed version matches each scan against
+a fixed point map of the arena with 2D ICP and corrects the odometry with the result. The map is built once from stationary
+scans taken at known OptiTrack poses. OptiTrack gives the initial pose and a rescue pose that the robot uses only after more
+than 1 s without an accepted correction; every use is logged. On board, the pose stayed within 3–8 cm of OptiTrack
+([§97](theory_sim/LAB_NOTEBOOK.md#s97)).
+
+**Deployment framework.** Each Jetson runs a micro-ROS agent connected to the motor board (`/odom`, `/cmd_vel`), the
+`swan-lidar` service (`/scan`), and a ROS 2 Humble container with two processes: a relay between ROS 2 and TCP, which sends a
+zero command when data is older than 0.25 s, and the controller at 10 Hz. Before each series the laptop syncs the package over
+SSH; the controller does not start unless the sha256 of its code and policy match the frozen manifest. The laptop then sends
+each robot its start pose, goal, σ and a start signal. DDS is blocked on the WiFi interface: otherwise ROS 2 on one robot
+discovers the others, which breaks the no-communication rule and, as measured on 10 Dec, saturates the WiFi (0.3–1.4 s
+latency).
+
+**What the policy sees and does.** Every 0.1 s the controller builds the same observation as the simulator; a parity test
+replays simulated episodes through the deployed code and compares the commands tick by tick. The observation holds:
+
+- the LIDAR scan in 36 sectors, current and previous;
+- up to three neighbour tracks extracted from the scan: relative position, velocity, age, and time and distance of closest
+  approach;
+- distance and bearing to the goal, measured velocity, last commands and N13's nominal command;
+- the robot's own σ. It never sees another robot's σ.
+
+The policy outputs two numbers: a correction to α, which N13 uses in its linear program, and a yield factor that scales the
+robot's cruise speed down to 0.3. Both are rate-limited. The shield checks the resulting command against the LIDAR before it
+reaches the wheels.
+
+**Evaluation.** Every simulation study was pre-registered in [`theory_sim/LAB_NOTEBOOK.md`](theory_sim/LAB_NOTEBOOK.md) before
+it ran; a hypothesis passes only if it passes on two seed banks. Physical series follow a frozen protocol with the planners
+interleaved. A run counts only if all robots armed within 3 s, every hash matched and all on-board logs are complete. Physical
+results are descriptive.
+
+## Results
+
+| study | result | source |
 |---|---|---|
-| V14, simulación (bancos 137 M y 138 M) | V14-M baja el costo J_σ a 0.64 del nominal sin más contactos. V14-α no llega a la reducción exigida (0.97 > 0.95). En ninguno la prioridad ordena las llegadas | §73 |
-| V14 a bordo, arena 19–20 nov | 8 configuraciones, 32/32 llegadas; error final 0.09–0.13 m | §102 |
-| V15, simulación (bancos 143 M y 144 M) | V15-α con prioridad aprendida pasa todas las hipótesis: P_ok 0.548 frente a 0.489 y 0.507 de la regla a mano, 4 % más rápida, contactos 0.28 % | §121 |
-| V15 en la arena, 27 nov | 5 corridas válidas, todos los robots llegan, 0 contactos. P_ok 0.43, por debajo del criterio físico de 0.65 | §126 |
-| Comparación en simulación (149 M), cada método en su marco nativo | V15 supera en éxito a NH-ORCA, DD-AVOCADO y BB-PSO + RVO por 3.5, 5.0 y 3.4 pp. La ventaja se concentra en el intercambio simétrico de 4 robots | §133 |
-| Atribución (149 M, marco neutro) | V15 frente a N13 sin RL: −0.4 pp de éxito [−2.5, +1.6] y +10.8 pp de P_ok | `REPORTE_B12_149.md` |
-| Serie física final, 11 dic | Los comparadores corren ajustados y con escudo neutro, porque sin él fallan la compuerta de seguridad. Robots que llegan a ≤ 0.25 m de su meta: V15 19/20, NH-ORCA 23/24, DD-AVOCADO 15/16, BB-PSO 18/20. Mediana de llegada 38.5, 67.8, 41.4 y 46.5 s. 0 contactos | `metricas.json` |
+| V14, simulation (banks 137 M and 138 M) | V14-M lowers the priority-weighted cost J_σ to 0.64 of the nominal planner with no more contacts. V14-α misses the required reduction (0.97 > 0.95). In neither does priority order the arrivals | [§73](theory_sim/LAB_NOTEBOOK.md#s73) |
+| V14 on board, arena 19–20 Nov | 8 configurations, 32/32 arrivals, final error 0.09–0.13 m | [§102](theory_sim/LAB_NOTEBOOK.md#s102) |
+| V15, simulation (banks 143 M and 144 M) | V15-α with learned priority passes every hypothesis: P_ok 0.548, against 0.489 and 0.507 for the hand rule; 4 % faster; contact rate 0.28 % | [§121](theory_sim/LAB_NOTEBOOK.md#s121) |
+| V15 in the arena, 27 Nov | 5 valid runs, every robot arrives, 0 contacts. P_ok 0.43, below the physical criterion of 0.65 | [§126](theory_sim/LAB_NOTEBOOK.md#s126) |
+| Comparison in simulation (149 M), each method in its native frame | V15 beats NH-ORCA, DD-AVOCADO and BB-PSO + RVO in success by 3.5, 5.0 and 3.4 pp. The advantage comes from the symmetric 4-robot swap | [§133](theory_sim/LAB_NOTEBOOK.md#s133) |
+| Attribution (149 M, neutral frame) | V15 against N13 without RL: −0.4 pp success [−2.5, +1.6] and +10.8 pp P_ok | [`REPORTE_B12_149.md`](theory_sim/despliegue_marco/REPORTE_B12_149.md) |
+| Final physical series, 11 Dec | Comparators run tuned and behind the neutral shield; without it they fail the safety gate. Robots ending within 0.25 m of their goal: V15 19/20, NH-ORCA 23/24, DD-AVOCADO 15/16, BB-PSO 18/20. Median arrival 38.5, 67.8, 41.4 and 46.5 s. 0 contacts | [`metricas.json`](theory_sim/despliegue_marco3/resultados/fisico_m3/sesion_20261211/metricas.json) |
 
-P_ok es la fracción de conflictos en que pasa primero el robot de mayor prioridad. La fila de atribución es la lectura central:
-la ventaja en éxito proviene del planificador N13; lo que aporta el aprendizaje es el orden de paso. En la arena, con 4 a 6
-corridas por método, los cuatro llegan casi siempre y ninguno choca; la serie no tiene potencia para ordenarlos.
+P_ok is the fraction of conflicts in which the higher-priority robot passes first. The attribution row is the central
+reading: the gain in success comes from the N13 planner; what learning adds is the order of passage. In the arena, with 4 to 6
+runs per method, all four planners almost always arrive and none collides; the series has no power to rank them.
 
-## Contenido
+## Repository
 
-| carpeta | contenido |
+| folder | contents |
 |---|---|
-| [`theory_sim/`](theory_sim/) | modelos V14 y V15, métodos comparados, localización, paquetes de despliegue, resultados y cuaderno de hallazgos |
-| [`Hackerboard Firmware/`](Hackerboard%20Firmware/) | firmware del ESP32, servicios de la Jetson, driver del LIDAR, red de pruebas y flasheo |
-| [`Observer_GUI/optitrack/`](Observer_GUI/optitrack/) | cliente NatNet para OptiTrack Motive |
-| [`docs/`](docs/) | datos omitidos del repositorio |
+| [`theory_sim/`](theory_sim/) | V14 and V15 models, comparison methods, localization, deployment packages, results and lab notebook |
+| [`robot/`](robot/) | software on the robot: Jetson services and container, LIDAR driver, network and DDS isolation |
+| [`Observer_GUI/optitrack/`](Observer_GUI/optitrack/) | NatNet client for OptiTrack Motive |
+| [`media/`](media/) | the animations above |
 
-Los nombres de carpeta son los que corrieron en los robots: varios scripts calculan rutas relativas y los manifiestos
-verifican cada archivo por sha256.
+Folder names are the ones that ran on the robots: several scripts compute relative paths, and the manifests check every file
+by path and sha256. Reports, guides and the lab notebook are in Spanish, as they were written during the project.
 
-## Uso
+## Usage
 
 ```bash
 cd theory_sim
@@ -70,17 +111,14 @@ python3.12 -m venv .venv-rl && .venv-rl/bin/pip install -r requirements-rl.lock.
 for t in v15/tests v14r/tests arena_loc/pruebas comparadores/pruebas despliegue_marco/pruebas; do .venv-rl/bin/python -m pytest -q $t; done
 ```
 
-Cada suite corre en su propio proceso: las de `v15` fijan `V13B_PERFIL=v15` y esa variable rompe las de `v14r` si comparten proceso.
+Each suite runs in its own process: the `v15` tests set `V13B_PERFIL=v15`, which breaks the `v14r` tests if they share a
+process. Training, confirmatory and deployment commands are in [`theory_sim/README.md`](theory_sim/README.md).
 
-Los comandos de entrenamiento, confirmatorios y despliegue están en [`theory_sim/README.md`](theory_sim/README.md).
+## Data not included
 
-## Licencia
+The raw arena logs (3.2 GB), large simulation outputs and the robots' Docker image are not in the repository. None is needed
+to run the controllers or the tests; the per-session metrics derived from them are included.
 
-MIT (`LICENSE`). Las piezas tomadas de RVO2, AVOCADO, esptool y pySerial conservan su licencia; ver
-[`THIRD_PARTY.md`](THIRD_PARTY.md).
+## License
 
-## Datos omitidos
-
-Los registros crudos de la arena (3.2 GB), las salidas grandes de simulación y la imagen Docker de los robots no están en el
-repositorio. [`docs/DATOS_OMITIDOS.md`](docs/DATOS_OMITIDOS.md) los lista con tamaño y sha256. Ninguno es necesario para
-correr los controladores.
+MIT ([`LICENSE`](LICENSE)). Code taken from RVO2 and AVOCADO keeps its license; see [`THIRD_PARTY.md`](THIRD_PARTY.md).
