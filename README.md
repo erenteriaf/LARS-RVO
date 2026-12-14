@@ -33,16 +33,16 @@ laptop ──SSH──> Jetson Nano (contenedor ROS 2 Humble)
 
 ## Resultados
 
-Los confirmatorios en simulación se prerregistraron en `theory_sim/project_findings.md` antes de correrse; una hipótesis pasa
+Los confirmatorios en simulación se prerregistraron en `theory_sim/LAB_NOTEBOOK.md` antes de correrse; una hipótesis pasa
 sólo si pasa en los dos bancos de semillas. Las series físicas son descriptivas.
 
 | estudio | resultado | fuente |
 |---|---|---|
-| V14, simulación (bancos 137 M y 138 M) | V14-M baja el costo J_σ a 0.64 del nominal sin más contactos. V14-α no llega a la reducción exigida (0.97 > 0.95). En ninguno la prioridad ordena las llegadas | §AAAAAA-73 |
-| V14 a bordo, arena 19–20 nov | 8 configuraciones, 32/32 llegadas; error final 0.09–0.13 m | §AAAAAA-102 |
-| V15, simulación (bancos 143 M y 144 M) | V15-α con prioridad aprendida pasa todas las hipótesis: P_ok 0.548 frente a 0.489 y 0.507 de la regla a mano, 4 % más rápida, contactos 0.28 % | §AAAAAA-121 |
-| V15 en la arena, 27 nov | 5 corridas válidas, todos los robots llegan, 0 contactos. P_ok 0.43, por debajo del criterio físico de 0.65 | §AAAAAA-126 |
-| Comparación en simulación (149 M), cada método en su marco nativo | V15 supera en éxito a NH-ORCA, DD-AVOCADO y BB-PSO + RVO por 3.5, 5.0 y 3.4 pp. La ventaja se concentra en el intercambio simétrico de 4 robots | §AAAAAA-133 |
+| V14, simulación (bancos 137 M y 138 M) | V14-M baja el costo J_σ a 0.64 del nominal sin más contactos. V14-α no llega a la reducción exigida (0.97 > 0.95). En ninguno la prioridad ordena las llegadas | §73 |
+| V14 a bordo, arena 19–20 nov | 8 configuraciones, 32/32 llegadas; error final 0.09–0.13 m | §102 |
+| V15, simulación (bancos 143 M y 144 M) | V15-α con prioridad aprendida pasa todas las hipótesis: P_ok 0.548 frente a 0.489 y 0.507 de la regla a mano, 4 % más rápida, contactos 0.28 % | §121 |
+| V15 en la arena, 27 nov | 5 corridas válidas, todos los robots llegan, 0 contactos. P_ok 0.43, por debajo del criterio físico de 0.65 | §126 |
+| Comparación en simulación (149 M), cada método en su marco nativo | V15 supera en éxito a NH-ORCA, DD-AVOCADO y BB-PSO + RVO por 3.5, 5.0 y 3.4 pp. La ventaja se concentra en el intercambio simétrico de 4 robots | §133 |
 | Atribución (149 M, marco neutro) | V15 frente a N13 sin RL: −0.4 pp de éxito [−2.5, +1.6] y +10.8 pp de P_ok | `REPORTE_B12_149.md` |
 | Serie física final, 11 dic | Los comparadores corren ajustados y con escudo neutro, porque sin él fallan la compuerta de seguridad. Robots que llegan a ≤ 0.25 m de su meta: V15 19/20, NH-ORCA 23/24, DD-AVOCADO 15/16, BB-PSO 18/20. Mediana de llegada 38.5, 67.8, 41.4 y 46.5 s. 0 contactos | `metricas.json` |
 

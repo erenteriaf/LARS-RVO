@@ -3,7 +3,7 @@
 > Este reporte se escribió antes de la serie física final del 11 dic. El resultado de esa serie está en
 > `resultados/fisico_m3/sesion_20261211/metricas.json` y en el README de la raíz del repositorio.
 
-Emiliano Rafael Renteria Flores — 2026-12-11. Prerregistro: `project_findings.md` §AAAAAA-133. Todo el análisis es fuera de línea.
+Emiliano Rafael Renteria Flores — 2026-12-11. Prerregistro: `LAB_NOTEBOOK.md` §133. Todo el análisis es fuera de línea.
 
 ## 1. En pocas palabras
 

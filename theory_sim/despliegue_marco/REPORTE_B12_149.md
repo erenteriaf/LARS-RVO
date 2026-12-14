@@ -1,6 +1,6 @@
 # Paquete 2: comparadores adaptados a la plataforma (B-P / B-A), banco 149 M
 
-Prerregistro: `project_findings.md` §AAAAAA-130 + enmienda 1 (A1–A13), escrito antes de correr. Las configuraciones ajustadas y los
+Prerregistro: `LAB_NOTEBOOK.md` §130 + enmienda 1 (A1–A13), escrito antes de correr. Las configuraciones ajustadas y los
 hashes de los tres scripts se congelaron antes de tocar 149 M. Evaluación única en 149 M (reserva, nunca usada):
 - 17 brazos × 2000 episodios pareados, marco MN;
 - 0 episodios con error en todos los brazos;

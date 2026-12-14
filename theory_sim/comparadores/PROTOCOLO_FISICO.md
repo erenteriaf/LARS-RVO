@@ -1,9 +1,9 @@
 # Protocolo físico — comparación V14 (RL) vs métodos NO-RL puros, martes 2026-11-24
 
-Estado: **CONGELADO v4.1 (2026-11-23 ~05:15)**, tras tres rondas de auditoría cruzada (auditor Opus ↔ Claude, findings §AAAAAA-110 «Auditoría
-cruzada de los comparadores») y con los resultados de D5′ (§AAAAAA-112). Se congela al registrarlo en `project_findings.md`
-(§AAAAAA-113) ANTES de la primera corrida; cualquier cambio posterior se registra como desviación con hora y motivo.
-(Nota: hay dos secciones §AAAAAA-110 en los findings; la de comparadores es «Auditoría cruzada…», la otra es de V15.)
+Estado: **CONGELADO v4.1 (2026-11-23 ~05:15)**, tras tres rondas de auditoría cruzada (auditor Opus ↔ Claude, findings §110 «Auditoría
+cruzada de los comparadores») y con los resultados de D5′ (§112). Se congela al registrarlo en `LAB_NOTEBOOK.md`
+(§113) ANTES de la primera corrida; cualquier cambio posterior se registra como desviación con hora y motivo.
+(Nota: hay dos secciones §110 en los findings; la de comparadores es «Auditoría cruzada…», la otra es de V15.)
 
 ## 1. Pregunta
 
@@ -36,7 +36,7 @@ BB-PSO voraz (base del artículo del profesor) NO entra en la comparación princ
 
 **Lo que NO es común (declarado; es parte de cada método o de su historia de ajuste):**
 - **Seguridad y control:** V14 tiene escudo E13, cuantización, pendiente de mando, rodeo y desbloqueo. Los comparadores no tienen nada de eso (decisión del usuario: «métodos puros… si colisionan so be it»).
-- **Ajuste:** **la configuración de V14 se eligió en ESTE mismo escenario y en ESTA arena** (unas 30 corridas físicas del Intercambio diagonal ×4 con σ distintas, más los parches C3, C5, escape, rodeo estático, parar en llegada, d_encuentro y r 0.18). Los comparadores se ajustaron sólo en simulación: 36 evaluaciones de BO para ORCA y AVOCADO, y una rejilla por etapas para BB-PSO, en el banco `mezcla` (§AAAAAA-93/94/110).
+- **Ajuste:** **la configuración de V14 se eligió en ESTE mismo escenario y en ESTA arena** (unas 30 corridas físicas del Intercambio diagonal ×4 con σ distintas, más los parches C3, C5, escape, rodeo estático, parar en llegada, d_encuentro y r 0.18). Los comparadores se ajustaron sólo en simulación: 36 evaluaciones de BO para ORCA y AVOCADO, y una rejilla por etapas para BB-PSO, en el banco `mezcla` (§93/94/110).
 - **Radios:**
   - Los comparadores usan R_B = 0.2301 m. Es el disco que circunscribe el CAD (vértice más lejano 0.224 + 0.01): el «r» fiel de los artículos, que les da seguridad y les quita vivacidad.
   - V14 usa un radio de protección entre robots de 0.18 m, por debajo de su propio disco circunscrito: le da agilidad y le resta margen.
@@ -68,7 +68,7 @@ Diseño:
 **Escenario B (opcional, sólo si sobran ≥ 45 min tras los 4 bloques):**
 - Es un escenario que NO se usó para configurar V14: 2 robots frontales que intercambian lado (y = 0, x = ±1.1) y 2 robots estacionados apagados en (0, ±0.6).
 - 1 corrida por brazo, en orden aleatorio con `default_rng(20261125)`. Los robots apagados se pasan al análisis con `--cuerpos-extra`
-  para medir contactos con su huella (sólo dejan ver la cabeza del LIDAR a los demás, §AAAAAA-104).
+  para medir contactos con su huella (sólo dejan ver la cabeza del LIDAR a los demás, §104).
 - Se reporta aparte, marcado como «no usado para ajustar ningún brazo».
 
 ## 4. Antes de empezar (verificación, sin mover robots salvo lo indicado)
@@ -120,7 +120,7 @@ Antes de cada corrida de V14 se revisa en el evento `arranque` del registro del 
 - **Otras:**
   - recorrido/recta y giro total (°);
   - **inversiones del ω enviado** por minuto (|ω| ≥ 0.2 con signo contrario al último giro ≥ 0.2 de hace < 3 s, definición de
-    §AAAAAA-106); se reporta también sin ventana (la de `metricas_corrida.py`, cualquier cambio de signo);
+    §106); se reporta también sin ventana (la de `metricas_corrida.py`, cualquier cambio de signo);
   - recorrido y giro con OptiTrack submuestreado a 10 Hz (a 124 Hz el ruido del rumbo infla el giro);
   - fracción parado;
   - tiempo de cómputo por tick a bordo y periodo efectivo;
@@ -147,7 +147,7 @@ Antes de cada corrida de V14 se revisa en el evento `arranque` del registro del 
 
 **Qué más se incluye:**
 - TODAS las corridas, más las inválidas por §9 en una tabla aparte.
-- La tabla simulación ↔ físico por brazo (§AAAAAA-94/112). Línea base en simulación (200 episodios del banco de comparación
+- La tabla simulación ↔ físico por brazo (§94/112). Línea base en simulación (200 episodios del banco de comparación
   130 980 000, `mezcla`; NO es este escenario físico):
 
   | brazo | éxito | episodios con contacto | inversiones/min |
@@ -169,7 +169,7 @@ configuración), no a la política de RL sola. Con 4 corridas por brazo el anál
 
 ## 8. V15
 
-Si V15 termina y PASA su confirmatorio (§AAAAAA-109) antes de la sesión, se añade como brazo V15-α (y V15-M si existe):
+Si V15 termina y PASA su confirmatorio (§109) antes de la sesión, se añade como brazo V15-α (y V15-M si existe):
 - Son 4 corridas intercaladas en los mismos 4 bloques. Su posición se sortea con `default_rng(20261126)` al añadirlo y se registra antes de correr.
 - Comando: `.venv-rl/bin/python despliegue_v15/lanzar_abordo_v15.py --tag <tag> --modo alfa|mov --variante aprendida --plan
   comparadores/plan_comparacion_<sentido>.json --duracion 90` (antes, `bash despliegue_v15/sincronizar_v15.sh rN`). Variante
@@ -208,16 +208,16 @@ Si V15 termina y PASA su confirmatorio (§AAAAAA-109) antes de la sesión, se a�
 **BB-PSO:**
 - D1–D7 (`metodos/bbpso.py`).
 - D8, envoltura NH-ORCA (aprobada por el usuario). El giro en el sitio que produce es interacción de la envoltura con el optimizador estocástico, no del BB-PSO holónomo.
-- Cota por componente (reproduce sus tablas 10/10, §AAAAAA-91).
-- **D5′: O = vecinos móviles.** Las pistas quietas (cajas, fantasmas, robots detenidos) y las paredes sólo entran como VO en el RAV. D5 original metía todas las pistas en O y fue un error de adaptación (§AAAAAA-110). Ojo: el artículo incluye también a los agentes detenidos en O, y el LIDAR no distingue un robot quieto de una caja.
+- Cota por componente (reproduce sus tablas 10/10, §91).
+- **D5′: O = vecinos móviles.** Las pistas quietas (cajas, fantasmas, robots detenidos) y las paredes sólo entran como VO en el RAV. D5 original metía todas las pistas en O y fue un error de adaptación (§110). Ojo: el artículo incluye también a los agentes detenidos en O, y el LIDAR no distingue un robot quieto de una caja.
 - Prioridad P = σ.
 - d_safe literal 2.1 m, afinado en un círculo de 24 m.
 - **El artículo se contradice en los pesos:** el resumen dice α 4, β 2; §4.1 y la figura de resultados dicen α 2, β 3. Lo aclara el autor;
   **hora límite: el inicio de la sesión.** Sin respuesta, BBPSOL = α 2, β 3. Si responde 4/2, BBPSOL = 4/2 (simulado como contingencia)
   y se declara que la rejilla reajustada no incluye α > β (rejilla del artículo, α ≤ β; su ganador es α 1, β 5).
-- **BBPSOR** se eligió con el mismo criterio S de §AAAAAA-93 (pesa mucho el contacto) en 80 episodios del banco de ajuste; en los 200
+- **BBPSOR** se eligió con el mismo criterio S de §93 (pesa mucho el contacto) en 80 episodios del banco de ajuste; en los 200
   del banco de comparación iguala el éxito de BBPSOL (51 vs 51.5 %) con menos contacto (7 vs 16.5 %). Sesgo de selección declarado
-  (como §AAAAAA-94 para ORCA/AVOCADO): su contacto pasó de 3.75 % en el banco de ajuste a 7 % en el de comparación.
+  (como §94 para ORCA/AVOCADO): su contacto pasó de 3.75 % en el banco de ajuste a 7 % en el de comparación.
 - **Presupuesto de ajuste:** BB-PSO tuvo dos rejillas de 34 evaluaciones; la primera (con D5) se descartó por el error de adaptación y
   sólo cuenta la de D5′ (34 evaluaciones, frente a 36 de BO para ORCA y AVOCADO).
 - **BBPSOL usa D5′, que favorece su vivacidad** frente a la lectura más fiel D5″ (incluir a los robots detenidos en O: 41.5 % de éxito,

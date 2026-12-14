@@ -1,6 +1,6 @@
 # Paquete 2 (marco común): estudio en simulación, banco 148 M
 
-Prerregistro: `project_findings.md` §AAAAAA-129, con las enmiendas 1–3, el n fijado y las declaraciones del auditor, todo escrito ANTES
+Prerregistro: `LAB_NOTEBOOK.md` §129, con las enmiendas 1–3, el n fijado y las declaraciones del auditor, todo escrito ANTES
 de tocar 148 M. Corrida: 2026-12-08, 01:05–03:19 los primarios y 03:19–04:08 los secundarios. Código congelado en
 `resultados/hashes_estudio_148.sha256`, verificado intacto al terminar los primarios. Hubo 0 episodios con error.
 

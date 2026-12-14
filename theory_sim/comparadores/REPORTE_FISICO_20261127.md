@@ -1,6 +1,6 @@
 # Reporte físico 2026-11-27 — comparación de los métodos puros (serie corta) y auditoría de justicia
 
-Claude, 2026-11-29. Prerregistro: `project_findings.md` §AAAAAA-128, escrito antes de calcular. Todo es **descriptivo**: con n = 5
+Claude, 2026-11-29. Prerregistro: `LAB_NOTEBOOK.md` §128, escrito antes de calcular. Todo es **descriptivo**: con n = 5
 corridas (2 + 2 + 1) no hay prueba confirmatoria y no se declara ninguna diferencia como significativa.
 
 Todas las cifras salen de los registros de `despliegue_v14/registros/sesion_20261127/`: OptiTrack `ot.csv` con `cal_ot.json`,

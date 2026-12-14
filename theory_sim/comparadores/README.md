@@ -12,7 +12,7 @@ corre en la simulación (`ep.n13[i]`) y a bordo (`controlador_comparador.py`).
 | núcleo | LP de RVO2, α = ½ | LP de RVO2 con opinión por vecino, α = 1 − q | velocidades candidatas fuera de RVO/VO y optimización BB-PSO sobre el costo del artículo |
 | prioridad σ | no usa | no usa | P_i = σ |
 | no holonomía | del artículo | del artículo | el artículo no la trata: envoltura NH-ORCA (D8) |
-| validación | — | igual a `src/Agent.cpp` de AVOCADO (§AAAAAA-117) | reproduce las tablas del artículo, 10/10 |
+| validación | — | igual a `src/Agent.cpp` de AVOCADO (§117) | reproduce las tablas del artículo, 10/10 |
 
 Las desviaciones de cada método respecto a su artículo están declaradas en el código (`metodos/bbpso.py`, D1–D8) y en
 `PROTOCOLO_ADENDA_20261126.md`. Común a los tres: vecinos = pistas confirmadas del LIDAR, paredes por sector de 10°, pose por
@@ -23,7 +23,7 @@ mapa e ICP, llegada a d ≤ 0.15 m.
 | nombre | origen | dónde se usó |
 |---|---|---|
 | `literal` | parámetros de cada artículo | arena 27 nov, métodos puros |
-| `reajustado` | menor costo en la simulación SWAN (`ajuste.py`) | simulación, §AAAAAA-94 |
+| `reajustado` | menor costo en la simulación SWAN (`ajuste.py`) | simulación, §94 |
 | X_A | ajuste conjunto en el marco neutro MN, banco 147 M | `despliegue_marco/post148/conf_abordo_b12.json`; serie física final |
 | X_0 | ajuste conjunto sin escudo (M0), mismo presupuesto | `despliegue_marco3/conf_abordo_m3.json`; sólo simulación |
 
@@ -31,7 +31,7 @@ mapa e ICP, llegada a d ≤ 0.15 m.
 
 ## Resultados
 
-- Simulación con parámetros literales: los tres quedan muy por debajo de N13 (§AAAAAA-92 a 94), sobre todo por constantes de
+- Simulación con parámetros literales: los tres quedan muy por debajo de N13 (§92 a 94), sobre todo por constantes de
   plataforma que no corresponden al SWAN.
 - Arena del 27 nov, métodos puros: BB-PSO 4/8 llegadas, DD-AVOCADO 2/7, NH-ORCA 0/4, sin contactos. NH-ORCA y DD-AVOCADO se
   atascan girando en el sitio; con percepción perfecta en simulación ocurre lo mismo, así que es propiedad del método con su

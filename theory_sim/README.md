@@ -80,16 +80,16 @@ análisis físicos no se pueden repetir desde el repositorio porque los registro
 
 ## Cuaderno de hallazgos
 
-`project_findings.md` registra cada estudio en orden: prerregistro, ejecución y resultado. Los reportes citan sus secciones por
+`LAB_NOTEBOOK.md` registra cada estudio en orden: prerregistro, ejecución y resultado. Los reportes citan sus secciones por
 número. Secciones de V14 en adelante:
 
 | secciones | tema |
 |---|---|
-| §AAAAAA-62 a 73 | V14: prerregistro, entrenamiento y confirmatorio |
-| §AAAAAA-74 a 75 | localización por la arena |
-| §AAAAAA-76 a 106 | robots físicos, despliegue a bordo y arena de V14 |
-| §AAAAAA-89 a 94, 110 a 120 | comparadores: fidelidad, reajuste y auditoría |
-| §AAAAAA-107 a 109, 114, 121 | V15: requisitos, prerregistro y resultados |
-| §AAAAAA-122 a 128 | arena del 27 nov: V15 y comparadores puros |
-| §AAAAAA-129 a 132 | paquete 2 y comparadores ajustados |
-| §AAAAAA-133 | paquete 3 y serie física final |
+| §62 a 73 | V14: prerregistro, entrenamiento y confirmatorio |
+| §74 a 75 | localización por la arena |
+| §76 a 106 | robots físicos, despliegue a bordo y arena de V14 |
+| §89 a 94, 110 a 120 | comparadores: fidelidad, reajuste y auditoría |
+| §107 a 109, 114, 121 | V15: requisitos, prerregistro y resultados |
+| §122 a 128 | arena del 27 nov: V15 y comparadores puros |
+| §129 a 132 | paquete 2 y comparadores ajustados |
+| §133 | paquete 3 y serie física final |

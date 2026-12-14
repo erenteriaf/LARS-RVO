@@ -1,6 +1,6 @@
 # V15 en la arena — protocolo y comandos (martes 2026-11-24)
 
-Prerregistro: findings §AAAAAA-109. Criterio físico: P̂_ok ≥ 0.65 con límite inferior > 0.5 (unidad = corrida) y 0 contactos de huella
+Prerregistro: findings §109. Criterio físico: P̂_ok ≥ 0.65 con límite inferior > 0.5 (unidad = corrida) y 0 contactos de huella
 (OptiTrack); tiempo, titubeo y rodeos descriptivos. La comparación con los métodos sin RL va en la misma sesión (comandos de `--metodo`,
 que mantiene la otra sesión en `despliegue_abordo/lanzar_abordo.py`).
 

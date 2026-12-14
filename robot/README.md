@@ -49,7 +49,7 @@ arranque por bueno; si falla, repite la ronda. Nunca usa EXPRESS_SCAN ni GET_LID
 
 Los binarios están en `diff_robot_custom_fw/binarios/` con su `SHA256SUMS`. La fuente corresponde a 0.8.4b; 0.8.4 difiere sólo
 en el techo de duty (`lib/control/dr/command.hpp`). r4 usa un techo menor por desconexiones USB repetidas de su placa
-(§AAAAAA-133). La detección de rueda bloqueada está desactivada desde 0.8.2; se recupera compilando con `-DDR_STALL_GUARD=1`.
+(§133). La detección de rueda bloqueada está desactivada desde 0.8.2; se recupera compilando con `-DDR_STALL_GUARD=1`.
 
 ```bash
 (cd diff_robot_custom_fw && pio test -e native && pio run -e esp32)

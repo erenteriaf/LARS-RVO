@@ -1,7 +1,7 @@
 # Adenda al protocolo físico congelado (2026-11-26, antes de la primera corrida)
 
-El protocolo `PROTOCOLO_FISICO.md` (findings §AAAAAA-113) NO cambia: mismos brazos, configuraciones, tabla de bloques y análisis.
-Esta adenda sólo AÑADE declaraciones a su §10, tras la auditoría matemática pedida por el usuario (findings §AAAAAA-116/117).
+El protocolo `PROTOCOLO_FISICO.md` (findings §113) NO cambia: mismos brazos, configuraciones, tabla de bloques y análisis.
+Esta adenda sólo AÑADE declaraciones a su §10, tras la auditoría matemática pedida por el usuario (findings §116/117).
 
 **Fecha:** la sesión no fue el martes 24 (máquina apagada del 23 al 25, §114/§115); se corre con la misma tabla `default_rng(20261124)`.
 
@@ -32,13 +32,13 @@ Todo coincide con nuestro código.
    la percepción.
 6. **Lo que el artículo de DD-AVOCADO hace distinto de nosotros** (releído el 2026-11-27):
    - **Referencia de la línea OCA.** El texto (ecs. 3/15–17) la escribe respecto a la velocidad preferida; el código público de los
-     mismos autores usa la velocidad actual. Seguimos el código: con la referencia del texto, incluso α = ½ choca en el círculo (§AAAAAA-90).
+     mismos autores usa la velocidad actual. Seguimos el código: con la referencia del texto, incluso α = ½ choca en el círculo (§90).
    - **Periodo de control.** Su hardware corre a 0.05 s; nosotros a 10 Hz, igual para TODOS los brazos (§2 del protocolo).
    - **Vecinos.** Ellos los miden con captura de movimiento + EKF de velocidad constante (casi exacto); nosotros sólo con LIDAR a bordo (punto 5).
    - **Obstáculos estáticos.** Su evaluación no tiene obstáculos estáticos; el tratamiento de cajas y paredes es nuestro (punto 3).
    - **Robot y parámetros.** Su robot es un TurtleBot 2 (v_max 0.65 m/s, ω_max π rad/s, l_w 0.23 m); el SWAN usa sus propios límites
      (v_max 0.20 m/s, ω_max 1.2 rad/s) con el mismo ε_max y T.
-7. **[2026-11-27, en la arena] Tres robots y V15-α** (findings §AAAAAA-122):
+7. **[2026-11-27, en la arena] Tres robots y V15-α** (findings §122):
    - **r2 deshabilitado, se corre con r1, r3 y r4.** Mismas esquinas, metas y σ: `plan_comparacion_{ida,regreso}_3r.json`
      (`export SWAN_ROBOTS=1,3,4`). Se reporta como escenario de 3 robots, sin mezclarlo con 4.
    - **V15-α (variante aprendida) entra por §8:** pasó su confirmatorio, §121. Sorteo `default_rng(20261126)`: B1 k1, B2 k9, B3 k2,

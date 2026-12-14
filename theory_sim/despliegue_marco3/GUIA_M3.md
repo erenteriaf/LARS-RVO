@@ -1,4 +1,4 @@
-# Paquete de despliegue 3 — guía de operación (findings §AAAAAA-133)
+# Paquete de despliegue 3 — guía de operación (findings §133)
 
 Autor: Emiliano Rafael Renteria Flores. Paquete preparado el 2026-12-11. Todo se probó fuera de línea, sin robots.
 
