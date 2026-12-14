@@ -1,24 +1,24 @@
 # arena_loc
 
-Localización global a bordo, sin OptiTrack en el lazo.
+Global localization on board, without OptiTrack in the loop.
 
-## Mapa + ICP (desplegado)
+## Map + ICP (deployed)
 
-`mapa_icp.py` compara cada barrido del LIDAR con un mapa de puntos fijo de la arena (paredes, cajas, tablas de esquina) por ICP
-2D y corrige la pose propagada por odometría. Busca el rumbo al arrancar y descarta correcciones degeneradas. OptiTrack da la
-pose inicial y una pose de rescate que el robot sólo usa tras más de 1 s sin corrección; cada uso queda registrado.
+`mapa_icp.py` matches each LIDAR scan against a fixed point map of the arena (walls, boxes, corner boards) with 2D ICP and
+corrects the pose propagated by odometry. It searches the heading at start-up and rejects degenerate corrections. OptiTrack
+gives the initial pose and a rescue pose that the robot uses only after more than 1 s without a correction; every use is
+logged.
 
-El mapa se construye una vez con barridos quietos y la pose de OptiTrack (`despliegue_abordo/mapa_20261119b.py` →
-`mapa_arena_20261119b.npz`) y debe rehacerse si se mueven los objetos de la arena. El controlador lo usa con
-`--fuente-pose mapa`. En la arena del 19 nov el error final fue de 0.09–0.13 m y el p95 de localización de 0.08–0.12 m
-(§102).
+The map is built once from stationary scans and the OptiTrack pose (`despliegue_abordo/mapa_20261119b.py` →
+`mapa_arena_20261119b.npz`) and must be rebuilt if the arena objects move. The controller uses it with `--fuente-pose mapa`.
+In the 19 Nov arena session the final error was 0.09–0.13 m and the localization p95 0.08–0.12 m ([§102](../LAB_NOTEBOOK.md#s102)).
 
-## Rectángulo de paredes (primera versión)
+## Wall rectangle (first version)
 
-`detector.py`, `ajuste.py`, `localizador.py`, `calibracion.py` y `firma.py` ajustan las cuatro paredes a cada barrido con un EKF
-iterado. Validado fuera de línea contra OptiTrack (§74 y 75): 6–7 cm de error, frente a ≤ 5 cm prerregistrados. Se
-abandonó porque la arena real no es un rectángulo. `fuente_v14.py` lo conecta al controlador; `ir_a.py` y `navegador.py` son
-el nodo de navegación punto a punto usado para validarlo.
+`detector.py`, `ajuste.py`, `localizador.py`, `calibracion.py` and `firma.py` fit the four walls to each scan with an iterated
+EKF. Validated offline against OptiTrack ([§74](../LAB_NOTEBOOK.md#s74)–[§75](../LAB_NOTEBOOK.md#s75)): 6–7 cm error, against
+≤ 5 cm pre-registered. It was dropped because the real arena is not a rectangle. `fuente_v14.py` connects it to the controller;
+`ir_a.py` and `navegador.py` are the point-to-point navigation node used to validate it.
 
 ```bash
 .venv-rl/bin/python -m pytest -q arena_loc/pruebas

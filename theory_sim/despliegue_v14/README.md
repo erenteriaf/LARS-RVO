@@ -1,32 +1,32 @@
 # despliegue_v14
 
-Infraestructura de control de un robot. La usan V14, V15 y los comparadores: los paquetes posteriores cambian el núcleo y
-dejan esta capa igual.
+Control infrastructure for one robot. V14, V15 and the comparators all use it: later packages change the core and leave this
+layer as it is.
 
 ```
-robot: micro-ROS, LIDAR, odometría ──DDS──> relevo (ROS 2 Humble) ──TCP──> controlador ──> /cmd_vel
-                                                                  ALTO ──┘
-Motive ──NatNet──> ot_difusor ──UDP──> controlador (pose inicial, rescate) y CSV de medición
+robot: micro-ROS, LIDAR, odometry ──DDS──> relay (ROS 2 Humble) ──TCP──> controller ──> /cmd_vel
+                                                               STOP ──┘
+Motive ──NatNet──> ot_difusor ──UDP──> controller (initial pose, rescue) and measurement CSV
 ```
 
-| archivo | función |
+| file | function |
 |---|---|
-| `nucleo_v14.py` | núcleo sin E/S: reproduce `entorno.step` del paquete de entrenamiento para un robot (percepción → N13 → política → escudo → mando) |
-| `controlador_v14.py`, `enlace.py`, `marcos.py` | lazo a 10 Hz alrededor del núcleo: entradas, vigilancias, registro JSONL |
-| `relevo.sh`, `relevo_control_humble.py`, `nucleo_relevo.py`, `protocolo.py` | puente ROS 2 ↔ TCP; perro guardián de 0.25 s y mando cero con datos viejos |
-| `alto.sh`, `alto.py` | ALTO enclavado por archivo y por puerto |
-| `ot_difusor.py`, `ot_qref.py` | un solo cliente NatNet por sesión; orientación de referencia de cada cuerpo |
-| `chequeo_previo.py` | antes de cada serie, sin mover robots: ping, odometría, barrido y TF por el relevo, OptiTrack fresco y metas libres |
-| `prueba_frenado.py`, `analizar_frenado.py`, `orden_rayos.py`, `tf_laser.sh` | caracterización del robot: frenado, desfase de rumbo, orden de rayos del LIDAR, TF del láser |
-| `prueba_paridad.py`, `resultados/paridad*.json` | el núcleo reproduce la simulación tick a tick |
-| `manifiesto_v14r.json`, `manifiesto_v14s.json` | sha256 del paquete de simulación; el controlador no arranca si no coincide |
-| `VERIFICACION_INFORME.md` | revisión independiente del 15 nov y los cambios que motivó |
+| `nucleo_v14.py` | core without I/O: reproduces `entorno.step` of the training package for one robot (perception → N13 → policy → shield → command) |
+| `controlador_v14.py`, `enlace.py`, `marcos.py` | 10 Hz loop around the core: inputs, watchdogs, JSONL log |
+| `relevo.sh`, `relevo_control_humble.py`, `nucleo_relevo.py`, `protocolo.py` | ROS 2 ↔ TCP bridge; 0.25 s watchdog and zero command on stale data |
+| `alto.sh`, `alto.py` | latched STOP by file and by port |
+| `ot_difusor.py`, `ot_qref.py` | a single NatNet client per session; reference heading of each rigid body |
+| `chequeo_previo.py` | before each series, without moving the robots: ping, odometry, scan and TF through the relay, fresh OptiTrack data, free goals |
+| `prueba_frenado.py`, `analizar_frenado.py`, `orden_rayos.py`, `tf_laser.sh` | robot characterization: braking, heading lag, LIDAR ray order, laser TF |
+| `prueba_paridad.py`, `resultados/paridad*.json` | the core reproduces the simulation tick by tick |
+| `manifiesto_v14r.json`, `manifiesto_v14s.json` | sha256 of the simulation package; the controller does not start if they differ |
+| `VERIFICACION_INFORME.md` | independent review of 15 Nov and the changes it led to |
 
-El núcleo selecciona el paquete con `V14_PAQUETE` (`v13b`, `v14r` o `v14s`) y la política con `--modo nominal|alfa|mov`.
-Desde el 19 nov el controlador corre dentro de cada Jetson (`despliegue_abordo/abordo.sh`); en la laptop queda sólo
-`ot_difusor.py` para medir.
+The core picks the package with `V14_PAQUETE` (`v13b`, `v14r` or `v14s`) and the policy with `--modo nominal|alfa|mov`. Since
+19 Nov the controller runs inside each Jetson (`despliegue_abordo/abordo.sh`); only `ot_difusor.py` stays on the laptop, to
+measure.
 
 ```bash
-.venv-rl/bin/python -m despliegue_v14.prueba_paridad        # paridad con la simulación
-.venv-rl/bin/python -m despliegue_v14.pruebas.humo_tcp      # relevo y controlador con un mundo falso
+.venv-rl/bin/python -m despliegue_v14.prueba_paridad        # parity with the simulation
+.venv-rl/bin/python -m despliegue_v14.pruebas.humo_tcp      # relay and controller against a fake world
 ```

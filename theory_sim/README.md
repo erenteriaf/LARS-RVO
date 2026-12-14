@@ -1,95 +1,95 @@
 # theory_sim
 
-Simulación, entrenamiento y despliegue. Esta carpeta es la raíz de los imports de Python: todos los comandos se corren desde
-aquí con `.venv-rl/bin/python` (ver el README de la raíz para crear el entorno).
+Simulation, training and deployment. This folder is the root of the Python imports: run every command from here with
+`.venv-rl/bin/python` (see the top-level README to create the environment).
 
-## Modelos
+## Models
 
-| paquete | qué es | estado |
+| package | what it is | role |
 |---|---|---|
-| `v13b/` | entorno de V14: planta SWAN, percepción LIDAR, planificador N13, escudo E13, MAPPO | entrenamiento de V14 |
-| `v14r/` | `v13b` con márgenes de seguridad a la mitad; mismas políticas, sin reentrenar | simulación de los comparadores |
-| `v14s/` | `v14r` con radio de robot configurable (0.18 m en la arena) | desplegado a bordo, 19–20 nov |
-| `v15/` | modelo final: capas de despliegue en el lazo, contacto por huella real, prioridad aprendida, aleatorización medida | desplegado; documento en `v15/doc/requisitos_v15.pdf` |
-| `v15c/` | confirmatorio de V15, fuera de `v15/` para no alterar su hash | |
+| `v13b/` | V14 environment: SWAN plant, LIDAR perception, N13 planner, E13 shield, MAPPO | V14 training |
+| `v14r/` | `v13b` with half safety margins; same policies, not retrained | simulation of the comparators |
+| `v14s/` | `v14r` with a configurable robot radius (0.18 m in the arena) | deployed on board, 19–20 Nov |
+| `v15/` | final model: deployment layers in the loop, contact by real footprint, learned priority, measured randomization | deployed; requirements in `v15/doc/requisitos_v15.pdf` |
+| `v15c/` | V15 confirmatory study, kept outside `v15/` so its hash does not change | |
 
-`v12/`, `v12b_v3/`, `v12c/`, `despliegue_v12d/`, `v13/` y `analisis_arena/` no son modelos anteriores: contienen sólo los
-módulos que importan los paquetes de arriba. `v12/orca_dd.py` es el núcleo ORCA de N13 (LP de RVO2), `v12b_v3/` y `v12c/` su
-geometría y `despliegue_v12d/` el detector de pistas del LIDAR. Conservan el nombre del desarrollo porque los manifiestos de
-despliegue verifican cada archivo por ruta y sha256.
+`v12/`, `v12b_v3/`, `v12c/`, `despliegue_v12d/`, `v13/` and `analisis_arena/` are not earlier models: they hold only the
+modules the packages above import. `v12/orca_dd.py` is the ORCA core of N13 (RVO2 linear program), `v12b_v3/` and `v12c/` its
+geometry, and `despliegue_v12d/` the LIDAR track detector. They keep their development names because the deployment manifests
+check each file by path and sha256.
 
-Políticas desplegadas, protocolos congelados y estado del entrenamiento: `rl/results/v14/` y `rl/results/v15/`. Cada
-controlador verifica por sha256 la política y el código contra el protocolo antes de arrancar.
+Deployed policies, frozen protocols and training state: `rl/results/v14/` and `rl/results/v15/`. Each controller checks the
+policy and the code against the protocol by sha256 before it starts.
 
-## Métodos comparados
+## Comparison methods
 
-`comparadores/` implementa NH-ORCA, DD-AVOCADO y BB-PSO + RVO con prioridades detrás de la misma interfaz que N13, de modo que
-el mismo objeto corre en la simulación y en el robot. Ver [`comparadores/README.md`](comparadores/README.md).
+`comparadores/` implements NH-ORCA, DD-AVOCADO and BB-PSO + RVO with priorities behind the same interface as N13, so the same
+object runs in simulation and on the robot. See [`comparadores/README.md`](comparadores/README.md).
 
-## Despliegue
+## Deployment
 
-Cada paquete importa los anteriores sin modificarlos.
+Each package imports the previous ones without modifying them.
 
-| paquete | uso | guía |
+| package | use | guide |
 |---|---|---|
-| `despliegue_v14/` | núcleo de control, relevo ROS 2, difusor OptiTrack, chequeo previo | [`README.md`](despliegue_v14/README.md) |
-| `arena_loc/` | localización por mapa de la arena e ICP | [`README.md`](arena_loc/README.md) |
-| `despliegue_abordo/` | imagen Docker, sincronización y ejecución en cada Jetson; `rssh.sh` para SSH a los robots | `abordo.sh` |
-| `despliegue_v15/` | V15 a bordo: paridad, manifiesto, protocolo de arena del 27 nov | `PROTOCOLO_ARENA_V15.md` |
-| `despliegue_marco/` | paquete 2: los cinco planificadores en el mismo marco; estudios 148 M y 149 M | `REPORTE_MARCO_148.md`, `REPORTE_B12_149.md`, `post148/GUIA_FISICO_B12.md` |
-| `despliegue_marco3/` | paquete 3: cada método en su marco nativo; serie física final del 11 dic | [`GUIA_M3.md`](despliegue_marco3/GUIA_M3.md), `REPORTE_M3.md` |
+| `despliegue_v14/` | control core, ROS 2 relay, OptiTrack broadcaster, pre-run check | [`README.md`](despliegue_v14/README.md) |
+| `arena_loc/` | localization by arena map and ICP | [`README.md`](arena_loc/README.md) |
+| `despliegue_abordo/` | Docker image, sync and execution on each Jetson; `rssh.sh` for SSH to the robots | `abordo.sh` |
+| `despliegue_v15/` | V15 on board: parity, manifest, 27 Nov arena protocol | `PROTOCOLO_ARENA_V15.md` |
+| `despliegue_marco/` | package 2: the five planners in the same frame; studies on banks 148 M and 149 M | `REPORTE_MARCO_148.md`, `REPORTE_B12_149.md`, `post148/GUIA_FISICO_B12.md` |
+| `despliegue_marco3/` | package 3: each method in its native frame; final physical series, 11 Dec | [`GUIA_M3.md`](despliegue_marco3/GUIA_M3.md), `REPORTE_M3.md` |
 
-## Reproducir
+## Reproduce
 
 ```bash
-# pruebas sin robots
+# tests, no robots needed
 for t in v15/tests v14r/tests arena_loc/pruebas comparadores/pruebas despliegue_marco/pruebas; do .venv-rl/bin/python -m pytest -q $t; done
 .venv-rl/bin/python -m despliegue_marco3.pruebas.prueba_infra_m3
 
-# entrenamiento de V15 (congela el protocolo y reanuda si se interrumpe)
+# V15 training (freezes the protocol and resumes if interrupted)
 bash v15/lanzar_v15.sh alfa
 
-# confirmatorio de V15 en los bancos 143 M y 144 M
+# V15 confirmatory study on banks 143 M and 144 M
 .venv-rl/bin/python -m v15c.confirmatorio --modelo alfa --procesos 16
 
-# comparadores en el marco nativo: ajuste en 147 M, evaluación en 149 M
+# comparators in their native frame: tuning on 147 M, evaluation on 149 M
 .venv-rl/bin/python -m despliegue_marco3.sim.ajuste_m0 todo --procesos 18
 
-# paridad entre el controlador a bordo y la simulación
+# parity between the on-board controller and the simulation
 .venv-rl/bin/python -m despliegue_marco3.paridad_m3
 ```
 
-Las corridas físicas necesitan los robots, la red y OptiTrack; el procedimiento está en `despliegue_marco3/GUIA_M3.md`. Los
-análisis físicos no se pueden repetir desde el repositorio porque los registros crudos no están incluidos; sus salidas sí
-(`despliegue_marco*/resultados/fisico_*/<sesión>/metricas.json`).
+Physical runs need the robots, the network and OptiTrack; the procedure is in `despliegue_marco3/GUIA_M3.md`. Physical
+analyses cannot be rerun from the repository because the raw logs are not included; their outputs are
+(`despliegue_marco*/resultados/fisico_*/<session>/metricas.json`).
 
-## Términos
+## Terms
 
-| término | significado |
+| term | meaning |
 |---|---|
-| σ | prioridad privada de cada robot, en [0, 1] |
-| α | parte de la evasión que asume un robot frente a otro |
-| N13 | planificador nominal: restricciones ORCA sobre pistas LIDAR, LP de RVO2, conversión no holónoma |
-| E13 | escudo de seguridad de V14/V15 |
-| B1, B1h | N13 sin RL; B1h añade la regla a mano α(σ) |
-| P_ok | fracción de conflictos en que pasa primero el robot de mayor σ |
-| M1 | robot a ≤ 0.25 m de su meta al final de la corrida |
-| M15, MN, M0 | marcos de ejecución: capas de V15; escudo neutro igual para todos; sin escudo |
-| X_A, X_0 | comparador ajustado en MN; comparador ajustado en M0 |
-| 147 M, 148 M, 149 M | bancos de semillas: ajuste, estudio y reserva |
+| σ | private priority of each robot, in [0, 1] |
+| α | share of an avoidance that a robot takes on |
+| N13 | nominal planner: ORCA constraints on LIDAR tracks, RVO2 LP, nonholonomic conversion |
+| E13 | safety shield of V14/V15 |
+| B1, B1h | N13 without RL; B1h adds the hand rule α(σ) |
+| P_ok | fraction of conflicts in which the higher-σ robot passes first |
+| M1 | robot within 0.25 m of its goal at the end of the run |
+| M15, MN, M0 | execution frames: V15 layers; neutral shield, the same for every method; no shield |
+| X_A, X_0 | comparator tuned in MN; comparator tuned in M0 |
+| 147 M, 148 M, 149 M | seed banks: tuning, study and held-out |
 
-## Cuaderno de hallazgos
+## Lab notebook
 
-`LAB_NOTEBOOK.md` registra cada estudio en orden: prerregistro, ejecución y resultado. Los reportes citan sus secciones por
-número. Secciones de V14 en adelante:
+[`LAB_NOTEBOOK.md`](LAB_NOTEBOOK.md) records every study in order: pre-registration, execution and result. Reports cite its
+entries by number.
 
-| secciones | tema |
+| entries | topic |
 |---|---|
-| §62 a 73 | V14: prerregistro, entrenamiento y confirmatorio |
-| §74 a 75 | localización por la arena |
-| §76 a 106 | robots físicos, despliegue a bordo y arena de V14 |
-| §89 a 94, 110 a 120 | comparadores: fidelidad, reajuste y auditoría |
-| §107 a 109, 114, 121 | V15: requisitos, prerregistro y resultados |
-| §122 a 128 | arena del 27 nov: V15 y comparadores puros |
-| §129 a 132 | paquete 2 y comparadores ajustados |
-| §133 | paquete 3 y serie física final |
+| [§62](LAB_NOTEBOOK.md#s62)–[§73](LAB_NOTEBOOK.md#s73) | V14: pre-registration, training and confirmatory study |
+| [§74](LAB_NOTEBOOK.md#s74)–[§75](LAB_NOTEBOOK.md#s75) | localization from the arena walls |
+| [§76](LAB_NOTEBOOK.md#s76)–[§106](LAB_NOTEBOOK.md#s106) | physical robots, on-board deployment and V14 in the arena |
+| [§89](LAB_NOTEBOOK.md#s89)–[§94](LAB_NOTEBOOK.md#s94), [§110](LAB_NOTEBOOK.md#s110)–[§120](LAB_NOTEBOOK.md#s120) | comparators: fidelity, retuning and audit |
+| [§107](LAB_NOTEBOOK.md#s107)–[§109](LAB_NOTEBOOK.md#s109), [§114](LAB_NOTEBOOK.md#s114), [§121](LAB_NOTEBOOK.md#s121) | V15: requirements, pre-registration and results |
+| [§122](LAB_NOTEBOOK.md#s122)–[§128](LAB_NOTEBOOK.md#s128) | arena, 27 Nov: V15 and the original comparators |
+| [§129](LAB_NOTEBOOK.md#s129)–[§132](LAB_NOTEBOOK.md#s132) | package 2 and tuned comparators |
+| [§133](LAB_NOTEBOOK.md#s133) | package 3 and the final physical series |
