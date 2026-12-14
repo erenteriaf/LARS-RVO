@@ -1,73 +1,52 @@
-# Robot SWAN: firmware, Jetson y red
+# robot
 
-Software de los cuatro robots (`swarm01`–`swarm04`) y de la red que los conecta con la laptop.
+Software that runs on the four robots (`swarm01`–`swarm04`) and on the network that links them to the laptop.
 
 ## Robot
 
-| pieza | función |
+| part | role |
 |---|---|
-| Hackerboard (ESP32) | firmware propio: PI por rueda con prealimentación, anti-windup, compensación de zona muerta, perro guardián de comandos; publica `/odom` por micro-ROS |
-| Jetson Nano 2GB | Ubuntu 18.04, L4T R32; ROS 2 Humble en contenedores Docker |
-| RPLIDAR A1M8 | firmware 1.29, 360 rayos por barrido |
+| [Manchester Robotics](https://manchester-robotics.com) platform | differential drive; its motor board controls wheel speed and publishes `/odom` to the Jetson over micro-ROS (USB serial, 921600 baud) |
+| Jetson Nano 2GB | Ubuntu 18.04, L4T R32; ROS 2 Humble in Docker containers |
+| RPLIDAR A1M8 | 360 rays per scan |
 
 ```
-ESP32 ──USB serie 921600, micro-ROS──┐
-                                     ├── Jetson Nano: agente micro-ROS (diff-robot-agent)
-RPLIDAR A1 ──USB serie──────────────┘                servicio swan-lidar  →  /scan
-                                                     contenedor v14a: relevo + controlador
+motor board ──USB serial, micro-ROS──┐
+                                     ├── Jetson Nano: micro-ROS agent (diff-robot-agent)
+RPLIDAR A1 ──USB serial──────────────┘                swan-lidar service  →  /scan
+                                                     v14a container: relay + controller
 ```
 
-Los dos adaptadores serie son CP210x, así que el orden de `ttyUSB*` cambia entre arranques. Las reglas udev fijan
-`/dev/diff_robot_mcu` y el puerto del LIDAR por número de serie.
+Both serial adapters are CP210x, so the order of `ttyUSB*` changes between boots. udev rules pin `/dev/diff_robot_mcu` and the
+LIDAR port by serial number.
 
-## Carpetas
+## Folders
 
-| carpeta | contenido |
+| folder | contents |
 |---|---|
-| `diff_robot_custom_fw/` | fuente del firmware (PlatformIO, ESP-IDF), pruebas nativas, sintonía del PI y binarios desplegados |
-| `swan_lidar_controller/` | servicio `swan-lidar` instalado en los robots: driver propio del LIDAR, arranque fiable y recuperación |
-| `flasheo_jetson/` | flasheo del ESP32 por SSH a través de la Jetson |
-| `red_pruebas/` | redes de prueba, descubrimiento de robots y aislamiento de DDS |
-| `auditoria/` | contenedor `rosdev`, servicios systemd, scripts de configuración de la Jetson y pruebas de caracterización |
+| `jetson/` | Jetson set-up: `rosdev` container, systemd service for the micro-ROS agent, udev rules, network and WiFi watchdog scripts, `sllidar` patch |
+| `swan_lidar_controller/` | `swan-lidar` service installed on the robots: own LIDAR driver, reliable start-up and recovery (documentation in Spanish) |
+| `red_pruebas/` | test networks, robot discovery and DDS isolation; see [`red_pruebas/README.md`](red_pruebas/README.md) |
 
-El cliente de OptiTrack está en [`../Observer_GUI/optitrack/`](../Observer_GUI/optitrack/): cliente NatNet 4.2 propio,
-descubre el servidor Motive y recibe por unicast o multicast. En la laptop lo usa `theory_sim/despliegue_v14/ot_difusor.py`.
+The OptiTrack client is in [`../Observer_GUI/optitrack/`](../Observer_GUI/optitrack/): an own NatNet 4.2 client that discovers
+the Motive server and receives by unicast or multicast. On the laptop it is used by `theory_sim/despliegue_v14/ot_difusor.py`.
 
 ## LIDAR
 
-El A1 fallaba al encender en r2–r4 (diagnóstico hecho en r3): el driver original manda sus comandos una sola vez mientras
-el motor gira, y en ese estado los comandos de la Jetson al LIDAR se pierden o llegan corrompidos; el sentido LIDAR → Jetson siempre llega limpio. El driver
-de `swan_lidar_controller/driver/` para el motor, espera 6 s, consulta, pide SCAN y exige flujo de datos antes de dar el
-arranque por bueno; si falla, repite la ronda. Nunca usa EXPRESS_SCAN ni GET_LIDAR_CONF, y no corta la alimentación USB.
+The A1 failed to start on three of the four robots (diagnosed on r3). The stock driver sends its commands once while the motor
+spins; in that state commands from the Jetson to the LIDAR are lost or corrupted, while the LIDAR → Jetson direction always
+arrives intact. The driver in `swan_lidar_controller/driver/` stops the motor, waits 6 s, queries, requests SCAN and requires a
+data stream before it accepts the start; if that fails, it repeats the round. It never uses EXPRESS_SCAN or GET_LIDAR_CONF and
+never cuts USB power.
 
-## Firmware desplegado
+## Network
 
-| versión | robots | techo de duty | sha256 del binario |
-|---|---|---|---|
-| 0.8.4-techo-sync | r1, r2, r3 | 0.70 | `19102da073b76fdb…` |
-| 0.8.4b-techo055 | r4 | 0.55 | `8b187d7002103989…` |
+Two set-ups, both under the rule that no robot receives data from another:
 
-Los binarios están en `diff_robot_custom_fw/binarios/` con su `SHA256SUMS`. La fuente corresponde a 0.8.4b; 0.8.4 difiere sólo
-en el techo de duty (`lib/control/dr/command.hpp`). r4 usa un techo menor por desconexiones USB repetidas de su placa
-(§133). La detección de rueda bloqueada está desactivada desde 0.8.2; se recupera compilando con `-DDR_STALL_GUARD=1`.
+- **Access point on a Jetson Orin.** The robots join its network with fixed IPs (10.42.0.11–14). The laptop connects over USB
+  (192.168.55.1) and jumps through the Orin; `theory_sim/despliegue_abordo/rssh.sh rN` makes that jump.
+- **OptiTrack arena WiFi, no Orin.** The robots join with `red_pruebas/robot/unirse_droneops.sh`; the laptop finds them with
+  `red_pruebas/buscar_robots.py` and connects with `SWAN_DIRECTO=1 rssh.sh rN`.
 
-```bash
-(cd diff_robot_custom_fw && pio test -e native && pio run -e esp32)
-flasheo_jetson/flashear_robot.sh r1 diff_robot_custom_fw/binarios/fw-0.8.4-techo-sync.bin
-```
-
-`flashear_robot.sh` cubre r1 y r2; r3 y r4 se flashearon a través de la Orin con `theory_sim/despliegue_marco3/flashear_084_r34.sh`
-y `flashear_084b_r4.sh`. Todos usan las llaves SSH y la configuración de cada robot, que no están en el repositorio. `vendor/` incluye
-esptool 3.3.3 (GPLv2) y pyserial 3.5 (BSD-3) para que la Jetson no necesite instalar nada.
-
-## Red
-
-Dos configuraciones, ambas con la regla de que ningún robot recibe datos de otro:
-
-- **Punto de acceso en una Jetson Orin.** Los robots se unen a su red con IP fija (10.42.0.11–14). La laptop entra por USB
-  (192.168.55.1) y salta por la Orin; `theory_sim/despliegue_abordo/rssh.sh rN` hace ese salto.
-- **WiFi de la arena OptiTrack, sin Orin.** Los robots se unen con `red_pruebas/robot/unirse_droneops.sh`; la laptop los encuentra
-  con `red_pruebas/buscar_robots.py` y se conecta con `SWAN_DIRECTO=1 rssh.sh rN`.
-
-En cualquiera de las dos, `red_pruebas/robot/aislar_dds.sh` bloquea DDS en `wlan0`. Sin ese bloqueo, ROS 2 de cada robot descubre a los
-demás: viola la regla de no comunicación y satura la WiFi (latencias de 0.3–1.4 s medidas el 10 dic).
+In both, `red_pruebas/robot/aislar_dds.sh` blocks DDS on `wlan0`. Without it, ROS 2 on each robot discovers the others: that
+breaks the no-communication rule and saturates the WiFi (0.3–1.4 s latency measured on 10 Dec).

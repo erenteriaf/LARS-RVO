@@ -1,35 +1,35 @@
 # red_pruebas
 
-Conexión entre la laptop y los robots. La laptop habla con cada robot por SSH; los robots nunca se hablan entre sí.
+Connection between the laptop and the robots. The laptop talks to each robot over SSH; the robots never talk to each other.
 
-## Punto de acceso en la Orin
+## Access point on the Orin
 
 ```
 laptop ──USB 192.168.55.1──> Jetson Orin (AP 10.42.0.1) ))) WiFi ((( swarm01–04: 10.42.0.11–14
 ```
 
-| archivo | dónde corre | función |
+| file | runs on | function |
 |---|---|---|
-| `host/instalar_hotspot.sh`, `quitar_hotspot.sh`, `activar_seguro.sh` | Orin, sudo | crea o quita el AP con IP fija por hostname; `activar_seguro.sh` lo activa con auto-reversión |
-| `robot/unirse_red.sh` | robot, sudo | guarda la red del AP como preferida |
-| `robonet.py`, `robonet.json` | laptop | estado de cada robot en el AP: asociación, señal, ping |
+| `host/instalar_hotspot.sh`, `quitar_hotspot.sh`, `activar_seguro.sh` | Orin, sudo | creates or removes the AP with a fixed IP per hostname; `activar_seguro.sh` enables it with automatic rollback |
+| `robot/unirse_red.sh` | robot, sudo | stores the AP network as preferred |
+| `robonet.py`, `robonet.json` | laptop | state of each robot on the AP: association, signal, ping |
 
-## WiFi de la arena (sin Orin)
+## Arena WiFi (no Orin)
 
-| archivo | dónde corre | función |
+| file | runs on | function |
 |---|---|---|
-| `robot/unirse_droneops.sh`, `clave_droneops.sh`, `asegurar_droneops.sh` | robot, sudo | une el robot a la red de OptiTrack e instala el rastreador |
-| `robot/rastreador_robot.py` | robot, systemd | responde `SWAN?` en UDP 5599 con hostname, IP, MAC y SSID |
-| `buscar_robots.py` | laptop | barre la subred y encuentra los robots; guarda la última IP vista |
-| `sumar_robot.sh` | laptop | con un robot por USB: lo une a la red, sincroniza el paquete y verifica cada archivo por sha256 |
+| `robot/unirse_droneops.sh`, `clave_droneops.sh`, `asegurar_droneops.sh` | robot, sudo | joins the robot to the OptiTrack network and installs the beacon |
+| `robot/rastreador_robot.py` | robot, systemd | answers `SWAN?` on UDP 5599 with hostname, IP, MAC and SSID |
+| `buscar_robots.py` | laptop | scans the subnet and finds the robots; stores the last IP seen |
+| `sumar_robot.sh` | laptop | with a robot on USB: joins it to the network, syncs the package and checks every file by sha256 |
 
-## Ambas
+## Both
 
-| archivo | función |
+| file | function |
 |---|---|
-| `robot/aislar_dds.sh` | bloquea DDS (UDP 7400–7700) en `wlan0`; hay que reaplicarlo tras cada reinicio |
-| `robot/lidar_reintento.sh` | quita el límite de reintentos de `swan-lidar` para que arranque solo al conectar el LIDAR |
-| `robot/instalar_driver_8821cu.sh`, `arreglar_wifi_completo.sh` | driver morrownr 8821cu para el dongle `0bda:c820`, que con el driver de NVIDIA no oye 2.4 GHz (r3, r4) |
-| `robot/wifi-watchdog-r1.sh`, `aplicar_vigilante_r1.sh`, `solo_host_environment.sh` | vigilante WiFi de r1 y perfil de red única |
+| `robot/aislar_dds.sh` | blocks DDS (UDP 7400–7700) on `wlan0`; must be reapplied after every reboot |
+| `robot/lidar_reintento.sh` | removes the restart limit of `swan-lidar` so it starts by itself when the LIDAR is plugged in |
+| `robot/instalar_driver_8821cu.sh`, `arreglar_wifi_completo.sh` | morrownr 8821cu driver for the `0bda:c820` dongle, which does not hear 2.4 GHz with the NVIDIA driver (r3, r4) |
+| `robot/wifi-watchdog-r1.sh`, `aplicar_vigilante_r1.sh`, `solo_host_environment.sh` | WiFi watchdog for r1 and single-network profile |
 
-Las contraseñas de sudo y de WiFi las teclea el operador; ningún script las guarda.
+The operator types the sudo and WiFi passwords; no script stores them.
