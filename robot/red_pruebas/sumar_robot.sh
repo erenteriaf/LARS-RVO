@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # En la LAPTOP (2026-12-10, día sin Orin). Con UN robot conectado por USB y la laptop en DroneOps:
-#   bash "Hackerboard Firmware/red_pruebas/sumar_robot.sh"
+#   bash robot/red_pruebas/sumar_robot.sh
 # 1. detecta qué robot está en 192.168.55.1 (swarm01..04);
 # 2. le copia unirse_droneops.sh + rastreador_robot.py y lo corre con sudo  -> TÚ tecleas la contraseña sudo y la clave de DroneOps;
 # 3. espera a que entre a DroneOps y lo encuentra con buscar_robots.py;

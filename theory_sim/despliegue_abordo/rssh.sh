@@ -14,7 +14,7 @@ esac
 # SWAN_IP_<rN> o de la última vista por red_pruebas/buscar_robots.py. Misma clave de host (HostKeyAlias) que por la Orin.
 if [ -n "${SWAN_DIRECTO:-}" ]; then
   V=SWAN_IP_$1; IP=${!V:-}
-  REG="$(cd "$(dirname "$0")/../.." && pwd)/Hackerboard Firmware/red_pruebas/robots_conocidos.json"
+  REG="$(cd "$(dirname "$0")/../.." && pwd)/robot/red_pruebas/robots_conocidos.json"
   [ -n "$IP" ] || IP=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))[sys.argv[2]]["ultima_ip"])' "$REG" "$A" 2>/dev/null)
   [ -n "$IP" ] || { echo "SWAN_DIRECTO: sin IP para $1 ($A); corre buscar_robots.py o exporta $V" >&2; exit 2; }
   exec ssh -o BatchMode=yes -o ConnectTimeout=8 -o UserKnownHostsFile=$KF -o HostKeyAlias=$A -o StrictHostKeyChecking=yes -i $K $U@$IP "$2"

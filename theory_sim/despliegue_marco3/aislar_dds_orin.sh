@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.." || exit 1
 unset SWAN_DIRECTO
 K=$HOME/.ssh/diff_robot_jetson; KH=$HOME/.ssh/robonet_known_hosts
 J="ssh -o BatchMode=yes -o UserKnownHostsFile=$KH -o HostKeyAlias=robonet-host -i $K -W %h:%p arasaka@192.168.55.1"
-SRC="../Hackerboard Firmware/red_pruebas/robot/aislar_dds.sh"
+SRC="../robot/red_pruebas/robot/aislar_dds.sh"
 R=("$@"); [ ${#R[@]} -eq 0 ] && R=(r1 r2 r3 r4)
 for r in "${R[@]}"; do
   n=${r#r}; U=swarm0$n; IP=10.42.0.1$n
