@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.numba_cache/
+.pytest_cache/
+.venv*/
+*.antes*
+*.jsonl
+registros/
+dist/
+.pio/
+# salidas regenerables pesadas (ver docs/DATOS_OMITIDOS.md)
+theory_sim/rl/results/**/confirmatorio*.json
+theory_sim/rl/results/**/dev.json

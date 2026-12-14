@@ -1,0 +1,37 @@
+P1 AVOCADO_A  kw/r idénticos a b12: True
+P1 BBPSO_A    kw/r idénticos a b12: True
+P1 ORCA_A     kw/r idénticos a b12: True
+P1 integridad manifiesto: OK
+P2 ORCA_A|MN    semilla 147900000 N=2 ticks  225 peor |Δu| 0 llegadas [True, False]/[True, True]
+P2 ORCA_A|MN    semilla 147900010 N=3 ticks  313 peor |Δu| 0 llegadas [True, False, True]/[True, True, True]
+P2 AVOCADO_A|MN semilla 147900000 N=2 ticks  208 peor |Δu| 0 llegadas [True, False]/[True, True]
+P2 AVOCADO_A|MN semilla 147900010 N=3 ticks  820 peor |Δu| 0 llegadas [True, True, False]/[True, True, True]
+P2 BBPSO_A|MN   semilla 147900000 N=2 ticks  312 peor |Δu| 0 llegadas [True, False]/[True, True]
+P2 BBPSO_A|MN   semilla 147900010 N=3 ticks  541 peor |Δu| 0 llegadas [True, False, True]/[True, True, True]
+P2 paridad núcleo↔sim OK (peor 0)
+P3 ORCA_A|MN    heterogeneo/mezcla           semilla 149000000  igual
+P3 ORCA_A|MN    heterogeneo/mezcla           semilla 149000001  igual
+P3 ORCA_A|MN    extremos/mezcla              semilla 149100000  igual
+P3 ORCA_A|MN    extremos/mezcla              semilla 149100001  igual
+P3 ORCA_A|MN    iguales/mezcla               semilla 149200000  igual
+P3 ORCA_A|MN    iguales/mezcla               semilla 149200001  igual
+P3 ORCA_A|MN    extremos/gui_intercambio     semilla 149300000  igual
+P3 ORCA_A|MN    extremos/gui_intercambio     semilla 149300001  igual
+P3 AVOCADO_A|MN heterogeneo/mezcla           semilla 149000000  igual
+P3 AVOCADO_A|MN heterogeneo/mezcla           semilla 149000001  igual
+P3 AVOCADO_A|MN extremos/mezcla              semilla 149100000  igual
+P3 AVOCADO_A|MN extremos/mezcla              semilla 149100001  igual
+P3 AVOCADO_A|MN iguales/mezcla               semilla 149200000  igual
+P3 AVOCADO_A|MN iguales/mezcla               semilla 149200001  igual
+P3 AVOCADO_A|MN extremos/gui_intercambio     semilla 149300000  igual
+P3 AVOCADO_A|MN extremos/gui_intercambio     semilla 149300001  igual
+P3 BBPSO_A|MN   heterogeneo/mezcla           semilla 149000000  igual
+P3 BBPSO_A|MN   heterogeneo/mezcla           semilla 149000001  igual
+P3 BBPSO_A|MN   extremos/mezcla              semilla 149100000  igual
+P3 BBPSO_A|MN   extremos/mezcla              semilla 149100001  igual
+P3 BBPSO_A|MN   iguales/mezcla               semilla 149200000  igual
+P3 BBPSO_A|MN   iguales/mezcla               semilla 149200001  igual
+P3 BBPSO_A|MN   extremos/gui_intercambio     semilla 149300000  igual
+P3 BBPSO_A|MN   extremos/gui_intercambio     semilla 149300001  igual
+P3 reproduce 149 M OK
+COMPUERTA b12 a bordo: OK [True, True, True]

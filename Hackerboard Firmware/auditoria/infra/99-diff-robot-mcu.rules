@@ -1,0 +1,9 @@
+# Generado por add_lidar_udev.sh
+SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", ATTRS{serial}=="7289599d54e7ed118171646262c613ac", SYMLINK+="diff_robot_mcu", MODE="0660", GROUP="dialout", ENV{SYSTEMD_WANTS}=""
+# AVISO: "0001" es el serial de fabrica GENERICO de muchos modulos CP210x
+# (no es unico por unidad, a diferencia del serial del MCU de arriba). Hoy
+# funciona porque es el unico CP210x que no es el MCU, pero un LIDAR de
+# reemplazo con el mismo "0001" seguiria matcheando igual sin distinguirse.
+# Cambiar a matching por ruta USB seria mas fragil ante cambios de puerto/hub
+# que este defecto, asi que se deja tal cual a proposito (ver add_lidar_udev.sh).
+SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", ATTRS{serial}=="0001", SYMLINK+="diff_robot_lidar", MODE="0660", GROUP="dialout", ENV{SYSTEMD_WANTS}=""

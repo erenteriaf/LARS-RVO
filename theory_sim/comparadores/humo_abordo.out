@@ -1,0 +1,9 @@
+ "icp_ok": 147,  "d_meta_final": 0.037,  "t_nucleo_ms_p95": 2.519, HUMO orca literal OK 
+ "icp_ok": 148,  "d_meta_final": 0.035,  "t_nucleo_ms_p95": 3.547, HUMO orca reajustado OK 
+ "icp_ok": 147,  "d_meta_final": 0.036,  "t_nucleo_ms_p95": 4.551, HUMO avocado literal OK 
+ "icp_ok": 157,  "d_meta_final": 0.036,  "t_nucleo_ms_p95": 4.005, HUMO avocado reajustado OK 
+# 2026-11-23 BB-PSO con D5′ (configs.py actual); los FALLA de D5 quedan en humo_abordo_D5.out
+ "icp_ok": 159,  "d_meta_final": 0.031,  "t_nucleo_ms_p95": 15.491,  HUMO bbpso literal OK, 
+ "icp_ok": 156,  "d_meta_final": 0.018,  "t_nucleo_ms_p95": 34.48,  HUMO bbpso reajustado OK, 
+ "icp_ok": 166,  "d_meta_final": 0.02,  "t_nucleo_ms_p95": 1.895,  HUMO bbpso_voraz literal OK, 
+ "icp_ok": 173,  "d_meta_final": 0.017,  "t_nucleo_ms_p95": 1.937,  HUMO bbpso_voraz reajustado OK, 

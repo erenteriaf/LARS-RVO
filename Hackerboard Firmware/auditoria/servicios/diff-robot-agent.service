@@ -1,0 +1,26 @@
+[Unit]
+Description=Agente micro-ROS para la Hackerboard (serial 921600)
+After=docker.service network-online.target
+Requires=docker.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/diff-robot-agent
+# docker exec deja el proceso vivo DENTRO del contenedor si solo muere el
+# cliente. systemd ejecuta esto tambien antes de cada reinicio automatico, que
+# es justo lo que hace falta para no acumular agentes huerfanos.
+#
+# El patron para pkill -f NO puede ser solo "micro_ros_agent": esa subcadena
+# tambien aparece en la linea de compilacion de build_uros.sh
+# (--packages-up-to micro_ros_agent diff_robot_bringup sllidar_ros2), asi que
+# un pkill generico mata un build en curso en paralelo. Se empareja la
+# invocacion real completa del agente (serial + dispositivo), que no aparece
+# en el build.
+ExecStopPost=-/usr/bin/docker exec rosdev pkill -9 -f "micro_ros_agent serial --dev /dev/diff_robot_mcu"
+Restart=always
+# Era 5 s. Medido: el corte total de datos era de ~15 s; esto lo baja a ~11.
+RestartSec=2
+# systemd 237 NO soporta StandardOutput=append: -- el wrapper redirige su log.
+
+[Install]
+WantedBy=multi-user.target

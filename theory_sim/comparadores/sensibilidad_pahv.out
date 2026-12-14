@@ -1,0 +1,42 @@
+ORCAL_poli {"exito": 0.375, "contacto": 0.065, "contacto_robot": 13, "contacto_estructura": 0, "timeout": 0.56, "inversiones_por_min": 47.53119978651442, "ms_por_tick": 4.828107008730262, "robots_llegan": 0.36293436293436293}
+AVOCADOL_poli {"exito": 0.35, "contacto": 0.09, "contacto_robot": 18, "contacto_estructura": 0, "timeout": 0.56, "inversiones_por_min": 47.301827701583214, "ms_por_tick": 4.394098940360196, "robots_llegan": 0.3552123552123552}
+ORCAR_poli {"exito": 0.36, "contacto": 0.04, "contacto_robot": 8, "contacto_estructura": 0, "timeout": 0.6, "inversiones_por_min": 46.34100128966275, "ms_por_tick": 4.39319933084945, "robots_llegan": 0.36486486486486486}
+AVOCADOR_poli {"exito": 0.38, "contacto": 0.085, "contacto_robot": 17, "contacto_estructura": 0, "timeout": 0.535, "inversiones_por_min": 31.25839586257921, "ms_por_tick": 4.598322863396492, "robots_llegan": 0.3861003861003861}
+Exception in initializer:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 242, in _process_worker
+    initializer(*initargs)
+  File "/home/erenteria/Documents/Tec de Monterrey/MultiRoboticSystems/theory_sim/comparadores/sensibilidad_pahv.py", line 90, in _ini
+    _parchear(obst_orca)
+  File "/home/erenteria/Documents/Tec de Monterrey/MultiRoboticSystems/theory_sim/comparadores/sensibilidad_pahv.py", line 57, in _parchear
+    assert b in src
+           ^^^^^^^^
+AssertionError
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/erenteria/Documents/Tec de Monterrey/MultiRoboticSystems/theory_sim/comparadores/sensibilidad_pahv.py", line 123, in <module>
+    main(int(sys.argv[1]) if len(sys.argv) > 1 else 4)
+  File "/home/erenteria/Documents/Tec de Monterrey/MultiRoboticSystems/theory_sim/comparadores/sensibilidad_pahv.py", line 114, in main
+    R[nombre] = correr(nombre, metodo, kw, oo, procesos)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erenteria/Documents/Tec de Monterrey/MultiRoboticSystems/theory_sim/comparadores/sensibilidad_pahv.py", line 95, in correr
+    M = list(ex.map(SW._episodio, [(metodo, BANCO + k, k % 2 == 1, kw) for k in range(N)], chunksize=1))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 642, in _chain_from_iterable_of_lists
+    for element in iterable:
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+concurrent.futures.process.BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.
+ORCAL_poli_obst {"exito": 0.34, "contacto": 0.135, "contacto_robot": 25, "contacto_estructura": 2, "timeout": 0.525, "inversiones_por_min": 48.41405686783777, "ms_por_tick": 4.660329441208081, "robots_llegan": 0.33204633204633205}
+BBPSOL_poli {"exito": 0.56, "contacto": 0.18, "contacto_robot": 36, "contacto_estructura": 0, "timeout": 0.26, "inversiones_por_min": 75.52511485875327, "ms_por_tick": 105.78964034888875, "robots_llegan": 0.6235521235521235}
+FIN

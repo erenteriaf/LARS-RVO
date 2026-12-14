@@ -1,0 +1,107 @@
+{
+ "congelado_utc": "2026-11-14T07:46:06Z",
+ "sha256": {
+  "__init__.py": "97db4998869a3b303e4c709e3d1152a95c3c20ed9c2759f76cacbfa77cb0af55",
+  "aceptacion.py": "d97866e0e34f7093af6a435d8cac96af01fc48e453a13b38102cf6d72983e41c",
+  "dev.py": "07c95bde425664ef66fbff0046d638d9871277c003dd7e308e2495a984f9a0da",
+  "entorno.py": "cb59f0e6b86dbeee0a9d6a771adf3a30271287a7ade0a9bb7092c2a990e04fe9",
+  "escudo.py": "7997eabe08b07e421690dd8b97fab8de97a9b8168c35afb327c530c7b85f71e4",
+  "evaluar.py": "a33a4da23449a095e3dee8668919f16cdc46dc33227ffe783fbeb607324e4a7a",
+  "exportar.py": "97161a486ba90aca6f586edfc6db991a51ea91bdb639781bd94acfa3630f7078",
+  "humo.py": "d32424f35f2e324e9ed92517c0d947a05e79127ec9f34a1a6eece0ac3bbe12ed",
+  "linea_base.py": "4a68acba69d891e31e25fd65b627d3bde05118a78735c34961009f8cdad748fd",
+  "mappo.py": "cfd32f505a234bb5c253221c56329cf876c7d553b0d8c67a1491164edb86742a",
+  "mundo.py": "c46b5fef720d8d9e828256708659dc4e3766632db4d3811e1ad56597fb88a735",
+  "nominal.py": "1b201afcb820527aa5f0f1caaf5788533b8e3cd1107fb9b16052b214049a2d15",
+  "orquestador.py": "b533d4d4eca7b519309a70c1e47399c07b4ff49a0f32db5fbefac4fc35d841e2",
+  "params.py": "5c229ff76b5858debc41c088a67f8c1d805d281c94be317a8194f287782a77b4",
+  "percepcion.py": "20f48931d99e0640ef31c9e34fa0f39ee5d31a884a84413c7bd0c25fce28fe9c",
+  "perfil.py": "13025a13eb198805d925170156e3f4ed43f9ab1185bc01a5b74413c681cb364e",
+  "planta.py": "9e9a15a3fdd06907d53701e5eaf30d8450f3f8d9a0c2427e5f6f6a77eef5f11e",
+  "protocolo.py": "b6327fcdce7872fa0b2db18bfdeb2b3cf3e47c35f7c121ddd9b7cf8b99dc5345",
+  "red.py": "3d36482d6eb3ff7c4b2a6d37c93e71cc4ef75ff2da5cd8ea29be0333d9f786ab"
+ },
+ "perfil": {
+  "V13B_PERFIL": "v14",
+  "V13B_PISTA": "radial",
+  "V13B_ESTR": "r2",
+  "V13B_CAUTELA": "0.02,0.35,0.35,2.0,0.35,2.0,1.0,0.85",
+  "V13B_ALFA": "0.5,0.5,0.5",
+  "V13B_T_INV": "3",
+  "V13B_T_NH": "1.4",
+  "V13B_TIPO": "orig",
+  "V13B_DIR": "orig"
+ },
+ "cfg": {
+  "pasos_A": 20000000,
+  "pasos_B": 10000000,
+  "n_sem": 3,
+  "n_val": 1000,
+  "modelos": [
+   "alfa",
+   "mov"
+  ],
+  "mappo": {
+   "modelo": "alfa",
+   "etapa": "A",
+   "semilla": 130900000,
+   "directorio": "rl/results/v14/humo",
+   "iteraciones": 100,
+   "presupuesto_pasos": 0,
+   "n_trab": 16,
+   "pasos_iter": 16384,
+   "gamma": 0.995,
+   "lam": 0.95,
+   "clip": 0.2,
+   "epocas": 4,
+   "minilotes": 8,
+   "tramo": 32,
+   "c_ent": 0.003,
+   "c_vf": 0.5,
+   "max_grad": 0.5,
+   "lr0": 0.0003,
+   "lr1": 3e-05,
+   "kl_max": 0.03,
+   "estrato": "mezcla",
+   "p_guion": 0.3,
+   "cada_chk": 25,
+   "dispositivo": "auto",
+   "desde_A": "",
+   "max_segundos": 0.0
+  }
+ },
+ "semillas": {
+  "alfa_A": [
+   133000000,
+   133100000,
+   133200000
+  ],
+  "alfa_B": [
+   133300000,
+   133400000,
+   133500000
+  ],
+  "mov_A": [
+   133600000,
+   133700000,
+   133800000
+  ],
+  "mov_B": [
+   133900000,
+   134000000,
+   134100000
+  ],
+  "validacion": [
+   134000000,
+   134009999
+  ],
+  "confirmatorio_no_tocar": [
+   137000000,
+   138999999
+  ],
+  "humo_pruebas": [
+   130900000,
+   130999999
+  ]
+ }
+}

@@ -1,0 +1,27 @@
+V15a|M15     semilla 147900000 N=2 ticks  354  peor |Δu| 0  peor |Δobs| 0  llegadas [False, True]/[True, True]
+B1|M15       semilla 147900000 N=2 ticks  900  peor |Δu| 0  peor |Δobs| 0  llegadas [True, False]/[True, False]
+B1h|M15      semilla 147900000 N=2 ticks  618  peor |Δu| 0  peor |Δobs| 0  llegadas [True, False]/[True, True]
+ORCA|M15     semilla 147900000 N=2 ticks  494  peor |Δu| 0  peor |Δobs| 0  llegadas [True, False]/[True, True]
+AVOCADO|M15  semilla 147900000 N=2 ticks  834  peor |Δu| 0  peor |Δobs| 0  llegadas [True, False]/[True, True]
+BBPSO|M15    semilla 147900000 N=2 ticks  836  peor |Δu| 0  peor |Δobs| 0  llegadas [True, False]/[True, True]
+V15a|MN      semilla 147900000 N=2 ticks  370  peor |Δu| 0  peor |Δobs| 0  llegadas [False, True]/[True, True]
+B1|MN        semilla 147900000 N=2 ticks  420  peor |Δu| 0  peor |Δobs| 0  llegadas [True, False]/[True, True]
+B1h|MN       semilla 147900000 N=2 ticks  900  peor |Δu| 0  peor |Δobs| 0  llegadas [True, False]/[True, False]
+ORCA|MN      semilla 147900000 N=2 ticks  348  peor |Δu| 0  peor |Δobs| 0  llegadas [True, False]/[True, True]
+AVOCADO|MN   semilla 147900000 N=2 ticks  377  peor |Δu| 0  peor |Δobs| 0  llegadas [True, False]/[True, True]
+BBPSO|MN     semilla 147900000 N=2 ticks  478  peor |Δu| 0  peor |Δobs| 0  llegadas [True, False]/[True, True]
+ORCA_R|M15   semilla 147900000 N=2 ticks  657  peor |Δu| 0  peor |Δobs| 0  llegadas [True, False]/[True, True]
+AVOCADO_R|M15 semilla 147900000 N=2 ticks  454  peor |Δu| 0  peor |Δobs| 0  llegadas [True, False]/[True, True]
+BBPSO_R|M15  semilla 147900000 N=2 ticks  900  peor |Δu| 0  peor |Δobs| 0  llegadas [True, False]/[True, False]
+ORCA_R|MN    semilla 147900000 N=2 ticks  417  peor |Δu| 0  peor |Δobs| 0  llegadas [True, False]/[True, True]
+AVOCADO_R|MN semilla 147900000 N=2 ticks  297  peor |Δu| 0  peor |Δobs| 0  llegadas [True, False]/[True, True]
+BBPSO_R|MN   semilla 147900000 N=2 ticks  488  peor |Δu| 0  peor |Δobs| 0  llegadas [True, False]/[True, True]
+B1|M0        semilla 147900000 N=2 ticks  216  peor |Δu| 0  peor |Δobs| 0  llegadas [False, True]/[True, True]
+ORCA|M0      semilla 147900000 N=2 ticks  337  peor |Δu| 0  peor |Δobs| 0  llegadas [True, False]/[True, True]
+AVOCADO|M0   semilla 147900000 N=2 ticks  351  peor |Δu| 0  peor |Δobs| 0  llegadas [True, False]/[True, True]
+BBPSO|M0     semilla 147900000 N=2 ticks  435  peor |Δu| 0  peor |Δobs| 0  llegadas [True, False]/[True, True]
+G1-a PARIDAD núcleo↔sim OK (peor 0)
+G1-b B1h|M15   semilla 147900500  diferencias: ninguna
+G1-b B1|M15    semilla 147900500  diferencias: ninguna
+G1-b V15a|M15  semilla 147900500  diferencias: ninguna
+G1-b MÉTRICAS sim_marco = v15 OK

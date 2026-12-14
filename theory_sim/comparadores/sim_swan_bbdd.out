@@ -1,0 +1,2 @@
+bbpso_dd {"n": 200, "exito": 0.0, "contacto": 0.11, "contacto_robot": 0, "contacto_estructura": 22, "timeout": 0.89, "T_llegada_media": 44.62105263157895, "J_sigma_media": 65.12060126392072, "inversiones_por_min": 74.068915869362, "frac_parado": 0.23873088389469618, "holgura_min_mediana": 0.08226349816709966, "ms_por_tick": 95.4818556875562}
+guardado /home/erenteria/Documents/Tec de Monterrey/MultiRoboticSystems/theory_sim/comparadores/resultados/sim_swan_20261118_0159.json

@@ -1,0 +1,164 @@
+[
+ {
+  "brazo": "V15a|M15",
+  "semilla": 148000048,
+  "tipo": "heterogeneo",
+  "contacto": "estructura",
+  "holgura_disco_min": -0.0011460458497268289,
+  "holgura_huella_min": 0.11529340133335769,
+  "toque_huella": false
+ },
+ {
+  "brazo": "V15a|M15",
+  "semilla": 148000301,
+  "tipo": "heterogeneo",
+  "contacto": "estructura",
+  "holgura_disco_min": -0.0007020975129713447,
+  "holgura_huella_min": 0.005595983776486068,
+  "toque_huella": false
+ },
+ {
+  "brazo": "V15a|M15",
+  "semilla": 148200330,
+  "tipo": "iguales",
+  "contacto": "estructura",
+  "holgura_disco_min": -0.0006736704557427919,
+  "holgura_huella_min": 0.035642004950104056,
+  "toque_huella": false
+ },
+ {
+  "brazo": "V15a|M15",
+  "semilla": 148300044,
+  "tipo": "extremos",
+  "contacto": "estructura",
+  "holgura_disco_min": -0.0005079812078972734,
+  "holgura_huella_min": 0.10649661763397145,
+  "toque_huella": false
+ },
+ {
+  "brazo": "B1|M15",
+  "semilla": 148000491,
+  "tipo": "heterogeneo",
+  "contacto": "estructura",
+  "holgura_disco_min": -0.003157608285919211,
+  "holgura_huella_min": 0.10205394936599496,
+  "toque_huella": false
+ },
+ {
+  "brazo": "B1|M15",
+  "semilla": 148100181,
+  "tipo": "extremos",
+  "contacto": "estructura",
+  "holgura_disco_min": -0.0008667715658371433,
+  "holgura_huella_min": 0.08979765902086378,
+  "toque_huella": false
+ },
+ {
+  "brazo": "B1|M15",
+  "semilla": 148200264,
+  "tipo": "iguales",
+  "contacto": "estructura",
+  "holgura_disco_min": -8.321238861982994e-05,
+  "holgura_huella_min": 0.10030267422410291,
+  "toque_huella": false
+ },
+ {
+  "brazo": "B1|M15",
+  "semilla": 148200330,
+  "tipo": "iguales",
+  "contacto": "estructura",
+  "holgura_disco_min": -0.0014388583515237974,
+  "holgura_huella_min": 0.111100234368996,
+  "toque_huella": false
+ },
+ {
+  "brazo": "B1h|M15",
+  "semilla": 148200188,
+  "tipo": "iguales",
+  "contacto": "estructura",
+  "holgura_disco_min": -0.007318810991677971,
+  "holgura_huella_min": 0.10504904280784855,
+  "toque_huella": false
+ },
+ {
+  "brazo": "B1h|M15",
+  "semilla": 148200298,
+  "tipo": "iguales",
+  "contacto": "estructura",
+  "holgura_disco_min": -8.1352679486002e-05,
+  "holgura_huella_min": 0.10989176937186222,
+  "toque_huella": false
+ },
+ {
+  "brazo": "B1h|M15",
+  "semilla": 148300018,
+  "tipo": "extremos",
+  "contacto": "estructura",
+  "holgura_disco_min": -0.00014079300354494229,
+  "holgura_huella_min": 0.04807600791930222,
+  "toque_huella": false
+ },
+ {
+  "brazo": "B1h|M15",
+  "semilla": 148300235,
+  "tipo": "extremos",
+  "contacto": "estructura",
+  "holgura_disco_min": -0.0004489479341951985,
+  "holgura_huella_min": 0.10049837932467975,
+  "toque_huella": false
+ },
+ {
+  "brazo": "V15a|MN",
+  "semilla": 148100445,
+  "tipo": "extremos",
+  "contacto": "estructura",
+  "holgura_disco_min": -0.0005226967409215633,
+  "holgura_huella_min": 0.10697479471376715,
+  "toque_huella": false
+ },
+ {
+  "brazo": "B1|MN",
+  "semilla": 148000152,
+  "tipo": "heterogeneo",
+  "contacto": "estructura",
+  "holgura_disco_min": -6.935877998742734e-06,
+  "holgura_huella_min": 0.0401122539601142,
+  "toque_huella": false
+ },
+ {
+  "brazo": "B1|MN",
+  "semilla": 148300322,
+  "tipo": "extremos",
+  "contacto": "estructura",
+  "holgura_disco_min": -0.00041801681281247727,
+  "holgura_huella_min": 0.10988068612499441,
+  "toque_huella": false
+ },
+ {
+  "brazo": "B1h|MN",
+  "semilla": 148000270,
+  "tipo": "heterogeneo",
+  "contacto": "estructura",
+  "holgura_disco_min": -0.0009673952441442701,
+  "holgura_huella_min": 0.1091404056905522,
+  "toque_huella": false
+ },
+ {
+  "brazo": "B1h|MN",
+  "semilla": 148100445,
+  "tipo": "extremos",
+  "contacto": "estructura",
+  "holgura_disco_min": -0.0006528934509090201,
+  "holgura_huella_min": 0.10160219515080464,
+  "toque_huella": false
+ },
+ {
+  "brazo": "B1h|MN",
+  "semilla": 148200188,
+  "tipo": "iguales",
+  "contacto": "estructura",
+  "holgura_disco_min": -0.011951403339769073,
+  "holgura_huella_min": 0.07372185085535099,
+  "toque_huella": false
+ }
+]

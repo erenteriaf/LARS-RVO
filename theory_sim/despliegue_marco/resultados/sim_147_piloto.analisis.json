@@ -1,0 +1,657 @@
+{
+ "fuente": "despliegue_marco/resultados/sim_147_piloto.json",
+ "banco": 147,
+ "margen": 0.005,
+ "brazos": {
+  "V15a|M15": {
+   "n": 80,
+   "exito": 0.9625,
+   "exito_real": 0.7625,
+   "robots_llegan": 0.9885416666666668,
+   "contactos": 0.0,
+   "contactos_robot": 0.0,
+   "T_restringido": 29.0303125,
+   "P_ok": 0.5104166666666666,
+   "conflictos": 96,
+   "titubeo_dec_min": 10.846739977484527,
+   "giro_sitio": 0.05366743471582181,
+   "recorrido_recta": 1.3725145442935247,
+   "llegada_proximidad": 11,
+   "escudo_frac": 0.1767756272060955,
+   "c5": 62,
+   "c5n": 0,
+   "inv_final": 14831,
+   "v_min": 3166,
+   "seg_cpu_ep": 1.9828750000000004
+  },
+  "B1|M15": {
+   "n": 80,
+   "exito": 0.9375,
+   "exito_real": 0.75,
+   "robots_llegan": 0.98125,
+   "contactos": 0.0,
+   "contactos_robot": 0.0,
+   "T_restringido": 30.088437499999998,
+   "P_ok": 0.39805825242718446,
+   "conflictos": 103,
+   "titubeo_dec_min": 11.616561908205615,
+   "giro_sitio": 0.04996857322438718,
+   "recorrido_recta": 1.3564620566238335,
+   "llegada_proximidad": 11,
+   "escudo_frac": 0.16316208364065227,
+   "c5": 66,
+   "c5n": 0,
+   "inv_final": 15575,
+   "v_min": 2240,
+   "seg_cpu_ep": 1.269875
+  },
+  "B1h|M15": {
+   "n": 80,
+   "exito": 0.95,
+   "exito_real": 0.775,
+   "robots_llegan": 0.9833333333333334,
+   "contactos": 0.0,
+   "contactos_robot": 0.0,
+   "T_restringido": 29.384791666666665,
+   "P_ok": 0.48514851485148514,
+   "conflictos": 101,
+   "titubeo_dec_min": 10.980944038334355,
+   "giro_sitio": 0.05305443860191772,
+   "recorrido_recta": 1.3350146116205963,
+   "llegada_proximidad": 11,
+   "escudo_frac": 0.16396175556615508,
+   "c5": 67,
+   "c5n": 0,
+   "inv_final": 14515,
+   "v_min": 2386,
+   "seg_cpu_ep": 1.225375
+  },
+  "ORCA|M15": {
+   "n": 80,
+   "exito": 0.35,
+   "exito_real": 0.175,
+   "robots_llegan": 0.4739583333333333,
+   "contactos": 0.0,
+   "contactos_robot": 0.0,
+   "T_restringido": 70.75541666666666,
+   "P_ok": 0.3826086956521739,
+   "conflictos": 115,
+   "titubeo_dec_min": 24.005035253767904,
+   "giro_sitio": 0.27523962839699556,
+   "recorrido_recta": 1.18461232138005,
+   "llegada_proximidad": 27,
+   "escudo_frac": 0.06234143984236802,
+   "c5": 67,
+   "c5n": 0,
+   "inv_final": 82235,
+   "v_min": 4805,
+   "seg_cpu_ep": 3.0837499999999998
+  },
+  "AVOCADO|M15": {
+   "n": 80,
+   "exito": 0.3875,
+   "exito_real": 0.2125,
+   "robots_llegan": 0.503125,
+   "contactos": 0.0,
+   "contactos_robot": 0.0,
+   "T_restringido": 68.64322916666667,
+   "P_ok": 0.4298245614035088,
+   "conflictos": 114,
+   "titubeo_dec_min": 24.235841427879212,
+   "giro_sitio": 0.2667853703391352,
+   "recorrido_recta": 1.1602421647270686,
+   "llegada_proximidad": 24,
+   "escudo_frac": 0.061420489122981724,
+   "c5": 50,
+   "c5n": 0,
+   "inv_final": 80308,
+   "v_min": 4754,
+   "seg_cpu_ep": 3.2731250000000003
+  },
+  "BBPSO|M15": {
+   "n": 80,
+   "exito": 0.4125,
+   "exito_real": 0.2625,
+   "robots_llegan": 0.6322916666666666,
+   "contactos": 0.0,
+   "contactos_robot": 0.0,
+   "T_restringido": 69.33979166666668,
+   "P_ok": 0.7545454545454545,
+   "conflictos": 110,
+   "titubeo_dec_min": 31.777022764077618,
+   "giro_sitio": 0.17692190126853125,
+   "recorrido_recta": 1.6437670222147829,
+   "llegada_proximidad": 26,
+   "escudo_frac": 0.060533337048152766,
+   "c5": 39,
+   "c5n": 0,
+   "inv_final": 78226,
+   "v_min": 1584,
+   "seg_cpu_ep": 20.50075
+  },
+  "V15a|MN": {
+   "n": 80,
+   "exito": 0.925,
+   "exito_real": 0.7,
+   "robots_llegan": 0.9729166666666668,
+   "contactos": 0.0,
+   "contactos_robot": 0.0,
+   "T_restringido": 31.016041666666673,
+   "P_ok": 0.4583333333333333,
+   "conflictos": 96,
+   "titubeo_dec_min": 10.693574968158645,
+   "giro_sitio": 0.06571277159512454,
+   "recorrido_recta": 1.3157397604125651,
+   "llegada_proximidad": 14,
+   "escudo_frac": 0.2568706171263953,
+   "c5": 0,
+   "c5n": 71,
+   "inv_final": 15803,
+   "v_min": 4225,
+   "seg_cpu_ep": 2.4844999999999997
+  },
+  "B1|MN": {
+   "n": 80,
+   "exito": 0.9,
+   "exito_real": 0.65,
+   "robots_llegan": 0.96875,
+   "contactos": 0.0,
+   "contactos_robot": 0.0,
+   "T_restringido": 32.34979166666667,
+   "P_ok": 0.3469387755102041,
+   "conflictos": 98,
+   "titubeo_dec_min": 11.003987932184465,
+   "giro_sitio": 0.05732842021397678,
+   "recorrido_recta": 1.311614791353247,
+   "llegada_proximidad": 14,
+   "escudo_frac": 0.24157418768346917,
+   "c5": 0,
+   "c5n": 59,
+   "inv_final": 16169,
+   "v_min": 3132,
+   "seg_cpu_ep": 1.5145
+  },
+  "B1h|MN": {
+   "n": 80,
+   "exito": 0.8875,
+   "exito_real": 0.65,
+   "robots_llegan": 0.9697916666666668,
+   "contactos": 0.0,
+   "contactos_robot": 0.0,
+   "T_restringido": 31.840729166666666,
+   "P_ok": 0.41414141414141414,
+   "conflictos": 99,
+   "titubeo_dec_min": 10.771452326966445,
+   "giro_sitio": 0.05582575847007437,
+   "recorrido_recta": 1.2771442193956335,
+   "llegada_proximidad": 16,
+   "escudo_frac": 0.2509311287937155,
+   "c5": 0,
+   "c5n": 75,
+   "inv_final": 15065,
+   "v_min": 3748,
+   "seg_cpu_ep": 1.6147500000000001
+  },
+  "ORCA|MN": {
+   "n": 80,
+   "exito": 0.55,
+   "exito_real": 0.35,
+   "robots_llegan": 0.625,
+   "contactos": 0.0,
+   "contactos_robot": 0.0,
+   "T_restringido": 61.53052083333332,
+   "P_ok": 0.4434782608695652,
+   "conflictos": 115,
+   "titubeo_dec_min": 33.31807249814892,
+   "giro_sitio": 0.42767139479905436,
+   "recorrido_recta": 1.258057513846245,
+   "llegada_proximidad": 21,
+   "escudo_frac": 0.13722173326838263,
+   "c5": 0,
+   "c5n": 563,
+   "inv_final": 0,
+   "v_min": 0,
+   "seg_cpu_ep": 3.078375
+  },
+  "AVOCADO|MN": {
+   "n": 80,
+   "exito": 0.5875,
+   "exito_real": 0.4125,
+   "robots_llegan": 0.65,
+   "contactos": 0.0,
+   "contactos_robot": 0.0,
+   "T_restringido": 61.723749999999995,
+   "P_ok": 0.3652173913043478,
+   "conflictos": 115,
+   "titubeo_dec_min": 33.605614955871964,
+   "giro_sitio": 0.4338165198271753,
+   "recorrido_recta": 1.3044307908452697,
+   "llegada_proximidad": 17,
+   "escudo_frac": 0.1256819637540783,
+   "c5": 0,
+   "c5n": 540,
+   "inv_final": 0,
+   "v_min": 0,
+   "seg_cpu_ep": 3.232625
+  },
+  "BBPSO|MN": {
+   "n": 80,
+   "exito": 0.7,
+   "exito_real": 0.475,
+   "robots_llegan": 0.8239583333333333,
+   "contactos": 0.0,
+   "contactos_robot": 0.0,
+   "T_restringido": 55.14093749999999,
+   "P_ok": 0.5225225225225225,
+   "conflictos": 111,
+   "titubeo_dec_min": 39.02799385860802,
+   "giro_sitio": 0.26988001755840607,
+   "recorrido_recta": 1.404313195574939,
+   "llegada_proximidad": 18,
+   "escudo_frac": 0.1420640228750058,
+   "c5": 0,
+   "c5n": 430,
+   "inv_final": 0,
+   "v_min": 0,
+   "seg_cpu_ep": 14.256499999999999
+  },
+  "ORCA_R|M15": {
+   "n": 80,
+   "exito": 0.275,
+   "exito_real": 0.175,
+   "robots_llegan": 0.4125,
+   "contactos": 0.0,
+   "contactos_robot": 0.0,
+   "T_restringido": 74.12135416666666,
+   "P_ok": 0.44642857142857145,
+   "conflictos": 112,
+   "titubeo_dec_min": 23.918825303566734,
+   "giro_sitio": 0.2807573708194451,
+   "recorrido_recta": 1.2037494960956245,
+   "llegada_proximidad": 18,
+   "escudo_frac": 0.05563591219932019,
+   "c5": 57,
+   "c5n": 0,
+   "inv_final": 86010,
+   "v_min": 5142,
+   "seg_cpu_ep": 3.7432500000000006
+  },
+  "AVOCADO_R|M15": {
+   "n": 80,
+   "exito": 0.475,
+   "exito_real": 0.3375,
+   "robots_llegan": 0.54375,
+   "contactos": 0.0,
+   "contactos_robot": 0.0,
+   "T_restringido": 66.04864583333332,
+   "P_ok": 0.40350877192982454,
+   "conflictos": 114,
+   "titubeo_dec_min": 21.352549882217208,
+   "giro_sitio": 0.2887021475256769,
+   "recorrido_recta": 1.2384504108368652,
+   "llegada_proximidad": 21,
+   "escudo_frac": 0.0766394314219647,
+   "c5": 52,
+   "c5n": 0,
+   "inv_final": 61462,
+   "v_min": 3922,
+   "seg_cpu_ep": 4.1925
+  },
+  "BBPSO_R|M15": {
+   "n": 80,
+   "exito": 0.0875,
+   "exito_real": 0.0625,
+   "robots_llegan": 0.2583333333333333,
+   "contactos": 0.0125,
+   "contactos_robot": 0.0125,
+   "T_restringido": 82.25562500000001,
+   "P_ok": 0.39215686274509803,
+   "conflictos": 102,
+   "titubeo_dec_min": 36.26378526435638,
+   "giro_sitio": 0.24,
+   "recorrido_recta": 1.5861882511832976,
+   "llegada_proximidad": 7,
+   "escudo_frac": 0.058340577405597394,
+   "c5": 56,
+   "c5n": 0,
+   "inv_final": 84583,
+   "v_min": 1578,
+   "seg_cpu_ep": 29.438625000000002
+  },
+  "ORCA_R|MN": {
+   "n": 80,
+   "exito": 0.4625,
+   "exito_real": 0.325,
+   "robots_llegan": 0.575,
+   "contactos": 0.0,
+   "contactos_robot": 0.0,
+   "T_restringido": 65.86864583333333,
+   "P_ok": 0.391304347826087,
+   "conflictos": 115,
+   "titubeo_dec_min": 32.668440360445885,
+   "giro_sitio": 0.42777777777777776,
+   "recorrido_recta": 1.2737389655612903,
+   "llegada_proximidad": 17,
+   "escudo_frac": 0.12396213797051214,
+   "c5": 0,
+   "c5n": 612,
+   "inv_final": 0,
+   "v_min": 0,
+   "seg_cpu_ep": 3.585
+  },
+  "AVOCADO_R|MN": {
+   "n": 80,
+   "exito": 0.6375,
+   "exito_real": 0.4625,
+   "robots_llegan": 0.70625,
+   "contactos": 0.0,
+   "contactos_robot": 0.0,
+   "T_restringido": 59.60187499999999,
+   "P_ok": 0.42105263157894735,
+   "conflictos": 114,
+   "titubeo_dec_min": 24.22543671749859,
+   "giro_sitio": 0.3806760204081633,
+   "recorrido_recta": 1.3972233021148615,
+   "llegada_proximidad": 20,
+   "escudo_frac": 0.1695391411576624,
+   "c5": 0,
+   "c5n": 407,
+   "inv_final": 0,
+   "v_min": 0,
+   "seg_cpu_ep": 3.4395000000000002
+  },
+  "BBPSO_R|MN": {
+   "n": 80,
+   "exito": 0.625,
+   "exito_real": 0.4875,
+   "robots_llegan": 0.7416666666666667,
+   "contactos": 0.0,
+   "contactos_robot": 0.0,
+   "T_restringido": 61.67395833333334,
+   "P_ok": 0.4482758620689655,
+   "conflictos": 116,
+   "titubeo_dec_min": 38.607699828157756,
+   "giro_sitio": 0.3498981065555672,
+   "recorrido_recta": 1.49592973581291,
+   "llegada_proximidad": 15,
+   "escudo_frac": 0.1253922289173696,
+   "c5": 0,
+   "c5n": 483,
+   "inv_final": 0,
+   "v_min": 0,
+   "seg_cpu_ep": 17.4935
+  },
+  "B1|M0": {
+   "n": 80,
+   "exito": 0.775,
+   "exito_real": 0.7125,
+   "robots_llegan": 0.834375,
+   "contactos": 0.225,
+   "contactos_robot": 0.0625,
+   "T_restringido": 34.657291666666666,
+   "P_ok": 0.44660194174757284,
+   "conflictos": 103,
+   "titubeo_dec_min": 14.692781032843294,
+   "giro_sitio": 0.04056401115224645,
+   "recorrido_recta": 1.2818248233912666,
+   "llegada_proximidad": 0,
+   "escudo_frac": 0.0,
+   "c5": 0,
+   "c5n": 0,
+   "inv_final": 0,
+   "v_min": 0,
+   "seg_cpu_ep": 1.0025
+  },
+  "ORCA|M0": {
+   "n": 80,
+   "exito": 0.4625,
+   "exito_real": 0.425,
+   "robots_llegan": 0.5927083333333334,
+   "contactos": 0.025,
+   "contactos_robot": 0.025,
+   "T_restringido": 63.13677083333333,
+   "P_ok": 0.43636363636363634,
+   "conflictos": 110,
+   "titubeo_dec_min": 50.28401039209439,
+   "giro_sitio": 0.4778955314009662,
+   "recorrido_recta": 1.390860108797762,
+   "llegada_proximidad": 0,
+   "escudo_frac": 0.0,
+   "c5": 0,
+   "c5n": 0,
+   "inv_final": 0,
+   "v_min": 0,
+   "seg_cpu_ep": 3.598375
+  },
+  "AVOCADO|M0": {
+   "n": 80,
+   "exito": 0.475,
+   "exito_real": 0.3875,
+   "robots_llegan": 0.5854166666666666,
+   "contactos": 0.025,
+   "contactos_robot": 0.025,
+   "T_restringido": 63.91229166666667,
+   "P_ok": 0.4,
+   "conflictos": 110,
+   "titubeo_dec_min": 50.28268552702851,
+   "giro_sitio": 0.4837433412539409,
+   "recorrido_recta": 1.3891984488128062,
+   "llegada_proximidad": 0,
+   "escudo_frac": 0.0,
+   "c5": 0,
+   "c5n": 0,
+   "inv_final": 0,
+   "v_min": 0,
+   "seg_cpu_ep": 3.583625
+  },
+  "BBPSO|M0": {
+   "n": 80,
+   "exito": 0.625,
+   "exito_real": 0.5375,
+   "robots_llegan": 0.7020833333333334,
+   "contactos": 0.225,
+   "contactos_robot": 0.225,
+   "T_restringido": 56.2934375,
+   "P_ok": 0.48695652173913045,
+   "conflictos": 115,
+   "titubeo_dec_min": 84.26418027062421,
+   "giro_sitio": 0.32354624542124544,
+   "recorrido_recta": 1.4238677467887704,
+   "llegada_proximidad": 0,
+   "escudo_frac": 0.0,
+   "c5": 0,
+   "c5n": 0,
+   "inv_final": 0,
+   "v_min": 0,
+   "seg_cpu_ep": 15.803625
+  }
+ },
+ "potencia": [
+  {
+   "marco": "M15",
+   "comparador": "ORCA",
+   "n_piloto": 80,
+   "d_exito": 0.5875,
+   "sd": 0.5203151430635724,
+   "p_cont_a": 0.0,
+   "p_cont_b": 0.0,
+   "por_n": {
+    "400": {
+     "semiancho_exito": 0.05098994705077037,
+     "LS_contactos": 0.017103387495211064
+    },
+    "800": {
+     "semiancho_exito": 0.03605533733194272,
+     "LS_contactos": 0.008625456005800582
+    },
+    "1200": {
+     "semiancho_exito": 0.029439059655727032,
+     "LS_contactos": 0.005766884673882087
+    },
+    "1600": {
+     "semiancho_exito": 0.025494973525385184,
+     "LS_contactos": 0.0043314081882859035
+    },
+    "2400": {
+     "semiancho_exito": 0.020816558714319897,
+     "LS_contactos": 0.002891780619608769
+    }
+   }
+  },
+  {
+   "marco": "M15",
+   "comparador": "AVOCADO",
+   "n_piloto": 80,
+   "d_exito": 0.55,
+   "sd": 0.525308830202394,
+   "p_cont_a": 0.0,
+   "p_cont_b": 0.0,
+   "por_n": {
+    "400": {
+     "semiancho_exito": 0.051479319397877935,
+     "LS_contactos": 0.017103387495211064
+    },
+    "800": {
+     "semiancho_exito": 0.03640137583710766,
+     "LS_contactos": 0.008625456005800582
+    },
+    "1200": {
+     "semiancho_exito": 0.029721598912063545,
+     "LS_contactos": 0.005766884673882087
+    },
+    "1600": {
+     "semiancho_exito": 0.025739659698938967,
+     "LS_contactos": 0.0043314081882859035
+    },
+    "2400": {
+     "semiancho_exito": 0.02101634413842685,
+     "LS_contactos": 0.002891780619608769
+    }
+   }
+  },
+  {
+   "marco": "M15",
+   "comparador": "BBPSO",
+   "n_piloto": 80,
+   "d_exito": 0.5,
+   "sd": 0.5511782546095504,
+   "p_cont_a": 0.0,
+   "p_cont_b": 0.0,
+   "por_n": {
+    "400": {
+     "semiancho_exito": 0.05401447640481832,
+     "LS_contactos": 0.017103387495211064
+    },
+    "800": {
+     "semiancho_exito": 0.0381940025480878,
+     "LS_contactos": 0.008625456005800582
+    },
+    "1200": {
+     "semiancho_exito": 0.031185272492458546,
+     "LS_contactos": 0.005766884673882087
+    },
+    "1600": {
+     "semiancho_exito": 0.02700723820240916,
+     "LS_contactos": 0.0043314081882859035
+    },
+    "2400": {
+     "semiancho_exito": 0.022051317652567747,
+     "LS_contactos": 0.002891780619608769
+    }
+   }
+  },
+  {
+   "marco": "MN",
+   "comparador": "ORCA",
+   "n_piloto": 80,
+   "d_exito": 0.35,
+   "sd": 0.5758867680544963,
+   "p_cont_a": 0.0,
+   "p_cont_b": 0.0,
+   "por_n": {
+    "400": {
+     "semiancho_exito": 0.05643586622799922,
+     "LS_contactos": 0.017103387495211064
+    },
+    "800": {
+     "semiancho_exito": 0.03990618371195511,
+     "LS_contactos": 0.008625456005800582
+    },
+    "1200": {
+     "semiancho_exito": 0.03258326255868506,
+     "LS_contactos": 0.005766884673882087
+    },
+    "1600": {
+     "semiancho_exito": 0.02821793311399961,
+     "LS_contactos": 0.0043314081882859035
+    },
+    "2400": {
+     "semiancho_exito": 0.023039845908427944,
+     "LS_contactos": 0.002891780619608769
+    }
+   }
+  },
+  {
+   "marco": "MN",
+   "comparador": "AVOCADO",
+   "n_piloto": 80,
+   "d_exito": 0.2875,
+   "sd": 0.5994459467191138,
+   "p_cont_a": 0.0,
+   "p_cont_b": 0.0,
+   "por_n": {
+    "400": {
+     "semiancho_exito": 0.05874462331239895,
+     "LS_contactos": 0.017103387495211064
+    },
+    "800": {
+     "semiancho_exito": 0.04153872150244664,
+     "LS_contactos": 0.008625456005800582
+    },
+    "1200": {
+     "semiancho_exito": 0.033916224082856695,
+     "LS_contactos": 0.005766884673882087
+    },
+    "1600": {
+     "semiancho_exito": 0.029372311656199475,
+     "LS_contactos": 0.0043314081882859035
+    },
+    "2400": {
+     "semiancho_exito": 0.023982392041230465,
+     "LS_contactos": 0.002891780619608769
+    }
+   }
+  },
+  {
+   "marco": "MN",
+   "comparador": "BBPSO",
+   "n_piloto": 80,
+   "d_exito": 0.225,
+   "sd": 0.5506038112490916,
+   "p_cont_a": 0.0,
+   "p_cont_b": 0.0,
+   "por_n": {
+    "400": {
+     "semiancho_exito": 0.05395818198993546,
+     "LS_contactos": 0.017103387495211064
+    },
+    "800": {
+     "semiancho_exito": 0.0381541963855812,
+     "LS_contactos": 0.008625456005800582
+    },
+    "1200": {
+     "semiancho_exito": 0.031152770896872052,
+     "LS_contactos": 0.005766884673882087
+    },
+    "1600": {
+     "semiancho_exito": 0.02697909099496773,
+     "LS_contactos": 0.0043314081882859035
+    },
+    "2400": {
+     "semiancho_exito": 0.022028335553929156,
+     "LS_contactos": 0.002891780619608769
+    }
+   }
+  }
+ ]
+}

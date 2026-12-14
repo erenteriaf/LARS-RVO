@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SWARM01 — Consola de Diagnóstico</title>
+<style>
+  :root{
+    --bg:#080b12; --panel:#0e141f; --panel2:#131b2a; --line:#1e2b40;
+    --fg:#c8d6e8; --dim:#61748f; --cyan:#22d3ee; --amber:#fbbf24;
+    --green:#34d399; --red:#f43f5e; --violet:#a78bfa;
+    --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--mono);
+       font-size:14px;line-height:1.4;
+       background-image:radial-gradient(circle at 20% 0%,#12203a 0%,transparent 55%),
+                        radial-gradient(circle at 85% 100%,#1a1030 0%,transparent 55%);
+       background-attachment:fixed;min-height:100vh}
+  .wrap{max-width:1180px;margin:0 auto;padding:16px}
+
+  header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+         border:1px solid var(--line);background:linear-gradient(180deg,#101a2b,#0b1119);
+         padding:12px 16px;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
+  h1{margin:0;font-size:17px;letter-spacing:.16em;color:var(--cyan);text-transform:uppercase}
+  .sub{color:var(--dim);font-size:11px;letter-spacing:.1em}
+  .spacer{flex:1}
+  .chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;
+        border:1px solid var(--line);background:#0b1119;font-size:11px;letter-spacing:.08em}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--dim);box-shadow:0 0 8px currentColor}
+  .dot.on{background:var(--green);color:var(--green)}
+  .dot.off{background:var(--red);color:var(--red)}
+  .dot.warn{background:var(--amber);color:var(--amber)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-top:14px}
+  .panel{border:1px solid var(--line);background:var(--panel);padding:14px;
+         clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+  .panel h2{margin:0 0 12px;font-size:11px;letter-spacing:.18em;color:var(--amber);
+            text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:8px}
+
+  button{font-family:var(--mono);font-size:12px;letter-spacing:.08em;cursor:pointer;
+         background:var(--panel2);color:var(--fg);border:1px solid var(--line);
+         padding:11px 8px;transition:all .08s;text-transform:uppercase;user-select:none;
+         -webkit-user-select:none;touch-action:manipulation}
+  button:hover{border-color:var(--cyan);color:var(--cyan);background:#16243a}
+  button:active,button.held{background:var(--cyan);color:#04121a;border-color:var(--cyan);
+                            box-shadow:0 0 18px rgba(34,211,238,.5)}
+  button.rev:hover{border-color:var(--violet);color:var(--violet)}
+  button.rev:active,button.rev.held{background:var(--violet);color:#0d0620;border-color:var(--violet);
+                                    box-shadow:0 0 18px rgba(167,139,250,.5)}
+  .estop{width:100%;padding:16px;font-size:15px;font-weight:700;letter-spacing:.2em;
+         background:#2a0b14;color:var(--red);border-color:var(--red)}
+  .estop:hover{background:var(--red);color:#fff;border-color:var(--red);box-shadow:0 0 24px rgba(244,63,94,.6)}
+
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .pad .mid{grid-column:2}
+
+  label{display:block;font-size:10px;letter-spacing:.14em;color:var(--dim);
+        text-transform:uppercase;margin:12px 0 5px}
+  input[type=range]{width:100%;accent-color:var(--cyan);background:transparent}
+
+  .bar{height:20px;background:#060a10;border:1px solid var(--line);position:relative;overflow:hidden}
+  .bar i{position:absolute;top:0;bottom:0;left:50%;background:var(--cyan);
+         box-shadow:0 0 12px rgba(34,211,238,.6);transition:width .08s,left .08s}
+  .bar i.neg{background:var(--violet);box-shadow:0 0 12px rgba(167,139,250,.6)}
+  .bar u{position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line);text-decoration:none}
+
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  td{padding:5px 4px;border-bottom:1px solid #16202f}
+  td:first-child{color:var(--dim);letter-spacing:.06em}
+  td:last-child{text-align:right;color:var(--fg)}
+  .big{font-size:20px;color:var(--cyan)}
+  .flag{display:inline-block;padding:2px 8px;font-size:10px;letter-spacing:.1em;border:1px solid}
+  .flag.ok{color:var(--green);border-color:#14532d;background:#031a10}
+  .flag.bad{color:var(--red);border-color:#571427;background:#1e0710}
+
+  #log{height:150px;overflow-y:auto;background:#050810;border:1px solid var(--line);
+       padding:8px;font-size:11px;line-height:1.6}
+  #log div{color:var(--dim)} #log div span{color:var(--cyan)}
+  #log div.err span{color:var(--red)}
+  .hint{color:var(--dim);font-size:11px;margin-top:10px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <h1>SWARM01 · Consola de Diagnóstico</h1>
+    <div class="sub">Hackerboard ESP32 · micro-ROS serial 921600</div>
+  </div>
+  <div class="spacer"></div>
+  <span class="chip"><i class="dot" id="dLink"></i> ENLACE</span>
+  <span class="chip"><i class="dot" id="dEn"></i> HABILITADO</span>
+  <span class="chip"><i class="dot" id="dStall"></i> BLOQUEO</span>
+</header>
+
+<div class="grid">
+
+  <div class="panel">
+    <h2>Rueda izquierda</h2>
+    <div class="bar"><u></u><i id="barL"></i></div>
+    <table><tr><td>velocidad</td><td class="big" id="vL">—</td></tr>
+           <tr><td>posición</td><td id="pL">—</td></tr>
+           <tr><td>saturado</td><td id="satL">—</td></tr>
+           <tr><td>bloqueo</td><td id="stL">—</td></tr></table>
+    <label>Consigna · <span id="spLtxt">2.0</span> rad/s</label>
+    <input type="range" id="spL" min="0.3" max="8" step="0.1" value="2">
+    <div class="pair" style="margin-top:10px">
+      <button data-wheel="L" data-dir="1">▲ Adelante</button>
+      <button class="rev" data-wheel="L" data-dir="-1">▼ Reversa</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Rueda derecha</h2>
+    <div class="bar"><u></u><i id="barR"></i></div>
+    <table><tr><td>velocidad</td><td class="big" id="vR">—</td></tr>
+           <tr><td>posición</td><td id="pR">—</td></tr>
+           <tr><td>saturado</td><td id="satR">—</td></tr>
+           <tr><td>bloqueo</td><td id="stR">—</td></tr></table>
+    <label>Consigna · <span id="spRtxt">2.0</span> rad/s</label>
+    <input type="range" id="spR" min="0.3" max="8" step="0.1" value="2">
+    <div class="pair" style="margin-top:10px">
+      <button data-wheel="R" data-dir="1">▲ Adelante</button>
+      <button class="rev" data-wheel="R" data-dir="-1">▼ Reversa</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Ambas ruedas</h2>
+    <div class="pad">
+      <div></div><button class="mid" data-both="fwd">▲</button><div></div>
+      <button data-both="left">◀ Giro</button>
+      <button class="rev" data-both="back">▼</button>
+      <button data-both="right">Giro ▶</button>
+    </div>
+    <label>Consigna · <span id="spBtxt">2.0</span> rad/s por rueda</label>
+    <input type="range" id="spB" min="0.3" max="8" step="0.1" value="2">
+    <div style="margin-top:14px"><button class="estop" id="estop">■ PARO DE EMERGENCIA</button></div>
+    <p class="hint">Los botones son <b>mantener presionado</b>. Al soltar, o si el
+      navegador deja de responder 1 s, el servidor manda ceros automáticamente.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Telemetría del firmware</h2>
+    <table>
+      <tr><td>firmware</td><td id="tFw">—</td></tr>
+      <tr><td>uptime</td><td id="tUp">—</td></tr>
+      <tr><td>jitter del lazo</td><td id="tJit">—</td></tr>
+      <tr><td>edad del comando</td><td id="tAge">—</td></tr>
+      <tr><td>comandos malos</td><td id="tBad">—</td></tr>
+      <tr><td>heap / mínimo</td><td id="tHeap">—</td></tr>
+      <tr><td>reloj sincronizado</td><td id="tSync">—</td></tr>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>Odometría</h2>
+    <table>
+      <tr><td>x</td><td class="big" id="oX">—</td></tr>
+      <tr><td>y</td><td class="big" id="oY">—</td></tr>
+      <tr><td>yaw</td><td id="oYaw">—</td></tr>
+      <tr><td>vel. lineal</td><td id="oV">—</td></tr>
+      <tr><td>vel. angular</td><td id="oW">—</td></tr>
+      <tr><td>msgs ruedas / odom</td><td id="oN">—</td></tr>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>Registro</h2>
+    <div id="log"></div>
+  </div>
+
+</div>
+</div>
+
+<script>
+(function(){
+  var API = '';                       // mismo origen
+  var held = null, holdTimer = null;
+
+  function log(msg, isErr){
+    var d = document.createElement('div');
+    if(isErr) d.className = 'err';
+    var t = new Date().toTimeString().slice(0,8);
+    d.innerHTML = t + ' <span>' + msg + '</span>';
+    var box = document.getElementById('log');
+    box.appendChild(d); box.scrollTop = box.scrollHeight;
+    while(box.children.length > 200) box.removeChild(box.firstChild);
+  }
+
+  // El servidor ahora exige X-Gui-Token en cada POST (S7). Como do_GET no se
+  // toco, no hay una ruta que reparta el token: se pide una vez al operador y
+  // se guarda en este navegador. Un token rechazado lo borra para volver a
+  // pedirlo, en vez de reintentar en bucle contra el mismo valor invalido.
+  var TOKEN_KEY = 'gui_token';
+  function getToken(){
+    var t = localStorage.getItem(TOKEN_KEY);
+    if(!t){
+      t = window.prompt('Token de acceso (lo entrega el operador):') || '';
+      localStorage.setItem(TOKEN_KEY, t);
+    }
+    return t;
+  }
+
+  function post(path, body){
+    return fetch(API + path, {
+      method:'POST',
+      headers:{'Content-Type':'application/json', 'X-Gui-Token': getToken()},
+      body: JSON.stringify(body||{})
+    }).then(function(r){
+      if(r.status === 401){
+        localStorage.removeItem(TOKEN_KEY);
+        log('token rechazado, se pedira de nuevo', true);
+      }
+      return r.json();
+    });
+  }
+
+  function sendWheels(l, r){ return post('/api/cmd', {left:l, right:r}); }
+
+  // --- mantener presionado: reenvia a 10 Hz mientras el boton este abajo ---
+  function startHold(btn, getCmd){
+    if(held) return;
+    held = btn; btn.classList.add('held');
+    var c = getCmd();
+    log('comando ' + c[0].toFixed(2) + ' / ' + c[1].toFixed(2) + ' rad/s');
+    var fire = function(){
+      var v = getCmd();
+      sendWheels(v[0], v[1])['catch'](function(){ log('fallo al enviar', true); stopHold(); });
+    };
+    fire();
+    holdTimer = setInterval(fire, 100);
+  }
+  function stopHold(){
+    if(holdTimer){ clearInterval(holdTimer); holdTimer = null; }
+    if(held){ held.classList.remove('held'); held = null; }
+    post('/api/stop').then(function(){ log('parado'); })['catch'](function(){});
+  }
+
+  function bind(btn, getCmd){
+    ['mousedown','touchstart'].forEach(function(e){
+      btn.addEventListener(e, function(ev){ ev.preventDefault(); startHold(btn, getCmd); });
+    });
+    ['mouseup','mouseleave','touchend','touchcancel'].forEach(function(e){
+      btn.addEventListener(e, function(){ if(held===btn) stopHold(); });
+    });
+  }
+
+  var spL = document.getElementById('spL'), spR = document.getElementById('spR'),
+      spB = document.getElementById('spB');
+  function syncLabels(){
+    document.getElementById('spLtxt').textContent = (+spL.value).toFixed(1);
+    document.getElementById('spRtxt').textContent = (+spR.value).toFixed(1);
+    document.getElementById('spBtxt').textContent = (+spB.value).toFixed(1);
+  }
+  [spL,spR,spB].forEach(function(s){ s.addEventListener('input', syncLabels); });
+  syncLabels();
+
+  document.querySelectorAll('[data-wheel]').forEach(function(b){
+    bind(b, function(){
+      var d = +b.dataset.dir;
+      if(b.dataset.wheel === 'L') return [d * (+spL.value), 0];
+      return [0, d * (+spR.value)];
+    });
+  });
+  document.querySelectorAll('[data-both]').forEach(function(b){
+    bind(b, function(){
+      var s = +spB.value, m = b.dataset.both;
+      if(m === 'fwd')   return [ s,  s];
+      if(m === 'back')  return [-s, -s];
+      if(m === 'left')  return [-s,  s];
+      return [ s, -s];
+    });
+  });
+
+  document.getElementById('estop').addEventListener('click', function(){
+    stopHold();
+    post('/api/stop').then(function(){ log('PARO DE EMERGENCIA', true); });
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.code === 'Space'){ e.preventDefault(); stopHold(); log('paro por barra espaciadora', true); }
+  });
+  window.addEventListener('blur', function(){ if(held) stopHold(); });
+
+  // --- telemetria ---
+  function setDot(id, state){
+    var el = document.getElementById(id);
+    el.className = 'dot ' + state;
+  }
+  function bar(id, val, max){
+    var el = document.getElementById(id);
+    var f = Math.max(-1, Math.min(1, val / max));
+    var w = Math.abs(f) * 50;
+    el.style.width = w + '%';
+    el.style.left = f >= 0 ? '50%' : (50 - w) + '%';
+    el.className = f < 0 ? 'neg' : '';
+  }
+  function flag(id, bad, okTxt, badTxt){
+    var el = document.getElementById(id);
+    el.innerHTML = '<span class="flag ' + (bad ? 'bad' : 'ok') + '">' +
+                   (bad ? badTxt : okTxt) + '</span>';
+  }
+
+  var failStreak = 0;
+  function poll(){
+    fetch(API + '/api/telemetry', {cache:'no-store'})
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        failStreak = 0;
+        var s = d.status || {};
+        setDot('dLink', d.link ? 'on' : 'off');
+        setDot('dEn', s.enabled ? 'on' : 'warn');
+        setDot('dStall', (s.stall_l || s.stall_r) ? 'off' : 'on');
+
+        document.getElementById('vL').textContent = d.wheels.left.toFixed(3);
+        document.getElementById('vR').textContent = d.wheels.right.toFixed(3);
+        document.getElementById('pL').textContent = d.positions.left.toFixed(2) + ' rad';
+        document.getElementById('pR').textContent = d.positions.right.toFixed(2) + ' rad';
+        bar('barL', d.wheels.left, 11.5);
+        bar('barR', d.wheels.right, 11.5);
+        flag('satL', !!s.sat_l, 'normal', 'SATURADO');
+        flag('satR', !!s.sat_r, 'normal', 'SATURADO');
+        flag('stL', !!s.stall_l, 'libre', 'BLOQUEADA');
+        flag('stR', !!s.stall_r, 'libre', 'BLOQUEADA');
+
+        document.getElementById('tFw').textContent = s.fw || '—';
+        document.getElementById('tUp').textContent = (s.up_s || 0) + ' s';
+        document.getElementById('tJit').textContent = (s.jitter_us || 0) + ' µs';
+        document.getElementById('tAge').textContent = (s.cmd_age_ms || 0) + ' ms';
+        document.getElementById('tBad').textContent = (s.bad_cmds != null ? s.bad_cmds : '—');
+        document.getElementById('tHeap').textContent = (s.heap || 0) + ' / ' + (s.heap_min || 0);
+        document.getElementById('tSync').textContent = s.synced ? 'sí' : 'no';
+
+        document.getElementById('oX').textContent = d.pose.x.toFixed(3);
+        document.getElementById('oY').textContent = d.pose.y.toFixed(3);
+        document.getElementById('oYaw').textContent =
+          (d.pose.yaw * 180 / Math.PI).toFixed(1) + '°';
+        document.getElementById('oV').textContent = d.twist.v.toFixed(3) + ' m/s';
+        document.getElementById('oW').textContent = d.twist.w.toFixed(3) + ' rad/s';
+        document.getElementById('oN').textContent = d.counts.js + ' / ' + d.counts.od;
+      })
+      ['catch'](function(){
+        failStreak++;
+        setDot('dLink','off');
+        if(failStreak === 3) log('sin respuesta del servidor', true);
+      });
+  }
+  setInterval(poll, 200);
+  poll();
+  log('consola iniciada');
+})();
+</script>
+</body>
+</html>

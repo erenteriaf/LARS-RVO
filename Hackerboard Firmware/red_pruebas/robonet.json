@@ -1,0 +1,20 @@
+{
+  "host": {"usuario": "arasaka", "ip": "192.168.55.1"},
+  "llave": "~/.ssh/diff_robot_jetson",
+  "known_hosts": "~/.ssh/robonet_known_hosts",
+  "robots": {
+    "swarm01": {"nombre": "robot1", "alias": "r1", "usuario": "swarm01",
+                "ips": ["10.42.0.11", "192.168.100.240", "swarm01.local"],
+                "token_archivo": "~/diff_robot_ws/.gui_token"},
+    "swarm02": {"nombre": "robot2", "alias": "r2", "usuario": "swarm02",
+                "ips": ["10.42.0.12", "192.168.100.57", "swarm02.local"],
+                "token_archivo": "~/diff_robot_ws/.gui_token"},
+    "swarm03": {"nombre": "robot3", "alias": "r3", "usuario": "swarm03",
+                "ips": ["10.42.0.13", "swarm03.local", "192.168.100.61"],
+                "token_archivo": "~/diff_robot_ws/.gui_token"},
+    "swarm04": {"nombre": "robot4", "alias": "r4", "usuario": "swarm04",
+                "ips": ["10.42.0.14"],
+                "token_archivo": "~/diff_robot_ws/.gui_token"}
+  },
+  "ping": {"cuenta": 10, "intervalo": 0.2}
+}

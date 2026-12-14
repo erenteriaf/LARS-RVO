@@ -1,0 +1,23 @@
+V15a|M15     n=80 errores=0 éxito=0.963 contacto=0.000  14 s
+B1|M15       n=80 errores=0 éxito=0.938 contacto=0.000  7 s
+B1h|M15      n=80 errores=0 éxito=0.950 contacto=0.000  7 s
+ORCA|M15     n=80 errores=0 éxito=0.350 contacto=0.000  18 s
+AVOCADO|M15  n=80 errores=0 éxito=0.388 contacto=0.000  18 s
+BBPSO|M15    n=80 errores=0 éxito=0.412 contacto=0.000  112 s
+V15a|MN      n=80 errores=0 éxito=0.925 contacto=0.000  15 s
+B1|MN        n=80 errores=0 éxito=0.900 contacto=0.000  9 s
+B1h|MN       n=80 errores=0 éxito=0.887 contacto=0.000  10 s
+ORCA|MN      n=80 errores=0 éxito=0.550 contacto=0.000  17 s
+AVOCADO|MN   n=80 errores=0 éxito=0.588 contacto=0.000  19 s
+BBPSO|MN     n=80 errores=0 éxito=0.700 contacto=0.000  84 s
+ORCA_R|M15   n=80 errores=0 éxito=0.275 contacto=0.000  21 s
+AVOCADO_R|M15 n=80 errores=0 éxito=0.475 contacto=0.000  23 s
+BBPSO_R|M15  n=80 errores=0 éxito=0.087 contacto=0.013  165 s
+ORCA_R|MN    n=80 errores=0 éxito=0.463 contacto=0.000  21 s
+AVOCADO_R|MN n=80 errores=0 éxito=0.637 contacto=0.000  20 s
+BBPSO_R|MN   n=80 errores=0 éxito=0.625 contacto=0.000  98 s
+B1|M0        n=80 errores=0 éxito=0.775 contacto=0.225  6 s
+ORCA|M0      n=80 errores=0 éxito=0.463 contacto=0.025  21 s
+AVOCADO|M0   n=80 errores=0 éxito=0.475 contacto=0.025  21 s
+BBPSO|M0     n=80 errores=0 éxito=0.625 contacto=0.225  90 s
+guardado /home/erenteria/Documents/Tec de Monterrey/MultiRoboticSystems/theory_sim/despliegue_marco/resultados/sim_147_piloto.json

@@ -1,0 +1,26 @@
+MEJOR ORCA {"T": 1.0006871746770227, "eps_max": 0.0866784884434767, "r": 0.22811587075951645, "tau": 3.320207174119261, "tau_obst": 2.4781985268512954} Q=0.7333 exito_real=0.767 contacto=0.0083
+MEJOR AVOCADO {"T": 1.2100333040638742, "eps_max": 0.10458651396251001, "r": 0.20824466504076244, "tau": 2.1207691888769578, "tau_obst": 1.6522425887664716, "a": 1.2354552294711265, "kappa": 17.71590331917775, "eps_e": 1.889949526342749, "delta_A": 0.45500392630897546} Q=0.7417 exito_real=0.775 contacto=0.0083
+MEJOR BBPSO {"T_nh": 0.8762331912050719, "eps_max": 0.09788744557446014, "r": 0.18504520338473887, "d_safe": 0.6260077473515736, "alfa": 2.4975622124461534, "beta": 5.913972361921868, "T_h": 2.3996101413069697} Q=0.5750 exito_real=0.775 contacto=0.0250
+ajuste M0 congelado sha256 f4cd377b57b7879be97c31b2b7fb22647295b33f3a12a862be7bd26a820c3bfb
+ORCA     cand i=23  Q1=0.7333  Q2=0.6600  exito_real=0.710  contacto=0.0100  err=0
+ORCA     cand i= 2  Q1=0.7167  Q2=0.7180  exito_real=0.718  contacto=0.0040  err=0
+ORCA     cand i=33  Q1=0.7167  Q2=0.6120  exito_real=0.682  contacto=0.0120  err=0
+ELEGIDO ORCA i=2 {"T": 1.1345, "eps_max": 0.0961, "tau": 3.3775, "tau_obst": 3.3775, "r": 0.2301}  frontera=['r']
+AVOCADO  cand i=14  Q1=0.7417  Q2=0.6880  exito_real=0.758  contacto=0.0120  err=0
+AVOCADO  cand i=26  Q1=0.7167  Q2=0.5800  exito_real=0.710  contacto=0.0180  err=0
+AVOCADO  cand i= 2  Q1=0.7083  Q2=0.7040  exito_real=0.704  contacto=0.0040  err=0
+ELEGIDO AVOCADO i=2 {"T": 1.0419, "eps_max": 0.1146, "tau": 1.6955, "tau_obst": 1.6955, "a": 1.4341, "kappa": 10.9757, "eps_e": 1.5589, "delta_A": 0.3127, "r": 0.2301}  frontera=['r']
+BBPSO    cand i= 6  Q1=0.5750  Q2=0.2520  exito_real=0.722  contacto=0.0520  err=0
+BBPSO    cand i=35  Q1=0.5500  Q2=0.2300  exito_real=0.740  contacto=0.0560  err=0
+BBPSO    cand i=30  Q1=0.4833  Q2=0.0220  exito_real=0.712  contacto=0.0740  err=0
+ELEGIDO BBPSO i=6 {"T_nh": 0.8762, "eps_max": 0.0979, "r": 0.185, "d_safe": 0.626, "alfa": 2.4976, "beta": 5.914, "T_h": 2.3996}  frontera=[]
+etapa 2 M0 sha256 11b506db698cbed508db76b46ffc70f4faa1d15e6adbd8218e558adcaf29a1f6
+V15a|M15       n=2000 errores=0 exito_real=0.754 contacto=0.0045  309 s
+V15a|MN        n=2000 errores=0 exito_real=0.716 contacto=0.0005  338 s
+ORCA_0|M0      n=2000 errores=0 exito_real=0.719 contacto=0.0105  301 s
+AVOCADO_0|M0   n=2000 errores=0 exito_real=0.705 contacto=0.0090  330 s
+BBPSO_0|M0     n=2000 errores=0 exito_real=0.720 contacto=0.0535  1674 s
+ORCA_A|MN      n=2000 errores=0 exito_real=0.671 contacto=0.0000  317 s
+AVOCADO_A|MN   n=2000 errores=0 exito_real=0.654 contacto=0.0000  338 s
+BBPSO_A|MN     n=2000 errores=0 exito_real=0.673 contacto=0.0010  1652 s
+guardado /home/erenteria/Documents/Tec de Monterrey/MultiRoboticSystems/theory_sim/despliegue_marco3/resultados/sim_149_m3.json

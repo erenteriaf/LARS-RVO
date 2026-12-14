@@ -1,0 +1,198 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage[a4paper,margin=1.8cm,top=1.7cm,bottom=1.8cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=black]{hyperref}
+\setlist{nosep,leftmargin=1.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\pend}{\textcolor{red!70!black}{\textbf{[decisión tuya]}}}
+\newcommand{\cam}[1]{\textcolor{blue!60!black}{#1}}
+
+\title{\vspace{-1.2cm}\textbf{V15: requisitos y diseño de la política final --- versión 2 (auditada)}\\[2pt]
+\large Prioridad con efecto aprendido, sin titubeo y sin rodeos innecesarios}
+\author{Proyecto RVO($\alpha$) --- \texttt{theory\_sim/v15/doc/requisitos\_v15.tex} (v1: \texttt{requisitos\_v15\_v1.tex})}
+\date{2026-11-20}
+
+\begin{document}
+\maketitle
+\vspace{-0.8cm}
+
+\section*{Qué cambió respecto de la v1}
+La v1 se auditó con un \textbf{consejo de cuatro agentes} independientes (recompensa y aprendizaje; sim2real y despliegue; métricas y
+protocolo; implementación y cómputo). Los cuatro dictaminaron \emph{aprobado condicionado a sus arreglos}; todos los arreglos están
+aplicados en el paquete \texttt{v15/} (findings \S AAAAAA-108). En \cam{azul}, lo que cambia frente a la v1. Lo más importante:
+\begin{enumerate}
+  \item El diagnóstico de la v1 («suma cero») era \textbf{falso}: la regla a mano sube el tiempo total. La prioridad, en la pila
+        desplegada, \textbf{no ahorra tiempo}: lo reparte con pérdida (\S\ref{sec:diag}, \S\ref{sec:oraculo}).
+  \item Se entrena con \textbf{la misma pila que corre a bordo} (capas C1--C3, C5, desconocidos, llegada por pose creída, radio 0.18) y
+        con el \textbf{contacto de la huella real}; la v1 entrenaba con un contacto a 0.46~m que el escudo de 0.18 viola.
+  \item El término de derecho de paso se reformuló para que no se pueda «farmear» y se \textbf{calibró} su peso con un oráculo: con el
+        valor pequeño de la v1 ninguna conducta con prioridad gana al nominal (otra vez el nulo).
+\end{enumerate}
+
+\section{Diagnóstico corregido: por qué la prioridad no se aprendió}\label{sec:diag}
+\begin{enumerate}
+  \item \cam{\textbf{No era de suma cero; era de suma negativa.}} Con los episodios pareados de \S AAAAAA-65, la regla a mano sube el
+        tiempo medio sin ponderar \textbf{+0.94~s por agente} [0.33, 1.57]; con pesos 10:1 la razón de $J_\sigma$ con/sin regla es 1.005
+        [0.981, 1.032]. Los pesos solos no vuelven rentable ordenar con ese mecanismo.
+  \item \cam{\textbf{Señal mínima y poca exploración.}} Ordenar bien vale $\approx0.6$ por conflicto frente a una desviación del retorno
+        por episodio $\approx15$ (SNR $\approx0.04$); en la etapa B la desviación de la acción era 0.17 y la KL caía de $3\cdot10^{-4}$ a
+        $10^{-5}$; horizonte efectivo de GAE $\approx1.8$~s.
+  \item \cam{\textbf{El incentivo, no sólo el canal.}} V14-M, con palanca completa sobre $(v,\omega)$, también salió nulo.
+  \item \cam{\textbf{Dar efecto a la prioridad cuesta tiempo a los dos robots}} (oráculo, \S\ref{sec:oraculo}): cuando el de $\sigma$
+        baja cede (frena o asume toda la evasión), el de $\sigma$ alta \emph{también} llega más tarde (29.2 $\to$ 30.0--32.8~s). Con ORCA
+        recíproco y el escudo, un robot que cede sigue siendo un obstáculo más tiempo.
+\end{enumerate}
+\textbf{Consecuencia:} si se quiere que la prioridad tenga efecto (requisito no negociable del 13-nov), la recompensa tiene que pagar
+por el \emph{orden} en sí, con un peso suficiente para compensar su costo; y la eficiencia se juzga como un \emph{costo acotado}, no
+como ganancia.
+
+\section{Requisitos}\label{sec:req}
+\begin{description}[leftmargin=1.2em,style=nextline]
+  \item[RF1 --- Prioridad con efecto causal.] En los conflictos con $|\Delta\sigma|\ge0.5$ prevalece más a menudo el de mayor $\sigma$
+        que en la ablación ($\sigma=0.5$) y que con la regla a mano. Dos variantes: \textbf{V15-aprendida} (sin regla) y
+        \textbf{V15-mano} (regla $\alpha(\sigma)=0.5+0.5(0.5-\sigma)$), decisión del usuario del 20-nov.
+  \item[RF2 --- Conducta legible.] El de $\sigma$ baja cede de forma visible; con $\sigma$ iguales, desempate sin bloqueo.
+  \item[RF3 --- Sin comunicación.] Cada robot ve su LIDAR, odometría, pose a bordo, meta y su propia $\sigma$.
+  \item[RF4 --- Seguridad independiente.] El escudo no recibe $\alpha$ ni $\sigma$. \cam{Se entrena con la geometría, las capas y el
+        escudo que se despliegan.}
+  \item[RF5 --- Sin titubeo.] \cam{Medido en dos señales: el $\omega$ de \emph{decisión} (nominal + política, antes de C2 y del escudo) y
+        el $\omega$ \emph{enviado}.}
+  \item[RF6 --- Sin rodeos innecesarios.] \cam{Recorrido/recta y giro \emph{excedente} (giro total menos el giro inicial hacia la meta).}
+  \item[RN1 --- Despliegue.] A bordo a 10~Hz; \cam{tiempo del núcleo p95 $<20$~ms y p99.9 $<60$~ms (hoy: p95 9--14~ms, máximo
+        33--48~ms)}; exportable a NumPy (paridad con torch $3\cdot10^{-8}$, medida).
+  \item[RN2/RN3 --- Robustez y trazabilidad.] Aleatorización medida (\S\ref{sec:sim2real}); prerregistro y bancos nuevos (\S\ref{sec:proto}).
+\end{description}
+
+\section{Diseño (paquete \texttt{v15/})}\label{sec:mdp}
+
+\subsection{Entrenar con la pila desplegada \cam{(S2R-1, S2R-3)}}
+\begin{itemize}
+  \item \texttt{capas.py}, \textbf{el mismo código en la simulación y a bordo}: llegada por pose \emph{creída} ($d\le0.15$~m y quieto)
+        + C3 (meta ocupada), C2 (sin inversión de giro en 3~s con una pista a $<1.6$~m), C1 ($v_{\min}=0.05$), C5 (desbloqueo/escape a
+        los 2~s, con el giro en el sitio verificado contra la huella), objetos desconocidos como robots quietos, parar al llegar.
+        T\_INV del nominal = 0 (como a bordo). \textbf{C4 (rodeo con submetas) se quita} del despliegue de V15.
+  \item Radio entre robots $R_{\text{robot}}=0.18$ dentro del perfil congelado; $v_{\max}=0.20$ fija.
+  \item \textbf{Contacto robot--robot con la huella real orientada} (casco convexo del CAD + 1~cm; frente--frente 0.13~m, lado--lado
+        0.24, trasera--trasera 0.47); paredes y cajas con el disco $R_B$. Cercanía robot--robot penalizada sólo a $<4$~cm.
+  \item Bono de llegada sólo si la distancia \emph{verdadera} a la meta es $\le0.25$~m.
+\end{itemize}
+
+\subsection{Conflictos y derecho de paso \cam{(REC-3, MET D1--D2)}}
+Una sola definición (\texttt{conflictos.py}) sobre poses verdaderas en simulación y OptiTrack en la arena.
+\begin{itemize}
+  \item \textbf{Ventana}, como mucho una por par y episodio: se abre con distancia $<1.5$~m, ambos a $>0.5$~m de su meta y máximo
+        acercamiento de las trayectorias de \emph{intención} (recta a la meta a 0.185~m/s) con $0<t_{cpa}\le8$~s y $d_{cpa}\le0.8$~m;
+        se cierra con distancia $>2$~m, llegada de uno, o distancia creciente $0.2$~m sobre el mínimo durante 5 ticks.
+  \item \textbf{Prevalece} el de mayor avance hacia su meta dentro de la ventana, $A_k=d_k(t_0)-d_k(t)$; diferencia $<0.1$~m = empate
+        (cuenta como \emph{no} correcto en RF1).
+  \item \textbf{Derecho de paso} (sólo V15-aprendida): $\Psi_{ij}=-\lambda_c|\sigma_i-\sigma_j|\,\mathrm{clip}\!\big((A_{\text{baja}}-A_{\text{alta}})/0.3,0,1\big)$,
+        pagado tick a tick como $\Delta\Psi$ a los dos robots. La suma por conflicto es $\Psi(t_{\text{cierre}})\le0$: no hay premio por
+        crear conflictos y el crédito llega a tiempo.
+  \item \textbf{Pesos 10:1 sólo en ventanas disputadas} ($\sigma$ distintas), peso 1 fuera \cam{(REC-4: con 10:1 global, ir lento todo el
+        episodio le salía barato al de $\sigma$ baja)}. La tarea es la de V14 (potencial con la distancia); $T^{\text{solo}}$ es una
+        constante por escena y no cambia el gradiente.
+  \item $\lambda_c$: ver \S\ref{sec:oraculo}.
+\end{itemize}
+
+\subsection{Acción, observación y red}
+\begin{itemize}
+  \item \textbf{V15-$\alpha$}, $a=(a_\alpha,a_s)$: $\alpha$ como V14; \cam{factor de ceder $s=\mathrm{clip}(1+0.7a_s,\,0.3,\,1/h(\alpha))$
+        con $|\Delta s|\le0.1$ por tick}, que multiplica la rapidez de crucero junto con $h(\alpha)$. Con $a\equiv0$ el mando es
+        \textbf{exactamente} el nominal (verificado bit a bit).
+  \item \textbf{V15-M}: \cam{la corrección $(c_v,c_\omega)$ sigue al objetivo $(a_vV_{\max},a_\omega W_{\max})$ con pendiente 0.02~m/s y
+        0.06~rad/s por tick} (los incrementos de 0.3~rad/s de la v1 eran la pendiente que ya existía). La penalización de inversión
+        ($-0.5$) se aplica al $\omega$ de decisión.
+  \item \textbf{Observación 127} = las 113 de V14 ($\sigma$ en la 112) + por pista $t^*$, $d^*$ de máximo acercamiento y la historia de su
+        rapidez \emph{por identificador} + el estado de la acción. \textbf{Crítico}: 37 + 5 del estado de la ventana de conflicto.
+  \item \textbf{Etapa A común} a las dos variantes (con $\sigma=0.5$ son idénticas). Etapa B (misma semilla en las dos):
+        aprendida = rama con $\sigma$ y compuerta $(2\sigma_{ef}-1)$; mano = regla $\alpha(\sigma)$ + rama residual del mismo tamaño
+        \emph{sin} $\sigma$ ni compuerta, mismos pesos y ventanas, sin derecho de paso.
+  \item $\sigma_{ef}$ decae hacia 0.5 sólo tras 6~s de bloqueo. Exploración en B: desviación inicial 0.37, entropía 0.01 el primer
+        30~\%, $\lambda_{GAE}=0.97$, $P(\sigma=0.5)=0.1$ y 20~\% de episodios con $\sigma$ iguales.
+\end{itemize}
+
+\subsection{Escenas}
+50~\% formaciones de la GUI (\texttt{experimento.js}: intercambio, frontal, cruce, rotación, convoy; 2--4 robots; arena de 3.94~m;
+rotación, escala y ruido; 0--3 cajas; robot muerto con $p=0.3$) y 50~\% las escenas de V14 (que ya dan $\approx72$~\% de conflictos
+reales). \cam{Sin currículo} (añadía 50--100~\% de cómputo; V14 aprendió sin él).
+
+\section{Sim2real: aleatorización (corregida con lo medido)}\label{sec:sim2real}
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}lLL@{}}\toprule
+Aspecto & Medido (arena 19/20-nov) & Entrenamiento V15 \\\midrule
+Ganancia de giro & r1--r3 0.95--1.06; r4 0.47 & 85~\% U[0.8, 1.25], 15~\% U[0.45, 0.8] ($<0.7$ fuera de contrato) \\
+Zona muerta & 0.03--0.05~m/s & cuerpo: $v$ U[0.02, 0.05]~m/s; giro en el sitio U[0.10, 0.20]~rad/s \\
+Retardo & 0.10--0.27~s & U[0.08, 0.30] (+2~\% de cola) \\
+Inercia de giro & 24--38$^\circ$ & ya cubierta por la planta (19/27/38$^\circ$ p5/p50/p95) \\
+Localización & mapa+ICP p95 5--19~cm; error final 6--13~cm & mapa (95~\%): OU $\sigma$ U[0.015, 0.06] + sesgo $\le0.07$~m + saltos 0.1--0.3~m cada $\sim$60~s; medido (5~\%) \\
+LIDAR & 6.5--7.7~Hz & 6.5--8~Hz \cam{(orden de rayos: configuración fija, no se aleatoriza)} \\
+Ciclo & 0.099--0.104~s & 0.10~s \cam{(la fluctuación $\pm30$~\% de la v1 no tenía base)} \\
+Detección del otro & sólo la cabeza; quieto = estructura & igual + desconocidos (C\_desc) \\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Oráculo de la recompensa y calibración de $\lambda_c$}\label{sec:oraculo}
+Antes de prerregistrar se comprobó con políticas \emph{de guion} (verdad del simulador, 300 escenas pareadas) si la recompensa premia una
+conducta con prioridad:
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lccccc@{}}\toprule
+Política & $P_{ok}$ & $T$ medio (s) & $J_\sigma$ & contactos & retorno ($\lambda_c=3$) \\\midrule
+P0 nominal & 0.40 & 28.9 & 28.8 & 0 & $-27.7$ \\
+P1 ceder frenando en conflicto & 0.69 & 35.8 & 34.7 & 4 & $-36.8$ \\
+P2 lento todo el episodio si $\sigma<0.5$ & 0.63 & 37.2 & 33.9 & 0 & $-43.7$ \\
+P3 ceder por $\alpha$ coordinado & 0.51 & 29.7 & 29.5 & 0 & $-29.9$ \\
+P4 P3 + frenar a 0.7 & 0.58 & 31.1 & 30.3 & 1 & $-29.7$ \\\bottomrule
+\end{tabular}
+\end{table}
+Con $\lambda_c=3$ (el de la v1) \textbf{ninguna cesión gana al nominal}: el aprendiz volvería a ignorar la prioridad. Como $\Psi$ es lineal
+en $\lambda_c$, una corrida da todas: P4$-$P0 $=-2.0$ [$-4.1$, 0.0] con 3; $+0.5$ [$-1.8$, 2.7] con 20; $+2.0$ [$-0.6$, 4.5] con 30;
+\textbf{$+4.2$ [1.2, 7.2] con 45}, y siempre supera a la regla rígida P2. \textbf{$\lambda_c=45$} (aprobado el 23-nov). Costo esperado: unos
++7~\% de tiempo medio frente al nominal (P4). Riesgo: un término grande puede volver agresivo al de $\sigma$ alta; lo vigilan el contacto
+($-100$), el escudo independiente y el filtro de seguridad de la selección.
+
+\section{Métricas, criterios y protocolo (a prerregistrar)}\label{sec:proto}
+\textbf{Calibración} en el entorno V15 (banco 140~M, 200 escenas por celda): $P_{ok}$ de B1 (sin regla) 0.38--0.44, de B1h (regla a
+mano) 0.45--0.52, de V14-M 0.43--0.47; titubeo de decisión del nominal $\approx$12--14/min y enviado $\approx$0.6--1.3/min (C2 bloquea
+casi todo); contactos de la huella 0--2~\% en las referencias. Los umbrales de la v1 ($P_{ok}\ge80$~\%, titubeo $\le2$/min sobre una
+señal ambigua, $J_\sigma\le0.95$) no eran alcanzables ni coherentes: se sustituyen por criterios relativos a las referencias.
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}lLL@{}}\toprule
+Hipótesis & Simulación (bancos 143~M y 144~M; las dos deben pasar; IC 97.5~\% pareados) & Arena \\\midrule
+H-S (compuerta) & contactos de huella $\le1.5$~\% y diferencia con B1h: límite superior $\le+0.5$~pp & 0 contactos (huella + OptiTrack) \\
+H-P1 aprendida & $P_{ok}-P_{ok}(\text{abl})$: límite inferior $\ge+0.10$; $P_{ok}-P_{ok}(\text{B1h})$: límite inferior $>0$ & $\hat P_{ok}\ge0.65$, límite inferior $>0.5$ \\
+H-P2 mano & $P_{ok}-P_{ok}(\text{B1h})$: límite inferior $\ge-0.05$ & descriptivo \\
+RF5 & enviado: $\le$ B1h $+0.3$/min (límite superior); decisión: diferencia con B1h, límite superior $\le+0.5$/min & descriptivo \\
+Costo & $T$ medio / B1h: límite superior $\le1.10$ (aprendida), $\le1.03$ (mano) & descriptivo \\
+RF6 & recorrido/recta y giro excedente: medianas $\le$ las de B1h $+0.05$ / $+0^\circ$ & descriptivo \\
+Aprendida vs mano & bilateral, descriptivo & descriptivo \\\bottomrule
+\end{tabularx}
+\end{table}
+Brazos pareados: B1, B1h, V15, abl ($\sigma=0.5$ en todo), V14-$\alpha$ y V14-M desplegados (corren en el entorno V15 con obs[:113]).
+\textbf{Bancos nuevos 140--149~M} (140 desarrollo/calibración/oráculo/humo; 141 entrenamiento; 142 validación; 143--144 confirmatorio;
+145 reserva). \textbf{Selección} (validación 142~M, 1000 episodios, $\sigma$ heterogéneas y $\{1,1,0,0\}$): filtros duros frente a B1h
+(contactos, éxito real, titubeo enviado); aprendida $\to$ mayor $P_{ok}$; mano $\to$ menor $J_\sigma$ con $P_{ok}\ge P_{ok}(\text{B1h})-0.03$.
+Si ninguna semilla pasa, el modelo \textbf{falla} (no se relaja nada). \textbf{Arena}: $\sigma=\{1,1,0,0\}$ en cuadrado latino (rotando
+entre robots y esquinas), bloques aleatorizados de un brazo cada uno; la corrida es la unidad.
+
+\section{Cómputo y calendario}
+Rendimiento medido en el humo: 4\,500 pasos-agente/s (A) y 3\,900 (B). \textbf{Modelo $\alpha$} (las dos variantes, 3 semillas): A común
+$3\times10$~M + B $2\times3\times10$~M + validación $\approx$\textbf{6.5~h}. \textbf{Modelo M}: A $3\times20$~M (seguía aprendiendo en V14)
++ B $2\times3\times10$~M $\approx$\textbf{8~h}. Los dos: $\approx$14.5~h (no caben en paralelo: el techo es la CPU). Martes 24 =
+comparación física y cierre: entrenando hoy en la noche, $\alpha$ estaría el sábado temprano y M el sábado en la tarde; el paquete de
+despliegue (núcleo V15 con las capas comunes y paridad) se hace mientras entrena; arena con V15 el domingo o lunes \pend.
+
+\section*{Decisión del usuario (2026-11-23) y estado}
+«Ok. Dale, lanza V15. Todo el proceso, para que para el martes podamos tener V15 entrenado y probar en la arena.» Se aprobaron
+$\lambda_c=45$ y los dos modelos ($\alpha$ primero, luego M). Prerregistro en findings \S AAAAAA-109; protocolo congelado
+(\texttt{rl/results/v15/protocol.json}) y entrenamiento lanzado el 23-nov a las 02:08.
+\end{document}

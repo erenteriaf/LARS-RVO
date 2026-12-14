@@ -1,0 +1,9 @@
+ "icp_ok": 147,  "d_meta_final": 0.037,  "t_nucleo_ms_p95": 2.519, HUMO orca literal OK 
+ "icp_ok": 148,  "d_meta_final": 0.035,  "t_nucleo_ms_p95": 3.547, HUMO orca reajustado OK 
+ "icp_ok": 147,  "d_meta_final": 0.036,  "t_nucleo_ms_p95": 4.551, HUMO avocado literal OK 
+ "icp_ok": 157,  "d_meta_final": 0.036,  "t_nucleo_ms_p95": 4.005, HUMO avocado reajustado OK 
+ "icp_ok": 399,  "d_meta_final": 0.623,  "t_nucleo_ms_p95": 33.491, HUMO bbpso literal FALLA 
+ "icp_ok": 399,  "d_meta_final": 0.879,  "t_nucleo_ms_p95": 32.404, HUMO bbpso reajustado FALLA 
+ "icp_ok": 398,  "d_meta_final": 0.631,  "t_nucleo_ms_p95": 2.825, HUMO bbpso_voraz literal FALLA 
+ "icp_ok": 398,  "d_meta_final": 0.868,  "t_nucleo_ms_p95": 6.29, HUMO bbpso_voraz reajustado FALLA 
+7 passed in 1.36s

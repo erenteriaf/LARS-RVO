@@ -1,0 +1,19 @@
+[Unit]
+Description=Consola de diagnostico del robot (HTTP 8080)
+After=docker.service diff-robot-agent.service
+Requires=docker.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/diff-robot-gui
+# docker exec deja el proceso vivo DENTRO del contenedor si solo muere el
+# cliente. systemd ejecuta esto tambien antes de cada reinicio automatico, que
+# es justo lo que hace falta para no acumular agentes huerfanos.
+ExecStopPost=-/usr/bin/docker exec rosdev pkill -9 -f robot_gui
+Restart=always
+# Era 5 s. Medido: el corte total de datos era de ~15 s; esto lo baja a ~11.
+RestartSec=2
+# systemd 237 NO soporta StandardOutput=append: -- el wrapper redirige su log.
+
+[Install]
+WantedBy=multi-user.target

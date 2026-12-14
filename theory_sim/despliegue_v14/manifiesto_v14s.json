@@ -1,0 +1,25 @@
+{
+ "paquete": "v14s",
+ "nota": "copia de v14r con R_ROBOT configurable (V14S_R_ROBOT, defecto 0.10) (2026-11-19)",
+ "sha256": {
+  "__init__.py": "6ef665e9c609fd3b5199cd85ea65bd1cd27dc03588e2658087ef13910a22d88a",
+  "aceptacion.py": "37409b5951847c5c3e30577bbadff6e13d85a9b266b5d8cb2da35d6da4f457b5",
+  "dev.py": "a502665bad52f932cd5f8f6db2802a696ee56fd7867d7c119ecf43c260dee522",
+  "entorno.py": "ed11db6379e3198f0d04f59b69e8455b89820a53041abd13d5eb53656ad38126",
+  "escudo.py": "5718c254462caa6102652f9920b23689ee01a8b1193824676d5281320fb05c1a",
+  "evaluar.py": "91359b256d29b28228080adeb6e80e5e0a160b794c989e799c62084e2d9d0d0e",
+  "exportar.py": "c8612d2fbf55e8dad2a9864e3505af53f7c5e8503e77beef605979d0346fdda6",
+  "humo.py": "341f4f37cc8202e7d038f5a610f6bf50ba5aa2db88ccca223a84596c0aba7a87",
+  "linea_base.py": "2ae7abd5327c758cbdb45d90dd8b4c4d84e557b030fba2dc30fd8df1eb53f11c",
+  "mappo.py": "b15d456789f4c28448245d6bde61702f4dfa61f9033044673a456379d8919596",
+  "mundo.py": "a6af6fd4e9d2d2dc1bd7b4f8e24ec1a1def9887de5339516b9498e35d26a1657",
+  "nominal.py": "0a9ac8cc3fa74c98fdaa18e5e970572d4d86c5756e2344b765770b84ba93795c",
+  "orquestador.py": "b5e71e12338392a5ecf958f4fab0ab0db15cd4d6b83b3d0c445f9001533e364e",
+  "params.py": "b7dbbdeee81bed3e2c32a9277c74b0e34d2730c0487055f871a21060fcdf3e6c",
+  "percepcion.py": "047fe0344df42f9e005daef0fe01ea61ef80299f84a00c726d863abeb5ad0d16",
+  "perfil.py": "3e69149f21e0be70b788f385a0b21036878a520b04e5db765aea238647400b32",
+  "planta.py": "41f07628ae78a88f7792294cf9b22debee6439160e0d881e0ebcbcef03348f01",
+  "protocolo.py": "9ea6f7906f02ac546d85b2f83dd1e19943a7854f96458897eb479a23658c1493",
+  "red.py": "3d36482d6eb3ff7c4b2a6d37c93e71cc4ef75ff2da5cd8ea29be0333d9f786ab"
+ }
+}

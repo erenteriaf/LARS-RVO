@@ -1,0 +1,4 @@
+[{"robot":1,"meta":[1.1,-1.1],"sigma":0.5},
+ {"robot":2,"meta":[-1.1,-1.1],"sigma":0.5},
+ {"robot":3,"meta":[1.1,1.1],"sigma":0.5},
+ {"robot":4,"meta":[-1.1,1.1],"sigma":0.5}]

@@ -1,0 +1,9 @@
+ORCAL_oraculo_real {"exito": 0.47, "contacto": 0.0, "contacto_robot": 0, "contacto_estructura": 0, "timeout": 0.53, "inversiones_por_min": 66.43236597693777, "ms_por_tick": 2.160526930353665, "robots_llegan": 0.5135135135135135}
+AVOCADOL_oraculo_real {"exito": 0.465, "contacto": 0.0, "contacto_robot": 0, "contacto_estructura": 0, "timeout": 0.535, "inversiones_por_min": 64.14215477360537, "ms_por_tick": 2.281150851554583, "robots_llegan": 0.5212355212355212}
+V14nominal_oraculo_real {"exito": 0.645, "contacto": 0.005, "contacto_robot": 0, "contacto_estructura": 1, "timeout": 0.35, "inversiones_por_min": 6.454641057614849, "ms_por_tick": 1.7978822347602152, "robots_llegan": 0.8108108108108109}
+BBPSOL_oraculo_real {"exito": 0.49, "contacto": 0.0, "contacto_robot": 0, "contacto_estructura": 0, "timeout": 0.51, "inversiones_por_min": 70.03185854005338, "ms_por_tick": 19.162118100329106, "robots_llegan": 0.6621621621621622}
+ORCAL_oraculo_activo {"exito": 0.485, "contacto": 0.0, "contacto_robot": 0, "contacto_estructura": 0, "timeout": 0.515, "inversiones_por_min": 65.46658506100606, "ms_por_tick": 2.348730430081155, "robots_llegan": 0.5386100386100386}
+AVOCADOL_oraculo_activo {"exito": 0.485, "contacto": 0.0, "contacto_robot": 0, "contacto_estructura": 0, "timeout": 0.515, "inversiones_por_min": 62.70548619138881, "ms_por_tick": 2.52424869499901, "robots_llegan": 0.5424710424710425}
+V14nominal_oraculo_activo {"exito": 0.155, "contacto": 0.01, "contacto_robot": 0, "contacto_estructura": 2, "timeout": 0.835, "inversiones_por_min": 19.76608177969912, "ms_por_tick": 2.017767121850105, "robots_llegan": 0.14478764478764478}
+BBPSOL_oraculo_activo {"exito": 0.5, "contacto": 0.0, "contacto_robot": 0, "contacto_estructura": 0, "timeout": 0.5, "inversiones_por_min": 69.4018210178901, "ms_por_tick": 20.082622889390407, "robots_llegan": 0.6602316602316602}
+FIN

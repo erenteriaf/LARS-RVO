@@ -1,0 +1,6296 @@
+{
+ "prerregistro": "findings \u00a7AAAAAA-133 I4",
+ "sesion": "sesion_20261211",
+ "script_sha256": "b25157d9f19573ec59b4deb9b0c77a643d2a6ae81ae850ec661f8a65fc5f6285",
+ "resumen": {
+  "AVOCADO_A|MN|r1234": {
+   "corridas": 4,
+   "robots": 16,
+   "M1": 15,
+   "M1_90": 15,
+   "M1_sin_hw": 15,
+   "n_sin_hw": 16,
+   "contactos_ot_confiable": 0,
+   "t_llegada_mediana": 41.43283100000008,
+   "escudo_interviene_media": 0.31102021561936377,
+   "periodo_p95_mediana": 100.70000000018808
+  },
+  "BBPSO_A|MN|r1234": {
+   "corridas": 5,
+   "robots": 20,
+   "M1": 18,
+   "M1_90": 16,
+   "M1_sin_hw": 18,
+   "n_sin_hw": 20,
+   "contactos_ot_confiable": 0,
+   "t_llegada_mediana": 46.54274499999974,
+   "escudo_interviene_media": 0.09153612836817669,
+   "periodo_p95_mediana": 134.31750000020202
+  },
+  "ORCA_A|MN|r1234": {
+   "corridas": 6,
+   "robots": 24,
+   "M1": 23,
+   "M1_90": 15,
+   "M1_sin_hw": 23,
+   "n_sin_hw": 24,
+   "contactos_ot_confiable": 0,
+   "t_llegada_mediana": 67.83317500000021,
+   "escudo_interviene_media": 0.3924854034350751,
+   "periodo_p95_mediana": 100.9574999999586
+  },
+  "V15a|M15|r1234": {
+   "corridas": 5,
+   "robots": 20,
+   "M1": 19,
+   "M1_90": 19,
+   "M1_sin_hw": 19,
+   "n_sin_hw": 20,
+   "contactos_ot_confiable": 0,
+   "t_llegada_mediana": 38.49630699999989,
+   "escudo_interviene_media": 0.22201685966878965,
+   "periodo_p95_mediana": 100.98499999962769
+  }
+ },
+ "corridas": [
+  {
+   "tag": "mrc_AVOCADO_A_MN_1",
+   "brazo": "AVOCADO_A|MN",
+   "sentido": "ida",
+   "estrato": "r1234",
+   "n_robots": 4,
+   "tol_salida": 0.15,
+   "valida": true,
+   "validez": {
+    "armado_a_menos_de_3s": true,
+    "sin_no_arranca": true,
+    "cero_por_edad_ok": true,
+    "chequeo_salida_ok": true,
+    "planificador_ok": true,
+    "registros_a_bordo_todos": true,
+    "hashes_ok": true
+   },
+   "chequeo_salida": {
+    "1": {
+     "d": 0.07985143837151602,
+     "ok": true
+    },
+    "2": {
+     "d": 0.08622034537741077,
+     "ok": true
+    },
+    "3": {
+     "d": 0.06849757165038772,
+     "ok": true
+    },
+    "4": {
+     "d": 0.05631840854463113,
+     "ok": true
+    }
+   },
+   "dispersion_armado_s": 0.32450000000062573,
+   "M1": 4,
+   "M1_90": 4,
+   "M1_sin_fallo_hw": 4,
+   "n_sin_fallo_hw": 4,
+   "fallo_hw": [],
+   "M2": 0.14493295656028368,
+   "M3": {
+    "contacto_robot": false,
+    "contacto_dudoso": false,
+    "huella_min": 0.17950215255526583,
+    "centros_min": 0.44572484655446354,
+    "contacto_robot_ot_confiable": false,
+    "robots_ot_no_confiable": [],
+    "contacto_estructura": false
+   },
+   "robots": {
+    "1": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.1867572156196944,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 57.226432000000386,
+     "d_final": 0.13700447330653126,
+     "t_armado": 4267.863886380999,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 3.9459341489324666,
+     "ot_icp_mediana": 0.08088736343418036,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.003389830508474576,
+     "dt_tick_p95_ms": 62.393999999999934,
+     "dt_max_ms": 124.99720400001024,
+     "planificador_registrado": "AVOCADO_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.7642128928407321,
+       "a": 1.1340535029305714,
+       "delta_A": 0.5267132386618104,
+       "eps_e": 4.598598810665456,
+       "eps_max": 0.11158731980288088,
+       "kappa": 8.188151710257154,
+       "r": 0.22034129550906972,
+       "tau": 3.306279938556542,
+       "tau_obst": 3.578980101538634
+      },
+      "metodo": "AVOCADO"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": true,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 99.99999999990905,
+     "periodo_p95_ms": 101.16499999969619,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.6400679117147708,
+     "escudo_frena": 0.5127334465195246,
+     "pista_lidar_min": 0.452,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "2": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.18439716312056736,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": null,
+     "d_final": 0.16242344910141526,
+     "t_armado": 4267.908186380999,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 13.784272284496206,
+     "ot_icp_mediana": 0.10558663652090503,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0,
+     "dt_tick_p95_ms": 52.23999999999999,
+     "dt_max_ms": 93.27351599995382,
+     "planificador_registrado": "AVOCADO_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.7642128928407321,
+       "a": 1.1340535029305714,
+       "delta_A": 0.5267132386618104,
+       "eps_e": 4.598598810665456,
+       "eps_max": 0.11158731980288088,
+       "kappa": 8.188151710257154,
+       "r": 0.22034129550906972,
+       "tau": 3.306279938556542,
+       "tau_obst": 3.578980101538634
+      },
+      "metodo": "AVOCADO"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": true,
+     "vigia_aviso_s": 71.79999999999995,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 99.99999999990905,
+     "periodo_p95_ms": 100.59999999998581,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.1099290780141844,
+     "escudo_frena": 0.08747044917257683,
+     "pista_lidar_min": 0.441,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "3": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.10546875,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": null,
+     "d_final": 0.16884850963215528,
+     "t_armado": 4268.188386381,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 13.549527538817319,
+     "ot_icp_mediana": 0.07909826540290621,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0,
+     "dt_tick_p95_ms": 62.486,
+     "dt_max_ms": 89.26262900013171,
+     "planificador_registrado": "AVOCADO_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.7642128928407321,
+       "a": 1.1340535029305714,
+       "delta_A": 0.5267132386618104,
+       "eps_e": 4.598598810665456,
+       "eps_max": 0.11158731980288088,
+       "kappa": 8.188151710257154,
+       "r": 0.22034129550906972,
+       "tau": 3.306279938556542,
+       "tau_obst": 3.578980101538634
+      },
+      "metodo": "AVOCADO"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": true,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 99.99999999990905,
+     "periodo_p95_ms": 100.80000000016298,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.154296875,
+     "escudo_frena": 0.150390625,
+     "pista_lidar_min": 0.506,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "4": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.08761904761904762,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 89.66007600000012,
+     "d_final": 0.0901264619576293,
+     "t_armado": 4268.148286381,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 2.4671705375742095,
+     "ot_icp_mediana": 0.07705896760358238,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0,
+     "dt_tick_p95_ms": 44.505,
+     "dt_max_ms": 83.28812600029778,
+     "planificador_registrado": "AVOCADO_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.7642128928407321,
+       "a": 1.1340535029305714,
+       "delta_A": 0.5267132386618104,
+       "eps_e": 4.598598810665456,
+       "eps_max": 0.11158731980288088,
+       "kappa": 8.188151710257154,
+       "r": 0.22034129550906972,
+       "tau": 3.306279938556542,
+       "tau_obst": 3.578980101538634
+      },
+      "metodo": "AVOCADO"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": true,
+     "vigia_aviso_s": 54.5,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 99.99999999990905,
+     "periodo_p95_ms": 100.60000000021319,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.1657142857142857,
+     "escudo_frena": 0.1523809523809524,
+     "pista_lidar_min": 0.482,
+     "fallo_hardware": false,
+     "M1_90": true
+    }
+   },
+   "pares": {
+    "1-2": {
+     "centros_min": 0.44572484655446354,
+     "t_centros_min": 47.29210400000011,
+     "huella_min": 0.18916091845030825,
+     "clase": "libre"
+    },
+    "1-3": {
+     "centros_min": 0.6032063298150974,
+     "t_centros_min": 21.108323000000382,
+     "huella_min": 0.33287285354979285,
+     "clase": "libre"
+    },
+    "1-4": {
+     "centros_min": 0.5341496134576904,
+     "t_centros_min": 29.99519500000042,
+     "huella_min": 0.27283964579114567,
+     "clase": "libre"
+    },
+    "2-3": {
+     "centros_min": 0.9011571486450074,
+     "t_centros_min": 22.174689999999828,
+     "huella_min": 0.5749032055424772,
+     "clase": "libre"
+    },
+    "2-4": {
+     "centros_min": 0.4946427515015256,
+     "t_centros_min": 22.174689999999828,
+     "huella_min": 0.17950215255526583,
+     "clase": "libre"
+    },
+    "3-4": {
+     "centros_min": 0.4825650800306628,
+     "t_centros_min": 11.208425000000716,
+     "huella_min": 0.26488402166324765,
+     "clase": "libre"
+    }
+   },
+   "calificacion_B5": "sin banda B5"
+  },
+  {
+   "tag": "mrc_AVOCADO_A_MN_2",
+   "brazo": "AVOCADO_A|MN",
+   "sentido": "regreso",
+   "estrato": "r1234",
+   "n_robots": 4,
+   "tol_salida": 0.25,
+   "valida": false,
+   "validez": {
+    "armado_a_menos_de_3s": false,
+    "sin_no_arranca": true,
+    "cero_por_edad_ok": true,
+    "chequeo_salida_ok": true,
+    "planificador_ok": true,
+    "registros_a_bordo_todos": true,
+    "hashes_ok": true
+   },
+   "chequeo_salida": {
+    "1": {
+     "d": 0.1784371202749026,
+     "ok": true
+    },
+    "2": {
+     "d": 0.06916822886990831,
+     "ok": true
+    },
+    "3": {
+     "d": 0.07371928601119244,
+     "ok": true
+    },
+    "4": {
+     "d": 0.1401492498053416,
+     "ok": true
+    }
+   },
+   "dispersion_armado_s": 3.5159999999996217,
+   "M1": 4,
+   "M1_90": 4,
+   "M1_sin_fallo_hw": 4,
+   "n_sin_fallo_hw": 4,
+   "fallo_hw": [],
+   "M2": 0.12300837513402463,
+   "M3": {
+    "contacto_robot": false,
+    "contacto_dudoso": false,
+    "huella_min": 0.2212455051328551,
+    "centros_min": 0.4726314324724923,
+    "contacto_robot_ot_confiable": false,
+    "robots_ot_no_confiable": [
+     2,
+     3
+    ],
+    "contacto_estructura": false
+   },
+   "robots": {
+    "1": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.12915851272015655,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": null,
+     "d_final": 0.18113505708724648,
+     "t_armado": 6745.922234134998,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 3.7959982510076498,
+     "ot_icp_mediana": 0.08264604581234075,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.00390625,
+     "dt_tick_p95_ms": 62.82949999999998,
+     "dt_max_ms": 108.2346580005833,
+     "planificador_registrado": "AVOCADO_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.7642128928407321,
+       "a": 1.1340535029305714,
+       "delta_A": 0.5267132386618104,
+       "eps_e": 4.598598810665456,
+       "eps_max": 0.11158731980288088,
+       "kappa": 8.188151710257154,
+       "r": 0.22034129550906972,
+       "tau": 3.306279938556542,
+       "tau_obst": 3.578980101538634
+      },
+      "metodo": "AVOCADO"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": true,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 101.69999999975516,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.2759295499021526,
+     "escudo_frena": 0.16046966731898238,
+     "pista_lidar_min": 0.514,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "2": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.11685823754789272,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 50.47614499999963,
+     "d_final": 0.13686502522193175,
+     "t_armado": 6742.419734134999,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 31.608739268821562,
+     "ot_icp_mediana": 0.07690307684706227,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0,
+     "dt_tick_p95_ms": 54.24599999999998,
+     "dt_max_ms": 84.43634499963082,
+     "planificador_registrado": "AVOCADO_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.7642128928407321,
+       "a": 1.1340535029305714,
+       "delta_A": 0.5267132386618104,
+       "eps_e": 4.598598810665456,
+       "eps_max": 0.11158731980288088,
+       "kappa": 8.188151710257154,
+       "r": 0.22034129550906972,
+       "tau": 3.306279938556542,
+       "tau_obst": 3.578980101538634
+      },
+      "metodo": "AVOCADO"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 100.99999999965803,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.342911877394636,
+     "escudo_frena": 0.2835249042145594,
+     "pista_lidar_min": 0.51,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "3": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.14238952536824878,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 59.73436800000036,
+     "d_final": 0.11822956733406416,
+     "t_armado": 6742.406234134998,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 39.72872887712886,
+     "ot_icp_mediana": 0.15833994245096583,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.006535947712418301,
+     "dt_tick_p95_ms": 61.827999999999996,
+     "dt_max_ms": 138.62853699993138,
+     "planificador_registrado": "AVOCADO_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.7642128928407321,
+       "a": 1.1340535029305714,
+       "delta_A": 0.5267132386618104,
+       "eps_e": 4.598598810665456,
+       "eps_max": 0.11158731980288088,
+       "kappa": 8.188151710257154,
+       "r": 0.22034129550906972,
+       "tau": 3.306279938556542,
+       "tau_obst": 3.578980101538634
+      },
+      "metodo": "AVOCADO"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 100.79999999975371,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.42225859247135844,
+     "escudo_frena": 0.29132569558101473,
+     "pista_lidar_min": 0.473,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "4": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.08447488584474885,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 42.2257180000006,
+     "d_final": 0.12929674961498466,
+     "t_armado": 6742.599734134999,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 5.24579612430513,
+     "ot_icp_mediana": 0.092357515133646,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0,
+     "dt_tick_p95_ms": 47.26499999999998,
+     "dt_max_ms": 88.48822399977507,
+     "planificador_registrado": "AVOCADO_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.7642128928407321,
+       "a": 1.1340535029305714,
+       "delta_A": 0.5267132386618104,
+       "eps_e": 4.598598810665456,
+       "eps_max": 0.11158731980288088,
+       "kappa": 8.188151710257154,
+       "r": 0.22034129550906972,
+       "tau": 3.306279938556542,
+       "tau_obst": 3.578980101538634
+      },
+      "metodo": "AVOCADO"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": true,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 100.40000000026339,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.1735159817351598,
+     "escudo_frena": 0.1187214611872146,
+     "pista_lidar_min": 0.502,
+     "fallo_hardware": false,
+     "M1_90": true
+    }
+   },
+   "pares": {
+    "1-2": {
+     "centros_min": 0.48770702120843007,
+     "t_centros_min": 20.308421000000635,
+     "huella_min": 0.23278779507585484,
+     "clase": "libre"
+    },
+    "1-3": {
+     "centros_min": 0.4880882065211164,
+     "t_centros_min": 28.675343000000794,
+     "huella_min": 0.2249602720701647,
+     "clase": "libre"
+    },
+    "1-4": {
+     "centros_min": 0.7436966089703515,
+     "t_centros_min": 41.093118000000686,
+     "huella_min": 0.5057245433103146,
+     "clase": "libre"
+    },
+    "2-3": {
+     "centros_min": 0.5001409328519312,
+     "t_centros_min": 26.1422220000004,
+     "huella_min": 0.2566035693181073,
+     "clase": "libre"
+    },
+    "2-4": {
+     "centros_min": 0.4726314324724923,
+     "t_centros_min": 22.641968000000816,
+     "huella_min": 0.2779237709155872,
+     "clase": "libre"
+    },
+    "3-4": {
+     "centros_min": 0.47846107336438565,
+     "t_centros_min": 18.758530000000064,
+     "huella_min": 0.2212455051328551,
+     "clase": "libre"
+    }
+   },
+   "calificacion_B5": "sin banda B5"
+  },
+  {
+   "tag": "mrc_AVOCADO_A_MN_5",
+   "brazo": "AVOCADO_A|MN",
+   "sentido": "ida",
+   "estrato": "r1234",
+   "n_robots": 4,
+   "tol_salida": 0.25,
+   "valida": true,
+   "validez": {
+    "armado_a_menos_de_3s": true,
+    "sin_no_arranca": true,
+    "cero_por_edad_ok": true,
+    "chequeo_salida_ok": true,
+    "planificador_ok": true,
+    "registros_a_bordo_todos": true,
+    "hashes_ok": true
+   },
+   "chequeo_salida": {
+    "1": {
+     "d": 0.07985634267858768,
+     "ok": true
+    },
+    "2": {
+     "d": 0.06696450266372493,
+     "ok": true
+    },
+    "3": {
+     "d": 0.08610632340310456,
+     "ok": true
+    },
+    "4": {
+     "d": 0.1310840622692173,
+     "ok": true
+    }
+   },
+   "dispersion_armado_s": 0.14030000000002474,
+   "M1": 4,
+   "M1_90": 4,
+   "M1_sin_fallo_hw": 4,
+   "n_sin_fallo_hw": 4,
+   "fallo_hw": [],
+   "M2": 0.13280299750551466,
+   "M3": {
+    "contacto_robot": false,
+    "contacto_dudoso": false,
+    "huella_min": 0.1873102722146968,
+    "centros_min": 0.4575305472610544,
+    "contacto_robot_ot_confiable": false,
+    "robots_ot_no_confiable": [
+     2,
+     3
+    ],
+    "contacto_estructura": false
+   },
+   "robots": {
+    "1": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.09799554565701558,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 43.46729099999993,
+     "d_final": 0.12724568323129876,
+     "t_armado": 7604.333042691,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 1.8323902436511086,
+     "ot_icp_mediana": 0.09739038440718446,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0044444444444444444,
+     "dt_tick_p95_ms": 67.51199999999999,
+     "dt_max_ms": 134.6029799997268,
+     "planificador_registrado": "AVOCADO_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.7642128928407321,
+       "a": 1.1340535029305714,
+       "delta_A": 0.5267132386618104,
+       "eps_e": 4.598598810665456,
+       "eps_max": 0.11158731980288088,
+       "kappa": 8.188151710257154,
+       "r": 0.22034129550906972,
+       "tau": 3.306279938556542,
+       "tau_obst": 3.578980101538634
+      },
+      "metodo": "AVOCADO"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": true,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 101.26500000019405,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.44766146993318484,
+     "escudo_frena": 0.3518930957683742,
+     "pista_lidar_min": 0.563,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "2": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.13288288288288289,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 41.43283100000008,
+     "d_final": 0.14651833729946576,
+     "t_armado": 7604.352742690999,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 41.48905356465574,
+     "ot_icp_mediana": 0.11274777977363204,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0,
+     "dt_tick_p95_ms": 56.097999999999956,
+     "dt_max_ms": 83.37011200001143,
+     "planificador_registrado": "AVOCADO_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.7642128928407321,
+       "a": 1.1340535029305714,
+       "delta_A": 0.5267132386618104,
+       "eps_e": 4.598598810665456,
+       "eps_max": 0.11158731980288088,
+       "kappa": 8.188151710257154,
+       "r": 0.22034129550906972,
+       "tau": 3.306279938556542,
+       "tau_obst": 3.578980101538634
+      },
+      "metodo": "AVOCADO"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 100.48999999962689,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.12387387387387387,
+     "escudo_frena": 0.08333333333333333,
+     "pista_lidar_min": 0.557,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "3": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.13272311212814644,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 39.710047999999915,
+     "d_final": 0.14657372057091284,
+     "t_armado": 7604.473342691,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 42.14342837326954,
+     "ot_icp_mediana": 0.12130029048666682,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0,
+     "dt_tick_p95_ms": 59.79799999999997,
+     "dt_max_ms": 96.07816100015043,
+     "planificador_registrado": "AVOCADO_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.7642128928407321,
+       "a": 1.1340535029305714,
+       "delta_A": 0.5267132386618104,
+       "eps_e": 4.598598810665456,
+       "eps_max": 0.11158731980288088,
+       "kappa": 8.188151710257154,
+       "r": 0.22034129550906972,
+       "tau": 3.306279938556542,
+       "tau_obst": 3.578980101538634
+      },
+      "metodo": "AVOCADO"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 100.52500000051623,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.4279176201372998,
+     "escudo_frena": 0.37299771167048057,
+     "pista_lidar_min": 0.45,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "4": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.1531322505800464,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 39.49138799999946,
+     "d_final": 0.13892075826167963,
+     "t_armado": 7604.3527426910205,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 7.191222431438663,
+     "ot_icp_mediana": 0.07893579303855697,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0023148148148148147,
+     "dt_tick_p95_ms": 49.497,
+     "dt_max_ms": 104.0846700000202,
+     "planificador_registrado": "AVOCADO_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.7642128928407321,
+       "a": 1.1340535029305714,
+       "delta_A": 0.5267132386618104,
+       "eps_e": 4.598598810665456,
+       "eps_max": 0.11158731980288088,
+       "kappa": 8.188151710257154,
+       "r": 0.22034129550906972,
+       "tau": 3.306279938556542,
+       "tau_obst": 3.578980101538634
+      },
+      "metodo": "AVOCADO"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": true,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.00000000002274,
+     "periodo_p95_ms": 100.30000000000427,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.33178654292343385,
+     "escudo_frena": 0.3225058004640371,
+     "pista_lidar_min": 0.475,
+     "fallo_hardware": false,
+     "M1_90": true
+    }
+   },
+   "pares": {
+    "1-2": {
+     "centros_min": 0.5220700260022595,
+     "t_centros_min": 19.308512999999948,
+     "huella_min": 0.29025671059791247,
+     "clase": "libre"
+    },
+    "1-3": {
+     "centros_min": 0.5548678131321009,
+     "t_centros_min": 21.85840200000075,
+     "huella_min": 0.2637256294545457,
+     "clase": "libre"
+    },
+    "1-4": {
+     "centros_min": 0.8755741307393681,
+     "t_centros_min": 21.391559000000598,
+     "huella_min": 0.5963611423170829,
+     "clase": "libre"
+    },
+    "2-3": {
+     "centros_min": 0.5314087859736608,
+     "t_centros_min": 28.741894000000684,
+     "huella_min": 0.24784251953458372,
+     "clase": "libre"
+    },
+    "2-4": {
+     "centros_min": 0.616596103193979,
+     "t_centros_min": 18.091591000000335,
+     "huella_min": 0.30567008573563753,
+     "clase": "libre"
+    },
+    "3-4": {
+     "centros_min": 0.4575305472610544,
+     "t_centros_min": 21.708287000000382,
+     "huella_min": 0.1873102722146968,
+     "clase": "libre"
+    }
+   },
+   "calificacion_B5": "sin banda B5"
+  },
+  {
+   "tag": "mrc_AVOCADO_A_MN_6",
+   "brazo": "AVOCADO_A|MN",
+   "sentido": "regreso",
+   "estrato": "r1234",
+   "n_robots": 4,
+   "tol_salida": 0.25,
+   "valida": true,
+   "validez": {
+    "armado_a_menos_de_3s": true,
+    "sin_no_arranca": true,
+    "cero_por_edad_ok": true,
+    "chequeo_salida_ok": true,
+    "planificador_ok": true,
+    "registros_a_bordo_todos": true,
+    "hashes_ok": true
+   },
+   "chequeo_salida": {
+    "1": {
+     "d": 0.18268276041542628,
+     "ok": true
+    },
+    "2": {
+     "d": 0.16890204027778957,
+     "ok": true
+    },
+    "3": {
+     "d": 0.14960188095408442,
+     "ok": true
+    },
+    "4": {
+     "d": 0.1082607055214403,
+     "ok": true
+    }
+   },
+   "dispersion_armado_s": 0.2827999999990425,
+   "M1": 4,
+   "M1_90": 4,
+   "M1_sin_fallo_hw": 4,
+   "n_sin_fallo_hw": 4,
+   "fallo_hw": [],
+   "M2": 0.09853289674228345,
+   "M3": {
+    "contacto_robot": false,
+    "contacto_dudoso": false,
+    "huella_min": 0.23784536497991843,
+    "centros_min": 0.4769400815867754,
+    "contacto_robot_ot_confiable": null,
+    "robots_ot_no_confiable": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "contacto_estructura": false
+   },
+   "robots": {
+    "1": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.10703363914373089,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": null,
+     "d_final": 0.17597198507148815,
+     "t_armado": 8757.237369155999,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 24.809973057720043,
+     "ot_icp_mediana": 0.0741484471690367,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0,
+     "dt_tick_p95_ms": 59.02899999999999,
+     "dt_max_ms": 90.13996500107169,
+     "planificador_registrado": "AVOCADO_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.7642128928407321,
+       "a": 1.1340535029305714,
+       "delta_A": 0.5267132386618104,
+       "eps_e": 4.598598810665456,
+       "eps_max": 0.11158731980288088,
+       "kappa": 8.188151710257154,
+       "r": 0.22034129550906972,
+       "tau": 3.306279938556542,
+       "tau_obst": 3.578980101538634
+      },
+      "metodo": "AVOCADO"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 101.44999999920401,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.43425076452599387,
+     "escudo_frena": 0.3058103975535168,
+     "pista_lidar_min": 0.649,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "2": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.09003215434083602,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": null,
+     "d_final": 0.1875743468014751,
+     "t_armado": 8756.954569156,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 80.50831247423459,
+     "ot_icp_mediana": 0.09546268955864864,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0,
+     "dt_tick_p95_ms": 53.56999999999999,
+     "dt_max_ms": 94.69735600032436,
+     "planificador_registrado": "AVOCADO_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.7642128928407321,
+       "a": 1.1340535029305714,
+       "delta_A": 0.5267132386618104,
+       "eps_e": 4.598598810665456,
+       "eps_max": 0.11158731980288088,
+       "kappa": 8.188151710257154,
+       "r": 0.22034129550906972,
+       "tau": 3.306279938556542,
+       "tau_obst": 3.578980101538634
+      },
+      "metodo": "AVOCADO"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 100.45499999987442,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.3504823151125402,
+     "escudo_frena": 0.24115755627009647,
+     "pista_lidar_min": 0.624,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "3": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.0703883495145631,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 39.18476499999997,
+     "d_final": 0.13667648921815348,
+     "t_armado": 8757.014469156,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 56.91450282696423,
+     "ot_icp_mediana": 0.17731975914827464,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.009685230024213076,
+     "dt_tick_p95_ms": 66.71399999999998,
+     "dt_max_ms": 127.8057119998266,
+     "planificador_registrado": "AVOCADO_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.7642128928407321,
+       "a": 1.1340535029305714,
+       "delta_A": 0.5267132386618104,
+       "eps_e": 4.598598810665456,
+       "eps_max": 0.11158731980288088,
+       "kappa": 8.188151710257154,
+       "r": 0.22034129550906972,
+       "tau": 3.306279938556542,
+       "tau_obst": 3.578980101538634
+      },
+      "metodo": "AVOCADO"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 101.20000000006257,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.24271844660194175,
+     "escudo_frena": 0.21359223300970873,
+     "pista_lidar_min": 0.423,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "4": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.11948051948051948,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 35.83468999999968,
+     "d_final": 0.10179849372657714,
+     "t_armado": 8757.17446915602,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 23.795358623042894,
+     "ot_icp_mediana": 0.07460233511754728,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0,
+     "dt_tick_p95_ms": 47.2425,
+     "dt_max_ms": 75.76755200011576,
+     "planificador_registrado": "AVOCADO_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.7642128928407321,
+       "a": 1.1340535029305714,
+       "delta_A": 0.5267132386618104,
+       "eps_e": 4.598598810665456,
+       "eps_max": 0.11158731980288088,
+       "kappa": 8.188151710257154,
+       "r": 0.22034129550906972,
+       "tau": 3.306279938556542,
+       "tau_obst": 3.578980101538634
+      },
+      "metodo": "AVOCADO"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 99.99999999990905,
+     "periodo_p95_ms": 100.28500000006488,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.15064935064935064,
+     "escudo_frena": 0.11428571428571428,
+     "pista_lidar_min": 0.47,
+     "fallo_hardware": false,
+     "M1_90": true
+    }
+   },
+   "pares": {
+    "1-2": {
+     "centros_min": 0.6269024459642824,
+     "t_centros_min": 15.992409000000407,
+     "huella_min": 0.3297725742851941,
+     "clase": "libre"
+    },
+    "1-3": {
+     "centros_min": 0.6529976696880319,
+     "t_centros_min": 14.925289000000703,
+     "huella_min": 0.38059003335250796,
+     "clase": "libre"
+    },
+    "1-4": {
+     "centros_min": 0.6089631686933127,
+     "t_centros_min": 13.80880900000011,
+     "huella_min": 0.39293761005529115,
+     "clase": "libre"
+    },
+    "2-3": {
+     "centros_min": 1.28613164076505,
+     "t_centros_min": 14.97510400000101,
+     "huella_min": Infinity,
+     "clase": "libre"
+    },
+    "2-4": {
+     "centros_min": 0.6565551106754102,
+     "t_centros_min": 11.408918000000995,
+     "huella_min": 0.39479914349305745,
+     "clase": "libre"
+    },
+    "3-4": {
+     "centros_min": 0.4769400815867754,
+     "t_centros_min": 25.27530100000149,
+     "huella_min": 0.23784536497991843,
+     "clase": "libre"
+    }
+   },
+   "calificacion_B5": "sin banda B5"
+  },
+  {
+   "tag": "mrc_AVOCADO_A_MN_7",
+   "brazo": "AVOCADO_A|MN",
+   "sentido": "ida",
+   "estrato": "r1234",
+   "n_robots": 4,
+   "tol_salida": 0.25,
+   "valida": true,
+   "validez": {
+    "armado_a_menos_de_3s": true,
+    "sin_no_arranca": true,
+    "cero_por_edad_ok": true,
+    "chequeo_salida_ok": true,
+    "planificador_ok": true,
+    "registros_a_bordo_todos": true,
+    "hashes_ok": true
+   },
+   "chequeo_salida": {
+    "1": {
+     "d": 0.11608207666130035,
+     "ok": true
+    },
+    "2": {
+     "d": 0.12046898177539322,
+     "ok": true
+    },
+    "3": {
+     "d": 0.14998661196920224,
+     "ok": true
+    },
+    "4": {
+     "d": 0.1398794059502686,
+     "ok": true
+    }
+   },
+   "dispersion_armado_s": 0.7601000000195199,
+   "M1": 3,
+   "M1_90": 3,
+   "M1_sin_fallo_hw": 3,
+   "n_sin_fallo_hw": 4,
+   "fallo_hw": [],
+   "M2": 0.1304176483186978,
+   "M3": {
+    "contacto_robot": false,
+    "contacto_dudoso": false,
+    "huella_min": 0.1639750897930561,
+    "centros_min": 0.39550115375811484,
+    "contacto_robot_ot_confiable": null,
+    "robots_ot_no_confiable": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "contacto_estructura": false
+   },
+   "robots": {
+    "1": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.1426086956521739,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 56.135817000000316,
+     "d_final": 0.14780767160063116,
+     "t_armado": 9318.479842362998,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 24.572102553551613,
+     "ot_icp_mediana": 0.10718245363972614,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.003472222222222222,
+     "dt_tick_p95_ms": 61.61,
+     "dt_max_ms": 116.52658999992127,
+     "planificador_registrado": "AVOCADO_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.7642128928407321,
+       "a": 1.1340535029305714,
+       "delta_A": 0.5267132386618104,
+       "eps_e": 4.598598810665456,
+       "eps_max": 0.11158731980288088,
+       "kappa": 8.188151710257154,
+       "r": 0.22034129550906972,
+       "tau": 3.306279938556542,
+       "tau_obst": 3.578980101538634
+      },
+      "metodo": "AVOCADO"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 100.93500000039057,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.4782608695652174,
+     "escudo_frena": 0.44869565217391305,
+     "pista_lidar_min": 0.48,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "2": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.04633204633204633,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 24.61696900000061,
+     "d_final": 0.1365372700767085,
+     "t_armado": 9318.398142363,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 90.61194187498953,
+     "ot_icp_mediana": 0.07927478831579224,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.007692307692307693,
+     "dt_tick_p95_ms": 52.9225,
+     "dt_max_ms": 254.77974900059053,
+     "planificador_registrado": "AVOCADO_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.7642128928407321,
+       "a": 1.1340535029305714,
+       "delta_A": 0.5267132386618104,
+       "eps_e": 4.598598810665456,
+       "eps_max": 0.11158731980288088,
+       "kappa": 8.188151710257154,
+       "r": 0.22034129550906972,
+       "tau": 3.306279938556542,
+       "tau_obst": 3.578980101538634
+      },
+      "metodo": "AVOCADO"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 101.41499999958796,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.23552123552123552,
+     "escudo_frena": 0.20077220077220076,
+     "pista_lidar_min": 0.435,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "3": {
+     "M1_llega_025": false,
+     "M2_frac_giro_sitio": 0.11822660098522167,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": null,
+     "d_final": 2.9803426960879853,
+     "t_armado": 9317.762942362999,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 85.4684396870008,
+     "ot_icp_mediana": 0.11769606486285461,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0,
+     "dt_tick_p95_ms": 64.857,
+     "dt_max_ms": 92.7793640003074,
+     "planificador_registrado": "AVOCADO_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.7642128928407321,
+       "a": 1.1340535029305714,
+       "delta_A": 0.5267132386618104,
+       "eps_e": 4.598598810665456,
+       "eps_max": 0.11158731980288088,
+       "kappa": 8.188151710257154,
+       "r": 0.22034129550906972,
+       "tau": 3.306279938556542,
+       "tau_obst": 3.578980101538634
+      },
+      "metodo": "AVOCADO"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 100.80000000016298,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.41379310344827586,
+     "escudo_frena": 0.35467980295566504,
+     "pista_lidar_min": 0.559,
+     "fallo_hardware": false,
+     "M1_90": false
+    },
+    "4": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.19326500732064422,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 56.80992999999944,
+     "d_final": 0.10928278190090154,
+     "t_armado": 9318.523042363018,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 24.988844910516296,
+     "ot_icp_mediana": 0.06567567138221445,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0014619883040935672,
+     "dt_tick_p95_ms": 47.28900000000001,
+     "dt_max_ms": 109.30107400008637,
+     "planificador_registrado": "AVOCADO_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.7642128928407321,
+       "a": 1.1340535029305714,
+       "delta_A": 0.5267132386618104,
+       "eps_e": 4.598598810665456,
+       "eps_max": 0.11158731980288088,
+       "kappa": 8.188151710257154,
+       "r": 0.22034129550906972,
+       "tau": 3.306279938556542,
+       "tau_obst": 3.578980101538634
+      },
+      "metodo": "AVOCADO"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 99.99999999990905,
+     "periodo_p95_ms": 100.30000000006112,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.26939970717423134,
+     "escudo_frena": 0.20937042459736457,
+     "pista_lidar_min": 0.431,
+     "fallo_hardware": false,
+     "M1_90": true
+    }
+   },
+   "pares": {
+    "1-2": {
+     "centros_min": 0.9513730511739336,
+     "t_centros_min": 17.958624000000782,
+     "huella_min": 0.6459260179942294,
+     "clase": "libre"
+    },
+    "1-3": {
+     "centros_min": 0.5685589032369469,
+     "t_centros_min": 12.210566000001563,
+     "huella_min": 0.3065169013883397,
+     "clase": "libre"
+    },
+    "1-4": {
+     "centros_min": 0.4422703333539341,
+     "t_centros_min": 26.77502100000129,
+     "huella_min": 0.19288260803722193,
+     "clase": "libre"
+    },
+    "2-3": {
+     "centros_min": 0.5752680115606985,
+     "t_centros_min": 11.911537000001772,
+     "huella_min": 0.27457127710348084,
+     "clase": "libre"
+    },
+    "2-4": {
+     "centros_min": 0.39550115375811484,
+     "t_centros_min": 16.841990000000806,
+     "huella_min": 0.1639750897930561,
+     "clase": "libre"
+    },
+    "3-4": {
+     "centros_min": 0.7801733815793769,
+     "t_centros_min": 25.441870000000563,
+     "huella_min": 0.4822693961148533,
+     "clase": "libre"
+    }
+   },
+   "calificacion_B5": "sin banda B5"
+  },
+  {
+   "tag": "mrc_BBPSO_A_MN_1",
+   "brazo": "BBPSO_A|MN",
+   "sentido": "regreso",
+   "estrato": "r1234",
+   "n_robots": 4,
+   "tol_salida": 0.25,
+   "valida": true,
+   "validez": {
+    "armado_a_menos_de_3s": true,
+    "sin_no_arranca": true,
+    "cero_por_edad_ok": true,
+    "chequeo_salida_ok": true,
+    "planificador_ok": true,
+    "registros_a_bordo_todos": true,
+    "hashes_ok": true
+   },
+   "chequeo_salida": {
+    "1": {
+     "d": 0.11807008024474289,
+     "ok": true
+    },
+    "2": {
+     "d": 0.09086932441698915,
+     "ok": true
+    },
+    "3": {
+     "d": 0.07786202954585772,
+     "ok": true
+    },
+    "4": {
+     "d": 0.09017149474750887,
+     "ok": true
+    }
+   },
+   "dispersion_armado_s": 0.3128000000006068,
+   "M1": 3,
+   "M1_90": 3,
+   "M1_sin_fallo_hw": 3,
+   "n_sin_fallo_hw": 4,
+   "fallo_hw": [],
+   "M2": 0.2709939148073023,
+   "M3": {
+    "contacto_robot": false,
+    "contacto_dudoso": false,
+    "huella_min": 0.15548176762824392,
+    "centros_min": 0.512287778072052,
+    "contacto_robot_ot_confiable": false,
+    "robots_ot_no_confiable": [
+     2,
+     3
+    ],
+    "contacto_estructura": false
+   },
+   "robots": {
+    "1": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.11072664359861592,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": null,
+     "d_final": 0.17830404074501519,
+     "t_armado": 4431.496205017999,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 7.055575101216254,
+     "ot_icp_mediana": 0.06373539099193962,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.3448275862068966,
+     "dt_tick_p95_ms": 139.81550000000004,
+     "dt_max_ms": 263.9214159999028,
+     "planificador_registrado": "BBPSO_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T_h": 2.243568380086706,
+       "T_nh": 0.6695408459146177,
+       "alfa": 2.608960186113018,
+       "beta": 6.257722628732927,
+       "d_safe": 0.8024295284929801,
+       "eps_max": 0.09885959377048227,
+       "r": 0.17071499355802128
+      },
+      "metodo": "BBPSO"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": true,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.09999999965657,
+     "periodo_p95_ms": 144.9000000002343,
+     "frac_periodo_gt_150": 0.041666666666666664,
+     "escudo_interviene": 0.04498269896193772,
+     "escudo_frena": 0.04152249134948097,
+     "pista_lidar_min": 0.557,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "2": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.2799188640973631,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": null,
+     "d_final": 0.18416828817687386,
+     "t_armado": 4431.478405018,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 23.62769138961992,
+     "ot_icp_mediana": 0.07104128551840193,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.1862348178137652,
+     "dt_tick_p95_ms": 120.21049999999997,
+     "dt_max_ms": 164.7785229999954,
+     "planificador_registrado": "BBPSO_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T_h": 2.243568380086706,
+       "T_nh": 0.6695408459146177,
+       "alfa": 2.608960186113018,
+       "beta": 6.257722628732927,
+       "d_safe": 0.8024295284929801,
+       "eps_max": 0.09885959377048227,
+       "r": 0.17071499355802128
+      },
+      "metodo": "BBPSO"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.00000000013642,
+     "periodo_p95_ms": 122.38999999997304,
+     "frac_periodo_gt_150": 0.0020325203252032522,
+     "escudo_interviene": 0.0,
+     "escudo_frena": 0.0,
+     "pista_lidar_min": 0.759,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "3": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.2620689655172414,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 74.63433899999927,
+     "d_final": 0.09233992521656069,
+     "t_armado": 4431.652505018,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 20.167602050784552,
+     "ot_icp_mediana": 0.11419699333461358,
+     "frac_cero_por_edad": 0.0013774104683195593,
+     "frac_ciclos_lentos": 0.359504132231405,
+     "dt_tick_p95_ms": 140.0275,
+     "dt_max_ms": 233.99665400029335,
+     "planificador_registrado": "BBPSO_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T_h": 2.243568380086706,
+       "T_nh": 0.6695408459146177,
+       "alfa": 2.608960186113018,
+       "beta": 6.257722628732927,
+       "d_safe": 0.8024295284929801,
+       "eps_max": 0.09885959377048227,
+       "r": 0.17071499355802128
+      },
+      "metodo": "BBPSO"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.10000000011132,
+     "periodo_p95_ms": 144.30999999970027,
+     "frac_periodo_gt_150": 0.03867403314917127,
+     "escudo_interviene": 0.20413793103448277,
+     "escudo_frena": 0.16413793103448276,
+     "pista_lidar_min": 0.039,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "4": {
+     "M1_llega_025": false,
+     "M2_frac_giro_sitio": 0.325027808676307,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 172.66754899999978,
+     "d_final": 0.37785862674418325,
+     "t_armado": 4431.339705017999,
+     "llego_declarado": false,
+     "alto": [
+      "archivo de alto /reg/ALTO"
+     ],
+     "fallo": null,
+     "incl_ot_mediana": 3.537750902662064,
+     "ot_icp_mediana": 0.10225930773573005,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.09276974416017797,
+     "dt_tick_p95_ms": 106.21100000000001,
+     "dt_max_ms": 191.74062599995523,
+     "planificador_registrado": "BBPSO_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T_h": 2.243568380086706,
+       "T_nh": 0.6695408459146177,
+       "alfa": 2.608960186113018,
+       "beta": 6.257722628732927,
+       "d_safe": 0.8024295284929801,
+       "eps_max": 0.09885959377048227,
+       "r": 0.17071499355802128
+      },
+      "metodo": "BBPSO"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": true,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 99.99999999990905,
+     "periodo_p95_ms": 108.43500000014495,
+     "frac_periodo_gt_150": 0.002892745883400089,
+     "escudo_interviene": 0.061401557285873196,
+     "escudo_frena": 0.04916573971078977,
+     "pista_lidar_min": 0.494,
+     "fallo_hardware": false,
+     "M1_90": false
+    }
+   },
+   "pares": {
+    "1-2": {
+     "centros_min": 0.8224788384663766,
+     "t_centros_min": 12.215365999999449,
+     "huella_min": 0.5359288143666072,
+     "clase": "libre"
+    },
+    "1-3": {
+     "centros_min": 0.5326599191716982,
+     "t_centros_min": 14.982359999999971,
+     "huella_min": 0.2435992620489198,
+     "clase": "libre"
+    },
+    "1-4": {
+     "centros_min": 0.5579999966711471,
+     "t_centros_min": 39.315716999999495,
+     "huella_min": 0.26429495052719126,
+     "clase": "libre"
+    },
+    "2-3": {
+     "centros_min": 0.7544506681420596,
+     "t_centros_min": 49.99934800000028,
+     "huella_min": 0.45867752666895517,
+     "clase": "libre"
+    },
+    "2-4": {
+     "centros_min": 0.512287778072052,
+     "t_centros_min": 115.58295999999973,
+     "huella_min": 0.15548176762824392,
+     "clase": "libre"
+    },
+    "3-4": {
+     "centros_min": 1.1890087439964434,
+     "t_centros_min": 13.099177999999483,
+     "huella_min": Infinity,
+     "clase": "libre"
+    }
+   },
+   "calificacion_B5": "discrepante (M2)"
+  },
+  {
+   "tag": "mrc_BBPSO_A_MN_2",
+   "brazo": "BBPSO_A|MN",
+   "sentido": "ida",
+   "estrato": "r1234",
+   "n_robots": 4,
+   "tol_salida": 0.25,
+   "valida": true,
+   "validez": {
+    "armado_a_menos_de_3s": true,
+    "sin_no_arranca": true,
+    "cero_por_edad_ok": true,
+    "chequeo_salida_ok": true,
+    "planificador_ok": true,
+    "registros_a_bordo_todos": true,
+    "hashes_ok": true
+   },
+   "chequeo_salida": {
+    "1": {
+     "d": 0.07877642703880407,
+     "ok": true
+    },
+    "2": {
+     "d": 0.0722167229178949,
+     "ok": true
+    },
+    "3": {
+     "d": 0.09235695769134027,
+     "ok": true
+    },
+    "4": {
+     "d": 0.039648388529674124,
+     "ok": true
+    }
+   },
+   "dispersion_armado_s": 0.5821999999998297,
+   "M1": 4,
+   "M1_90": 3,
+   "M1_sin_fallo_hw": 4,
+   "n_sin_fallo_hw": 4,
+   "fallo_hw": [],
+   "M2": 0.15433708905695323,
+   "M3": {
+    "contacto_robot": false,
+    "contacto_dudoso": false,
+    "huella_min": 0.19030470355545803,
+    "centros_min": 0.4616163438061959,
+    "contacto_robot_ot_confiable": false,
+    "robots_ot_no_confiable": [
+     2,
+     3
+    ],
+    "contacto_estructura": false
+   },
+   "robots": {
+    "1": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.1657754010695187,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 54.866681999999855,
+     "d_final": 0.15695912161132913,
+     "t_armado": 5169.421431471999,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 4.922990476513948,
+     "ot_icp_mediana": 0.08593601239372037,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.3505338078291815,
+     "dt_tick_p95_ms": 143.57949999999985,
+     "dt_max_ms": 215.73218400044425,
+     "planificador_registrado": "BBPSO_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T_h": 2.243568380086706,
+       "T_nh": 0.6695408459146177,
+       "alfa": 2.608960186113018,
+       "beta": 6.257722628732927,
+       "d_safe": 0.8024295284929801,
+       "eps_max": 0.09885959377048227,
+       "r": 0.17071499355802128
+      },
+      "metodo": "BBPSO"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": true,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.09999999965657,
+     "periodo_p95_ms": 145.93500000041783,
+     "frac_periodo_gt_150": 0.04642857142857143,
+     "escudo_interviene": 0.1354723707664884,
+     "escudo_frena": 0.13012477718360071,
+     "pista_lidar_min": 0.393,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "2": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.12682926829268293,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 38.58379299999979,
+     "d_final": 0.057385825793483336,
+     "t_armado": 5169.761231471999,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 24.235973851948987,
+     "ot_icp_mediana": 0.09724230399257128,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.18491484184914841,
+     "dt_tick_p95_ms": 117.745,
+     "dt_max_ms": 174.85468299992135,
+     "planificador_registrado": "BBPSO_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T_h": 2.243568380086706,
+       "T_nh": 0.6695408459146177,
+       "alfa": 2.608960186113018,
+       "beta": 6.257722628732927,
+       "d_safe": 0.8024295284929801,
+       "eps_max": 0.09885959377048227,
+       "r": 0.17071499355802128
+      },
+      "metodo": "BBPSO"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 99.99999999990905,
+     "periodo_p95_ms": 120.71999999989202,
+     "frac_periodo_gt_150": 0.0024449877750611247,
+     "escudo_interviene": 0.22195121951219512,
+     "escudo_frena": 0.22195121951219512,
+     "pista_lidar_min": 0.479,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "3": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.14838709677419354,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": null,
+     "d_final": 0.21658512935564161,
+     "t_armado": 5170.003631471999,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 23.146120340882504,
+     "ot_icp_mediana": 0.09693806372770816,
+     "frac_cero_por_edad": 0.001610305958132045,
+     "frac_ciclos_lentos": 0.3864734299516908,
+     "dt_tick_p95_ms": 141.19,
+     "dt_max_ms": 198.87216600000102,
+     "planificador_registrado": "BBPSO_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T_h": 2.243568380086706,
+       "T_nh": 0.6695408459146177,
+       "alfa": 2.608960186113018,
+       "beta": 6.257722628732927,
+       "d_safe": 0.8024295284929801,
+       "eps_max": 0.09885959377048227,
+       "r": 0.17071499355802128
+      },
+      "metodo": "BBPSO"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.10000000011132,
+     "periodo_p95_ms": 143.57000000013616,
+     "frac_periodo_gt_150": 0.035541195476575124,
+     "escudo_interviene": 0.08387096774193549,
+     "escudo_frena": 0.07580645161290323,
+     "pista_lidar_min": 0.489,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "4": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.16028708133971292,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 123.22681700000066,
+     "d_final": 0.07232406970020412,
+     "t_armado": 5169.7920314719995,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 2.4780859169335097,
+     "ot_icp_mediana": 0.062258840537056326,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.09482071713147411,
+     "dt_tick_p95_ms": 107.66199999999999,
+     "dt_max_ms": 179.14905499992528,
+     "planificador_registrado": "BBPSO_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T_h": 2.243568380086706,
+       "T_nh": 0.6695408459146177,
+       "alfa": 2.608960186113018,
+       "beta": 6.257722628732927,
+       "d_safe": 0.8024295284929801,
+       "eps_max": 0.09885959377048227,
+       "r": 0.17071499355802128
+      },
+      "metodo": "BBPSO"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": true,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 99.99999999990905,
+     "periodo_p95_ms": 110.97999999992678,
+     "frac_periodo_gt_150": 0.0031923383878691143,
+     "escudo_interviene": 0.1339712918660287,
+     "escudo_frena": 0.12440191387559808,
+     "pista_lidar_min": 0.496,
+     "fallo_hardware": false,
+     "M1_90": false
+    }
+   },
+   "pares": {
+    "1-2": {
+     "centros_min": 0.598101178488222,
+     "t_centros_min": 29.138108000000102,
+     "huella_min": 0.28370135677159275,
+     "clase": "libre"
+    },
+    "1-3": {
+     "centros_min": 0.9170888170929793,
+     "t_centros_min": 7.066240000000107,
+     "huella_min": 0.5831302835379324,
+     "clase": "libre"
+    },
+    "1-4": {
+     "centros_min": 0.48129016890541204,
+     "t_centros_min": 38.13395900000069,
+     "huella_min": 0.2027585441050096,
+     "clase": "libre"
+    },
+    "2-3": {
+     "centros_min": 0.4616163438061959,
+     "t_centros_min": 21.700503000000026,
+     "huella_min": 0.19030470355545803,
+     "clase": "libre"
+    },
+    "2-4": {
+     "centros_min": 0.9301881103271532,
+     "t_centros_min": 77.71781200000078,
+     "huella_min": 0.5892510977641994,
+     "clase": "libre"
+    },
+    "3-4": {
+     "centros_min": 1.0070060562489185,
+     "t_centros_min": 55.81703000000016,
+     "huella_min": Infinity,
+     "clase": "libre"
+    }
+   },
+   "calificacion_B5": "consistente"
+  },
+  {
+   "tag": "mrc_BBPSO_A_MN_3",
+   "brazo": "BBPSO_A|MN",
+   "sentido": "regreso",
+   "estrato": "r1234",
+   "n_robots": 4,
+   "tol_salida": 0.25,
+   "valida": true,
+   "validez": {
+    "armado_a_menos_de_3s": true,
+    "sin_no_arranca": true,
+    "cero_por_edad_ok": true,
+    "chequeo_salida_ok": true,
+    "planificador_ok": true,
+    "registros_a_bordo_todos": true,
+    "hashes_ok": true
+   },
+   "chequeo_salida": {
+    "1": {
+     "d": 0.12726037075617858,
+     "ok": true
+    },
+    "2": {
+     "d": 0.14652343193496412,
+     "ok": true
+    },
+    "3": {
+     "d": 0.1466065043918586,
+     "ok": true
+    },
+    "4": {
+     "d": 0.1389365590800349,
+     "ok": true
+    }
+   },
+   "dispersion_armado_s": 0.18360000000029686,
+   "M1": 3,
+   "M1_90": 3,
+   "M1_sin_fallo_hw": 3,
+   "n_sin_fallo_hw": 4,
+   "fallo_hw": [],
+   "M2": 0.15015682919874537,
+   "M3": {
+    "contacto_robot": false,
+    "contacto_dudoso": true,
+    "huella_min": 6.344056276671426e-06,
+    "centros_min": 0.2500832467359619,
+    "contacto_robot_ot_confiable": false,
+    "robots_ot_no_confiable": [
+     2,
+     3
+    ],
+    "contacto_estructura": false
+   },
+   "robots": {
+    "1": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.10185185185185185,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 33.900322999999844,
+     "d_final": 0.0528093106658288,
+     "t_armado": 7689.772768396999,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 1.5219350798651796,
+     "ot_icp_mediana": 0.08182152356347,
+     "frac_cero_por_edad": 0.012307692307692308,
+     "frac_ciclos_lentos": 0.6523076923076923,
+     "dt_tick_p95_ms": 158.32600000000002,
+     "dt_max_ms": 246.8906549993335,
+     "planificador_registrado": "BBPSO_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T_h": 2.243568380086706,
+       "T_nh": 0.6695408459146177,
+       "alfa": 2.608960186113018,
+       "beta": 6.257722628732927,
+       "d_safe": 0.8024295284929801,
+       "eps_max": 0.09885959377048227,
+       "r": 0.17071499355802128
+      },
+      "metodo": "BBPSO"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": true,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 103.90000000006694,
+     "periodo_p95_ms": 162.41000000036362,
+     "frac_periodo_gt_150": 0.09287925696594428,
+     "escudo_interviene": 0.033950617283950615,
+     "escudo_frena": 0.030864197530864196,
+     "pista_lidar_min": 0.611,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "2": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.15269461077844312,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": null,
+     "d_final": 0.22287359046105054,
+     "t_armado": 7689.723068396999,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 49.88535715856056,
+     "ot_icp_mediana": 0.07069860440325147,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.22388059701492538,
+     "dt_tick_p95_ms": 121.32100000000001,
+     "dt_max_ms": 158.398735999981,
+     "planificador_registrado": "BBPSO_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T_h": 2.243568380086706,
+       "T_nh": 0.6695408459146177,
+       "alfa": 2.608960186113018,
+       "beta": 6.257722628732927,
+       "d_safe": 0.8024295284929801,
+       "eps_max": 0.09885959377048227,
+       "r": 0.17071499355802128
+      },
+      "metodo": "BBPSO"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 123.24000000025988,
+     "frac_periodo_gt_150": 0.006006006006006006,
+     "escudo_interviene": 0.12275449101796407,
+     "escudo_frena": 0.12275449101796407,
+     "pista_lidar_min": 0.256,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "3": {
+     "M1_llega_025": false,
+     "M2_frac_giro_sitio": 0.14761904761904762,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": null,
+     "d_final": 0.5484782569181755,
+     "t_armado": 7689.5891683969985,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 42.3213986744524,
+     "ot_icp_mediana": 0.12384523521079753,
+     "frac_cero_por_edad": 0.004750593824228029,
+     "frac_ciclos_lentos": 0.5296912114014252,
+     "dt_tick_p95_ms": 153.43,
+     "dt_max_ms": 208.22447299997293,
+     "planificador_registrado": "BBPSO_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T_h": 2.243568380086706,
+       "T_nh": 0.6695408459146177,
+       "alfa": 2.608960186113018,
+       "beta": 6.257722628732927,
+       "d_safe": 0.8024295284929801,
+       "eps_max": 0.09885959377048227,
+       "r": 0.17071499355802128
+      },
+      "metodo": "BBPSO"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.80000000016298,
+     "periodo_p95_ms": 157.2500000001127,
+     "frac_periodo_gt_150": 0.059665871121718374,
+     "escudo_interviene": 0.07380952380952381,
+     "escudo_frena": 0.07380952380952381,
+     "pista_lidar_min": 0.629,
+     "fallo_hardware": false,
+     "M1_90": false
+    },
+    "4": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.1871508379888268,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 33.11701400000038,
+     "d_final": 0.10495202459219181,
+     "t_armado": 7689.590568397019,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 10.478458093300874,
+     "ot_icp_mediana": 0.06814750563145511,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.09749303621169916,
+     "dt_tick_p95_ms": 105.09299999999999,
+     "dt_max_ms": 159.26042400002416,
+     "planificador_registrado": "BBPSO_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T_h": 2.243568380086706,
+       "T_nh": 0.6695408459146177,
+       "alfa": 2.608960186113018,
+       "beta": 6.257722628732927,
+       "d_safe": 0.8024295284929801,
+       "eps_max": 0.09885959377048227,
+       "r": 0.17071499355802128
+      },
+      "metodo": "BBPSO"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": true,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.00000000002274,
+     "periodo_p95_ms": 106.83999999997695,
+     "frac_periodo_gt_150": 0.0056022408963585435,
+     "escudo_interviene": 0.08379888268156424,
+     "escudo_frena": 0.08379888268156424,
+     "pista_lidar_min": 0.217,
+     "fallo_hardware": false,
+     "M1_90": true
+    }
+   },
+   "pares": {
+    "1-2": {
+     "centros_min": 0.9348705125144338,
+     "t_centros_min": 8.525579000000107,
+     "huella_min": 0.6358191837425791,
+     "clase": "libre"
+    },
+    "1-3": {
+     "centros_min": 0.6493860245447233,
+     "t_centros_min": 9.892555000000357,
+     "huella_min": 0.2955698372470359,
+     "clase": "libre"
+    },
+    "1-4": {
+     "centros_min": 1.4887631037626503,
+     "t_centros_min": 15.358704999999645,
+     "huella_min": Infinity,
+     "clase": "libre"
+    },
+    "2-3": {
+     "centros_min": 1.0981539181663016,
+     "t_centros_min": 8.642577999999958,
+     "huella_min": Infinity,
+     "clase": "libre"
+    },
+    "2-4": {
+     "centros_min": 0.2500832467359619,
+     "t_centros_min": 21.658854999999676,
+     "huella_min": 6.344056276671426e-06,
+     "clase": "dudoso"
+    },
+    "3-4": {
+     "centros_min": 0.8541800810004879,
+     "t_centros_min": 15.558885999999802,
+     "huella_min": 0.5644337562448127,
+     "clase": "libre"
+    }
+   },
+   "calificacion_B5": "consistente"
+  },
+  {
+   "tag": "mrc_BBPSO_A_MN_4",
+   "brazo": "BBPSO_A|MN",
+   "sentido": "ida",
+   "estrato": "r1234",
+   "n_robots": 4,
+   "tol_salida": 0.25,
+   "valida": true,
+   "validez": {
+    "armado_a_menos_de_3s": true,
+    "sin_no_arranca": true,
+    "cero_por_edad_ok": true,
+    "chequeo_salida_ok": true,
+    "planificador_ok": true,
+    "registros_a_bordo_todos": true,
+    "hashes_ok": true
+   },
+   "chequeo_salida": {
+    "1": {
+     "d": 0.1759531103589819,
+     "ok": true
+    },
+    "2": {
+     "d": 0.18759273451282713,
+     "ok": true
+    },
+    "3": {
+     "d": 0.13670784782520726,
+     "ok": true
+    },
+    "4": {
+     "d": 0.10193471364064342,
+     "ok": true
+    }
+   },
+   "dispersion_armado_s": 0.5648000000001048,
+   "M1": 4,
+   "M1_90": 4,
+   "M1_sin_fallo_hw": 4,
+   "n_sin_fallo_hw": 4,
+   "fallo_hw": [],
+   "M2": 0.1225,
+   "M3": {
+    "contacto_robot": false,
+    "contacto_dudoso": false,
+    "huella_min": 0.22144435511412539,
+    "centros_min": 0.5117723803030014,
+    "contacto_robot_ot_confiable": null,
+    "robots_ot_no_confiable": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "contacto_estructura": false
+   },
+   "robots": {
+    "1": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.115,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 42.0678939999998,
+     "d_final": 0.1159138035007049,
+     "t_armado": 8838.169787414998,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 24.400407326310134,
+     "ot_icp_mediana": 0.09215892342300415,
+     "frac_cero_por_edad": 0.004987531172069825,
+     "frac_ciclos_lentos": 0.3640897755610973,
+     "dt_tick_p95_ms": 154.57999999999998,
+     "dt_max_ms": 258.11400699967635,
+     "planificador_registrado": "BBPSO_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T_h": 2.243568380086706,
+       "T_nh": 0.6695408459146177,
+       "alfa": 2.608960186113018,
+       "beta": 6.257722628732927,
+       "d_safe": 0.8024295284929801,
+       "eps_max": 0.09885959377048227,
+       "r": 0.17071499355802128
+      },
+      "metodo": "BBPSO"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.09999999965657,
+     "periodo_p95_ms": 156.77000000032416,
+     "frac_periodo_gt_150": 0.07017543859649122,
+     "escudo_interviene": 0.165,
+     "escudo_frena": 0.165,
+     "pista_lidar_min": 0.547,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "2": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.13,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 28.57571900000039,
+     "d_final": 0.12157876167324613,
+     "t_armado": 8838.613987415,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 83.32301352956796,
+     "ot_icp_mediana": 0.09260454372848423,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.18272425249169436,
+     "dt_tick_p95_ms": 117.73,
+     "dt_max_ms": 165.64921899953333,
+     "planificador_registrado": "BBPSO_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T_h": 2.243568380086706,
+       "T_nh": 0.6695408459146177,
+       "alfa": 2.608960186113018,
+       "beta": 6.257722628732927,
+       "d_safe": 0.8024295284929801,
+       "eps_max": 0.09885959377048227,
+       "r": 0.17071499355802128
+      },
+      "metodo": "BBPSO"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 119.5800000004055,
+     "frac_periodo_gt_150": 0.0033444816053511705,
+     "escudo_interviene": 0.14,
+     "escudo_frena": 0.14,
+     "pista_lidar_min": 0.569,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "3": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.27216174183514774,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": null,
+     "d_final": 0.15205287549402025,
+     "t_armado": 8838.049187415,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 57.54514345732038,
+     "ot_icp_mediana": 0.09055600021951432,
+     "frac_cero_por_edad": 0.0015527950310559005,
+     "frac_ciclos_lentos": 0.42701863354037267,
+     "dt_tick_p95_ms": 143.93150000000003,
+     "dt_max_ms": 208.36786400013807,
+     "planificador_registrado": "BBPSO_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T_h": 2.243568380086706,
+       "T_nh": 0.6695408459146177,
+       "alfa": 2.608960186113018,
+       "beta": 6.257722628732927,
+       "d_safe": 0.8024295284929801,
+       "eps_max": 0.09885959377048227,
+       "r": 0.17071499355802128
+      },
+      "metodo": "BBPSO"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.10000000056607,
+     "periodo_p95_ms": 146.9249999999646,
+     "frac_periodo_gt_150": 0.045171339563862926,
+     "escudo_interviene": 0.14618973561430793,
+     "escudo_frena": 0.12286158631415241,
+     "pista_lidar_min": 0.508,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "4": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.07969639468690702,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 51.017595999999685,
+     "d_final": 0.12607992224378956,
+     "t_armado": 8838.424287415022,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 22.46888545306851,
+     "ot_icp_mediana": 0.08049374897071884,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.10227272727272728,
+     "dt_tick_p95_ms": 109.03649999999999,
+     "dt_max_ms": 135.37221699994006,
+     "planificador_registrado": "BBPSO_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T_h": 2.243568380086706,
+       "T_nh": 0.6695408459146177,
+       "alfa": 2.608960186113018,
+       "beta": 6.257722628732927,
+       "d_safe": 0.8024295284929801,
+       "eps_max": 0.09885959377048227,
+       "r": 0.17071499355802128
+      },
+      "metodo": "BBPSO"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.00000000013642,
+     "periodo_p95_ms": 111.24999999998408,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.0018975332068311196,
+     "escudo_frena": 0.0018975332068311196,
+     "pista_lidar_min": 0.548,
+     "fallo_hardware": false,
+     "M1_90": true
+    }
+   },
+   "pares": {
+    "1-2": {
+     "centros_min": 0.5762818119010872,
+     "t_centros_min": 9.224999000000025,
+     "huella_min": 0.27492925503654847,
+     "clase": "libre"
+    },
+    "1-3": {
+     "centros_min": 0.8798881410190729,
+     "t_centros_min": 53.17877200000112,
+     "huella_min": 0.5727312076287857,
+     "clase": "libre"
+    },
+    "1-4": {
+     "centros_min": 0.5117723803030014,
+     "t_centros_min": 27.292669000000387,
+     "huella_min": 0.3054881114228224,
+     "clase": "libre"
+    },
+    "2-3": {
+     "centros_min": 0.5714045621842724,
+     "t_centros_min": 23.14249700000073,
+     "huella_min": 0.22144435511412539,
+     "clase": "libre"
+    },
+    "2-4": {
+     "centros_min": 1.0778317643607467,
+     "t_centros_min": 38.426377000001594,
+     "huella_min": Infinity,
+     "clase": "libre"
+    },
+    "3-4": {
+     "centros_min": 0.9097315384359279,
+     "t_centros_min": 12.158505000001242,
+     "huella_min": 0.5590337507493566,
+     "clase": "libre"
+    }
+   },
+   "calificacion_B5": "consistente"
+  },
+  {
+   "tag": "mrc_BBPSO_A_MN_5",
+   "brazo": "BBPSO_A|MN",
+   "sentido": "regreso",
+   "estrato": "r1234",
+   "n_robots": 4,
+   "tol_salida": 0.25,
+   "valida": true,
+   "validez": {
+    "armado_a_menos_de_3s": true,
+    "sin_no_arranca": true,
+    "cero_por_edad_ok": true,
+    "chequeo_salida_ok": true,
+    "planificador_ok": true,
+    "registros_a_bordo_todos": true,
+    "hashes_ok": true
+   },
+   "chequeo_salida": {
+    "1": {
+     "d": 0.17034378365235425,
+     "ok": true
+    },
+    "2": {
+     "d": 0.1720749049600204,
+     "ok": true
+    },
+    "3": {
+     "d": 0.13498780081177714,
+     "ok": true
+    },
+    "4": {
+     "d": 0.16808351482819492,
+     "ok": true
+    }
+   },
+   "dispersion_armado_s": 1.075300000000425,
+   "M1": 4,
+   "M1_90": 3,
+   "M1_sin_fallo_hw": 4,
+   "n_sin_fallo_hw": 4,
+   "fallo_hw": [],
+   "M2": 0.17492599876830164,
+   "M3": {
+    "contacto_robot": false,
+    "contacto_dudoso": false,
+    "huella_min": 0.2023007161213264,
+    "centros_min": 0.5270738661070192,
+    "contacto_robot_ot_confiable": null,
+    "robots_ot_no_confiable": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "contacto_estructura": false
+   },
+   "robots": {
+    "1": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.1134453781512605,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 24.634250999999495,
+     "d_final": 0.11608517681426869,
+     "t_armado": 9121.095693879997,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 26.200398676001974,
+     "ot_icp_mediana": 0.06889640974305868,
+     "frac_cero_por_edad": 0.008368200836820083,
+     "frac_ciclos_lentos": 0.4811715481171548,
+     "dt_tick_p95_ms": 157.241,
+     "dt_max_ms": 210.12821899967093,
+     "planificador_registrado": "BBPSO_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T_h": 2.243568380086706,
+       "T_nh": 0.6695408459146177,
+       "alfa": 2.608960186113018,
+       "beta": 6.257722628732927,
+       "d_safe": 0.8024295284929801,
+       "eps_max": 0.09885959377048227,
+       "r": 0.17071499355802128
+      },
+      "metodo": "BBPSO"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.50000000046566,
+     "periodo_p95_ms": 161.05999999927005,
+     "frac_periodo_gt_150": 0.08016877637130802,
+     "escudo_interviene": 0.025210084033613446,
+     "escudo_frena": 0.025210084033613446,
+     "pista_lidar_min": 0.683,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "2": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.2364066193853428,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 41.6003639999999,
+     "d_final": 0.12047805689004132,
+     "t_armado": 9121.609593879999,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 89.29944286640233,
+     "ot_icp_mediana": 0.06569910933549823,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.23820754716981132,
+     "dt_tick_p95_ms": 123.8005,
+     "dt_max_ms": 374.3607950000296,
+     "planificador_registrado": "BBPSO_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T_h": 2.243568380086706,
+       "T_nh": 0.6695408459146177,
+       "alfa": 2.608960186113018,
+       "beta": 6.257722628732927,
+       "d_safe": 0.8024295284929801,
+       "eps_max": 0.09885959377048227,
+       "r": 0.17071499355802128
+      },
+      "metodo": "BBPSO"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 126.3950000000932,
+     "frac_periodo_gt_150": 0.0071090047393364926,
+     "escudo_interviene": 0.026004728132387706,
+     "escudo_frena": 0.026004728132387706,
+     "pista_lidar_min": 0.537,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "3": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.3465346534653465,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 150.62840099999994,
+     "d_final": 0.14993524224811206,
+     "t_armado": 9120.534293879999,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 71.13583594311345,
+     "ot_icp_mediana": 0.2737801026866691,
+     "frac_cero_por_edad": 0.0028268551236749115,
+     "frac_ciclos_lentos": 0.37526501766784454,
+     "dt_tick_p95_ms": 138.80299999999997,
+     "dt_max_ms": 318.6310230003073,
+     "planificador_registrado": "BBPSO_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T_h": 2.243568380086706,
+       "T_nh": 0.6695408459146177,
+       "alfa": 2.608960186113018,
+       "beta": 6.257722628732927,
+       "d_safe": 0.8024295284929801,
+       "eps_max": 0.09885959377048227,
+       "r": 0.17071499355802128
+      },
+      "metodo": "BBPSO"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.10000000056607,
+     "periodo_p95_ms": 142.24000000031083,
+     "frac_periodo_gt_150": 0.029723991507430998,
+     "escudo_interviene": 0.07284299858557285,
+     "escudo_frena": 0.060113154172560114,
+     "pista_lidar_min": 0.152,
+     "fallo_hardware": false,
+     "M1_90": false
+    },
+    "4": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.0677361853832442,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 54.03103900000133,
+     "d_final": 0.13988780216301933,
+     "t_armado": 9121.067493880018,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 22.7449831315977,
+     "ot_icp_mediana": 0.0714853186138538,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.1387900355871886,
+     "dt_tick_p95_ms": 107.77299999999998,
+     "dt_max_ms": 136.94756399991093,
+     "planificador_registrado": "BBPSO_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T_h": 2.243568380086706,
+       "T_nh": 0.6695408459146177,
+       "alfa": 2.608960186113018,
+       "beta": 6.257722628732927,
+       "d_safe": 0.8024295284929801,
+       "eps_max": 0.09885959377048227,
+       "r": 0.17071499355802128
+      },
+      "metodo": "BBPSO"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.00000000013642,
+     "periodo_p95_ms": 109.79499999997407,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.053475935828877004,
+     "escudo_frena": 0.044563279857397504,
+     "pista_lidar_min": 0.568,
+     "fallo_hardware": false,
+     "M1_90": true
+    }
+   },
+   "pares": {
+    "1-2": {
+     "centros_min": 0.898484144301946,
+     "t_centros_min": 14.450351999999839,
+     "huella_min": 0.5723124749949187,
+     "clase": "libre"
+    },
+    "1-3": {
+     "centros_min": 0.9768657942895738,
+     "t_centros_min": 78.73495199999888,
+     "huella_min": 0.6248340456074059,
+     "clase": "libre"
+    },
+    "1-4": {
+     "centros_min": 0.6743391639286569,
+     "t_centros_min": 25.16714899999897,
+     "huella_min": 0.398350978801398,
+     "clase": "libre"
+    },
+    "2-3": {
+     "centros_min": 0.5270738661070192,
+     "t_centros_min": 50.40231799999856,
+     "huella_min": 0.2023007161213264,
+     "clase": "libre"
+    },
+    "2-4": {
+     "centros_min": 0.9039930316440498,
+     "t_centros_min": 7.399852999998984,
+     "huella_min": 0.5722399743137969,
+     "clase": "libre"
+    },
+    "3-4": {
+     "centros_min": 0.9237107583334732,
+     "t_centros_min": 10.866806999998516,
+     "huella_min": 0.5252004297287587,
+     "clase": "libre"
+    }
+   },
+   "calificacion_B5": "consistente"
+  },
+  {
+   "tag": "mrc_ORCA_A_MN_1",
+   "brazo": "ORCA_A|MN",
+   "sentido": "regreso",
+   "estrato": "r1234",
+   "n_robots": 4,
+   "tol_salida": 0.25,
+   "valida": true,
+   "validez": {
+    "armado_a_menos_de_3s": true,
+    "sin_no_arranca": true,
+    "cero_por_edad_ok": true,
+    "chequeo_salida_ok": true,
+    "planificador_ok": true,
+    "registros_a_bordo_todos": true,
+    "hashes_ok": true
+   },
+   "chequeo_salida": {
+    "1": {
+     "d": 0.12298904325589341,
+     "ok": true
+    },
+    "2": {
+     "d": 0.12869977075348668,
+     "ok": true
+    },
+    "3": {
+     "d": 0.07328747088691226,
+     "ok": true
+    },
+    "4": {
+     "d": 0.1530460277988291,
+     "ok": true
+    }
+   },
+   "dispersion_armado_s": 0.7205000000003565,
+   "M1": 4,
+   "M1_90": 4,
+   "M1_sin_fallo_hw": 4,
+   "n_sin_fallo_hw": 4,
+   "fallo_hw": [],
+   "M2": 0.21861751152073733,
+   "M3": {
+    "contacto_robot": false,
+    "contacto_dudoso": false,
+    "huella_min": 0.10297182528929882,
+    "centros_min": 0.38622285433283204,
+    "contacto_robot_ot_confiable": false,
+    "robots_ot_no_confiable": [],
+    "contacto_estructura": false
+   },
+   "robots": {
+    "1": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.2411764705882353,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": null,
+     "d_final": 0.16111554589796745,
+     "t_armado": 3983.7703322659986,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 4.597561096232138,
+     "ot_icp_mediana": 0.06988264211565652,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.004405286343612335,
+     "dt_tick_p95_ms": 63.96,
+     "dt_max_ms": 161.26700499989965,
+     "planificador_registrado": "ORCA_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.3506250747686255,
+       "eps_max": 0.10663846418667655,
+       "r": 0.17661320073506515,
+       "tau": 5.248608532033104,
+       "tau_obst": 1.8670623184903243
+      },
+      "metodo": "ORCA"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": true,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 99.99999999990905,
+     "periodo_p95_ms": 101.43000000002758,
+     "frac_periodo_gt_150": 0.0014727540500736377,
+     "escudo_interviene": 0.513235294117647,
+     "escudo_frena": 0.45441176470588235,
+     "pista_lidar_min": 0.47,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "2": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.21142857142857144,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 67.83317500000021,
+     "d_final": 0.11054575811400473,
+     "t_armado": 3984.490832265999,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 9.542691685867402,
+     "ot_icp_mediana": 0.06999635656558628,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0,
+     "dt_tick_p95_ms": 49.61,
+     "dt_max_ms": 73.42390999997406,
+     "planificador_registrado": "ORCA_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.3506250747686255,
+       "eps_max": 0.10663846418667655,
+       "r": 0.17661320073506515,
+       "tau": 5.248608532033104,
+       "tau_obst": 1.8670623184903243
+      },
+      "metodo": "ORCA"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": true,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 99.99999999990905,
+     "periodo_p95_ms": 101.09999999988304,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.4014285714285714,
+     "escudo_frena": 0.35,
+     "pista_lidar_min": 0.398,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "3": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.22580645161290322,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 66.83573700000034,
+     "d_final": 0.1425150539276466,
+     "t_armado": 3983.992832265999,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 8.6953325112014,
+     "ot_icp_mediana": 0.13938960941799727,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0,
+     "dt_tick_p95_ms": 61.073,
+     "dt_max_ms": 87.57504599998356,
+     "planificador_registrado": "ORCA_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.3506250747686255,
+       "eps_max": 0.10663846418667655,
+       "r": 0.17661320073506515,
+       "tau": 5.248608532033104,
+       "tau_obst": 1.8670623184903243
+      },
+      "metodo": "ORCA"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": true,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 99.99999999990905,
+     "periodo_p95_ms": 101.30000000003747,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.4633431085043988,
+     "escudo_frena": 0.41348973607038125,
+     "pista_lidar_min": 0.459,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "4": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.17602591792656588,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 88.62720399999989,
+     "d_final": 0.05625920757529369,
+     "t_armado": 3983.970832265999,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 2.1816748010413414,
+     "ot_icp_mediana": 0.07846669852259539,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0,
+     "dt_tick_p95_ms": 42.846999999999994,
+     "dt_max_ms": 77.52613299999211,
+     "planificador_registrado": "ORCA_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.3506250747686255,
+       "eps_max": 0.10663846418667655,
+       "r": 0.17661320073506515,
+       "tau": 5.248608532033104,
+       "tau_obst": 1.8670623184903243
+      },
+      "metodo": "ORCA"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": true,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 99.99999999990905,
+     "periodo_p95_ms": 100.50000000001091,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.19546436285097193,
+     "escudo_frena": 0.17494600431965443,
+     "pista_lidar_min": 0.347,
+     "fallo_hardware": false,
+     "M1_90": true
+    }
+   },
+   "pares": {
+    "1-2": {
+     "centros_min": 0.5084408529396511,
+     "t_centros_min": 42.90097900000001,
+     "huella_min": 0.18083383205271966,
+     "clase": "libre"
+    },
+    "1-3": {
+     "centros_min": 0.4599986896176988,
+     "t_centros_min": 31.600662000000284,
+     "huella_min": 0.24070800850011334,
+     "clase": "libre"
+    },
+    "1-4": {
+     "centros_min": 0.4796144896747804,
+     "t_centros_min": 53.43459500000017,
+     "huella_min": 0.19025078810686377,
+     "clase": "libre"
+    },
+    "2-3": {
+     "centros_min": 0.9387221497935372,
+     "t_centros_min": 33.734425999999985,
+     "huella_min": 0.6785946105825581,
+     "clase": "libre"
+    },
+    "2-4": {
+     "centros_min": 0.38622285433283204,
+     "t_centros_min": 60.76796600000034,
+     "huella_min": 0.10297182528929882,
+     "clase": "libre"
+    },
+    "3-4": {
+     "centros_min": 0.5696464494728287,
+     "t_centros_min": 40.300888000000214,
+     "huella_min": 0.21997402170313232,
+     "clase": "libre"
+    }
+   },
+   "calificacion_B5": "consistente"
+  },
+  {
+   "tag": "mrc_ORCA_A_MN_2",
+   "brazo": "ORCA_A|MN",
+   "sentido": "ida",
+   "estrato": "r1234",
+   "n_robots": 4,
+   "tol_salida": 0.25,
+   "valida": true,
+   "validez": {
+    "armado_a_menos_de_3s": true,
+    "sin_no_arranca": true,
+    "cero_por_edad_ok": true,
+    "chequeo_salida_ok": true,
+    "planificador_ok": true,
+    "registros_a_bordo_todos": true,
+    "hashes_ok": true
+   },
+   "chequeo_salida": {
+    "1": {
+     "d": 0.08245983873983756,
+     "ok": true
+    },
+    "2": {
+     "d": 0.06982588660375195,
+     "ok": true
+    },
+    "3": {
+     "d": 0.06960532532069644,
+     "ok": true
+    },
+    "4": {
+     "d": 0.14199885219254427,
+     "ok": true
+    }
+   },
+   "dispersion_armado_s": 0.3400999999985288,
+   "M1": 3,
+   "M1_90": 3,
+   "M1_sin_fallo_hw": 3,
+   "n_sin_fallo_hw": 4,
+   "fallo_hw": [],
+   "M2": 0.1183756345177665,
+   "M3": {
+    "contacto_robot": false,
+    "contacto_dudoso": false,
+    "huella_min": 0.05295679818137934,
+    "centros_min": 0.409509312833054,
+    "contacto_robot_ot_confiable": false,
+    "robots_ot_no_confiable": [
+     2,
+     3
+    ],
+    "contacto_estructura": false
+   },
+   "robots": {
+    "1": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.116751269035533,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": null,
+     "d_final": 0.17416245448718287,
+     "t_armado": 6595.080871399998,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 1.569442234893915,
+     "ot_icp_mediana": 0.0987460619592144,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.002531645569620253,
+     "dt_tick_p95_ms": 66.50799999999988,
+     "dt_max_ms": 104.93931300061377,
+     "planificador_registrado": "ORCA_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.3506250747686255,
+       "eps_max": 0.10663846418667655,
+       "r": 0.17661320073506515,
+       "tau": 5.248608532033104,
+       "tau_obst": 1.8670623184903243
+      },
+      "metodo": "ORCA"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": true,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 100.60000000066793,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.39593908629441626,
+     "escudo_frena": 0.3350253807106599,
+     "pista_lidar_min": 0.464,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "2": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.08695652173913043,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 37.50854199999958,
+     "d_final": 0.11160574667103845,
+     "t_armado": 6594.940871399998,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 28.991301490518268,
+     "ot_icp_mediana": 0.1164001081014179,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0,
+     "dt_tick_p95_ms": 52.48799999999997,
+     "dt_max_ms": 90.66742200047884,
+     "planificador_registrado": "ORCA_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.3506250747686255,
+       "eps_max": 0.10663846418667655,
+       "r": 0.17661320073506515,
+       "tau": 5.248608532033104,
+       "tau_obst": 1.8670623184903243
+      },
+      "metodo": "ORCA"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 100.69999999996071,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.29923273657289,
+     "escudo_frena": 0.23785166240409208,
+     "pista_lidar_min": 0.507,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "3": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.12,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": null,
+     "d_final": 0.16513880802827668,
+     "t_armado": 6594.8006713999985,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 36.010483582762326,
+     "ot_icp_mediana": 0.10904411418747659,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0,
+     "dt_tick_p95_ms": 58.075,
+     "dt_max_ms": 89.7180660003869,
+     "planificador_registrado": "ORCA_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.3506250747686255,
+       "eps_max": 0.10663846418667655,
+       "r": 0.17661320073506515,
+       "tau": 5.248608532033104,
+       "tau_obst": 1.8670623184903243
+      },
+      "metodo": "ORCA"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 101.46999999969921,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.4336842105263158,
+     "escudo_frena": 0.3431578947368421,
+     "pista_lidar_min": 0.387,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "4": {
+     "M1_llega_025": false,
+     "M2_frac_giro_sitio": 0.23130841121495327,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": null,
+     "d_final": 1.881402959664144,
+     "t_armado": 6594.740771399999,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 3.3922413208095827,
+     "ot_icp_mediana": 0.07315727700364286,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0,
+     "dt_tick_p95_ms": 46.373999999999995,
+     "dt_max_ms": 87.87300899984984,
+     "planificador_registrado": "ORCA_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.3506250747686255,
+       "eps_max": 0.10663846418667655,
+       "r": 0.17661320073506515,
+       "tau": 5.248608532033104,
+       "tau_obst": 1.8670623184903243
+      },
+      "metodo": "ORCA"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": true,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 100.80000000016298,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.3598130841121495,
+     "escudo_frena": 0.2850467289719626,
+     "pista_lidar_min": 0.393,
+     "fallo_hardware": false,
+     "M1_90": false
+    }
+   },
+   "pares": {
+    "1-2": {
+     "centros_min": 0.731838847836052,
+     "t_centros_min": 22.250521999999364,
+     "huella_min": 0.4293150001741278,
+     "clase": "libre"
+    },
+    "1-3": {
+     "centros_min": 0.6328255307278617,
+     "t_centros_min": 32.517619000000195,
+     "huella_min": 0.27844050855349367,
+     "clase": "libre"
+    },
+    "1-4": {
+     "centros_min": 0.49178332790467794,
+     "t_centros_min": 17.550185000000056,
+     "huella_min": 0.18211487080274677,
+     "clase": "libre"
+    },
+    "2-3": {
+     "centros_min": 1.1219535542276249,
+     "t_centros_min": 17.45021699999961,
+     "huella_min": Infinity,
+     "clase": "libre"
+    },
+    "2-4": {
+     "centros_min": 0.5106505079797727,
+     "t_centros_min": 16.28331100000014,
+     "huella_min": 0.160025172749143,
+     "clase": "libre"
+    },
+    "3-4": {
+     "centros_min": 0.409509312833054,
+     "t_centros_min": 31.216934999999467,
+     "huella_min": 0.05295679818137934,
+     "clase": "libre"
+    }
+   },
+   "calificacion_B5": "consistente"
+  },
+  {
+   "tag": "mrc_ORCA_A_MN_4",
+   "brazo": "ORCA_A|MN",
+   "sentido": "regreso",
+   "estrato": "r1234",
+   "n_robots": 4,
+   "tol_salida": 0.25,
+   "valida": true,
+   "validez": {
+    "armado_a_menos_de_3s": true,
+    "sin_no_arranca": true,
+    "cero_por_edad_ok": true,
+    "chequeo_salida_ok": true,
+    "planificador_ok": true,
+    "registros_a_bordo_todos": true,
+    "hashes_ok": true
+   },
+   "chequeo_salida": {
+    "1": {
+     "d": 0.15259777988555415,
+     "ok": true
+    },
+    "2": {
+     "d": 0.038526966205503235,
+     "ok": true
+    },
+    "3": {
+     "d": 0.14822416649453624,
+     "ok": true
+    },
+    "4": {
+     "d": 0.07300383491296886,
+     "ok": true
+    }
+   },
+   "dispersion_armado_s": 0.6999000000250817,
+   "M1": 4,
+   "M1_90": 0,
+   "M1_sin_fallo_hw": 4,
+   "n_sin_fallo_hw": 4,
+   "fallo_hw": [],
+   "M2": 0.30073138462226606,
+   "M3": {
+    "contacto_robot": false,
+    "contacto_dudoso": false,
+    "huella_min": 0.1458495846827999,
+    "centros_min": 0.4036655765420182,
+    "contacto_robot_ot_confiable": false,
+    "robots_ot_no_confiable": [
+     2,
+     3
+    ],
+    "contacto_estructura": false
+   },
+   "robots": {
+    "1": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.3318352059925094,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": null,
+     "d_final": 0.16286774910030544,
+     "t_armado": 8419.415417158,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 12.873609065563425,
+     "ot_icp_mediana": 0.07583334213002692,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0037425149700598802,
+     "dt_tick_p95_ms": 63.22,
+     "dt_max_ms": 121.56727999990835,
+     "planificador_registrado": "ORCA_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.3506250747686255,
+       "eps_max": 0.10663846418667655,
+       "r": 0.17661320073506515,
+       "tau": 5.248608532033104,
+       "tau_obst": 1.8670623184903243
+      },
+      "metodo": "ORCA"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": true,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 101.0999999998603,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.4891385767790262,
+     "escudo_frena": 0.36779026217228467,
+     "pista_lidar_min": 0.419,
+     "fallo_hardware": false,
+     "M1_90": false
+    },
+    "2": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.2993874425727412,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": null,
+     "d_final": 0.18254868992408582,
+     "t_armado": 8418.915417158,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 65.74637987096104,
+     "ot_icp_mediana": 0.08347122085596222,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0,
+     "dt_tick_p95_ms": 54.05200000000001,
+     "dt_max_ms": 80.0595290002093,
+     "planificador_registrado": "ORCA_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.3506250747686255,
+       "eps_max": 0.10663846418667655,
+       "r": 0.17661320073506515,
+       "tau": 5.248608532033104,
+       "tau_obst": 1.8670623184903243
+      },
+      "metodo": "ORCA"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 100.50000000046566,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.39127105666156203,
+     "escudo_frena": 0.276416539050536,
+     "pista_lidar_min": 0.452,
+     "fallo_hardware": false,
+     "M1_90": false
+    },
+    "3": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.25996932515337423,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 129.21897999999965,
+     "d_final": 0.1478904460639701,
+     "t_armado": 8419.293217158,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 50.72641545403048,
+     "ot_icp_mediana": 0.16067363778819055,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0015325670498084292,
+     "dt_tick_p95_ms": 61.83,
+     "dt_max_ms": 117.4369709997336,
+     "planificador_registrado": "ORCA_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.3506250747686255,
+       "eps_max": 0.10663846418667655,
+       "r": 0.17661320073506515,
+       "tau": 5.248608532033104,
+       "tau_obst": 1.8670623184903243
+      },
+      "metodo": "ORCA"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 100.99999999965803,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.5414110429447853,
+     "escudo_frena": 0.49079754601226994,
+     "pista_lidar_min": 0.365,
+     "fallo_hardware": false,
+     "M1_90": false
+    },
+    "4": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.30207532667179093,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 125.26178199999958,
+     "d_final": 0.09942777829661087,
+     "t_armado": 8419.615317158024,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 15.468346785226114,
+     "ot_icp_mediana": 0.12192442856658325,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0,
+     "dt_tick_p95_ms": 47.28,
+     "dt_max_ms": 93.44832799979486,
+     "planificador_registrado": "ORCA_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.3506250747686255,
+       "eps_max": 0.10663846418667655,
+       "r": 0.17661320073506515,
+       "tau": 5.248608532033104,
+       "tau_obst": 1.8670623184903243
+      },
+      "metodo": "ORCA"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": true,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 99.99999999990905,
+     "periodo_p95_ms": 100.40000000003602,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.4181398923904689,
+     "escudo_frena": 0.34435049961568026,
+     "pista_lidar_min": 0.443,
+     "fallo_hardware": false,
+     "M1_90": false
+    }
+   },
+   "pares": {
+    "1-2": {
+     "centros_min": 0.4504097699928366,
+     "t_centros_min": 77.1103750000002,
+     "huella_min": 0.1458495846827999,
+     "clase": "libre"
+    },
+    "1-3": {
+     "centros_min": 0.4036655765420182,
+     "t_centros_min": 61.79318500000045,
+     "huella_min": 0.1759907673862622,
+     "clase": "libre"
+    },
+    "1-4": {
+     "centros_min": 0.46769062576985654,
+     "t_centros_min": 109.84399300000041,
+     "huella_min": 0.16776198358010508,
+     "clase": "libre"
+    },
+    "2-3": {
+     "centros_min": 0.6474982986016257,
+     "t_centros_min": 27.22550500000034,
+     "huella_min": 0.4036749462026836,
+     "clase": "libre"
+    },
+    "2-4": {
+     "centros_min": 0.42403503500536366,
+     "t_centros_min": 49.24263200000132,
+     "huella_min": 0.14937637526905967,
+     "clase": "libre"
+    },
+    "3-4": {
+     "centros_min": 0.44761084207154767,
+     "t_centros_min": 13.29207900000074,
+     "huella_min": 0.1763314719194161,
+     "clase": "libre"
+    }
+   },
+   "calificacion_B5": "discrepante (M2)"
+  },
+  {
+   "tag": "mrc_ORCA_A_MN_5",
+   "brazo": "ORCA_A|MN",
+   "sentido": "ida",
+   "estrato": "r1234",
+   "n_robots": 4,
+   "tol_salida": 0.25,
+   "valida": true,
+   "validez": {
+    "armado_a_menos_de_3s": true,
+    "sin_no_arranca": true,
+    "cero_por_edad_ok": true,
+    "chequeo_salida_ok": true,
+    "planificador_ok": true,
+    "registros_a_bordo_todos": true,
+    "hashes_ok": true
+   },
+   "chequeo_salida": {
+    "1": {
+     "d": 0.16289472047000186,
+     "ok": true
+    },
+    "2": {
+     "d": 0.18257283019387094,
+     "ok": true
+    },
+    "3": {
+     "d": 0.14791473679454664,
+     "ok": true
+    },
+    "4": {
+     "d": 0.09944504783044764,
+     "ok": true
+    }
+   },
+   "dispersion_armado_s": 0.7800999999999476,
+   "M1": 4,
+   "M1_90": 0,
+   "M1_sin_fallo_hw": 4,
+   "n_sin_fallo_hw": 4,
+   "fallo_hw": [],
+   "M2": 0.2982028281103707,
+   "M3": {
+    "contacto_robot": false,
+    "contacto_dudoso": false,
+    "huella_min": 0.056027780910218206,
+    "centros_min": 0.2713930740789086,
+    "contacto_robot_ot_confiable": null,
+    "robots_ot_no_confiable": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "contacto_estructura": false
+   },
+   "robots": {
+    "1": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.29197761194029853,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": null,
+     "d_final": 0.18267641788966638,
+     "t_armado": 8597.738906149,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 20.275349905144687,
+     "ot_icp_mediana": 0.10462603314846813,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.004659832246039142,
+     "dt_tick_p95_ms": 64.08999999999999,
+     "dt_max_ms": 126.50037700041139,
+     "planificador_registrado": "ORCA_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.3506250747686255,
+       "eps_max": 0.10663846418667655,
+       "r": 0.17661320073506515,
+       "tau": 5.248608532033104,
+       "tau_obst": 1.8670623184903243
+      },
+      "metodo": "ORCA"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 100.99999999965803,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.6007462686567164,
+     "escudo_frena": 0.5130597014925373,
+     "pista_lidar_min": 0.452,
+     "fallo_hardware": false,
+     "M1_90": false
+    },
+    "2": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.3044280442804428,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": null,
+     "d_final": 0.16890240822735492,
+     "t_armado": 8597.626706149,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 73.95237932481493,
+     "ot_icp_mediana": 0.10085958004053024,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0,
+     "dt_tick_p95_ms": 56.796,
+     "dt_max_ms": 84.62389600026654,
+     "planificador_registrado": "ORCA_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.3506250747686255,
+       "eps_max": 0.10663846418667655,
+       "r": 0.17661320073506515,
+       "tau": 5.248608532033104,
+       "tau_obst": 1.8670623184903243
+      },
+      "metodo": "ORCA"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 100.50000000046566,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.42988929889298894,
+     "escudo_frena": 0.3736162361623616,
+     "pista_lidar_min": 0.317,
+     "fallo_hardware": false,
+     "M1_90": false
+    },
+    "3": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.26848591549295775,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 111.7186099999999,
+     "d_final": 0.14957527801745865,
+     "t_armado": 8598.406806149,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 54.25525195747683,
+     "ot_icp_mediana": 0.13624812662801378,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0008795074758135445,
+     "dt_tick_p95_ms": 61.91,
+     "dt_max_ms": 101.21126600006392,
+     "planificador_registrado": "ORCA_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.3506250747686255,
+       "eps_max": 0.10663846418667655,
+       "r": 0.17661320073506515,
+       "tau": 5.248608532033104,
+       "tau_obst": 1.8670623184903243
+      },
+      "metodo": "ORCA"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 101.39999999983047,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.5466549295774648,
+     "escudo_frena": 0.4753521126760563,
+     "pista_lidar_min": 0.372,
+     "fallo_hardware": false,
+     "M1_90": false
+    },
+    "4": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.313573883161512,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 111.82670699999835,
+     "d_final": 0.10824399017959387,
+     "t_armado": 8597.926706149028,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 22.871467754927245,
+     "ot_icp_mediana": 0.0855589820157212,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0,
+     "dt_tick_p95_ms": 47.88999999999999,
+     "dt_max_ms": 77.76246499997796,
+     "planificador_registrado": "ORCA_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.3506250747686255,
+       "eps_max": 0.10663846418667655,
+       "r": 0.17661320073506515,
+       "tau": 5.248608532033104,
+       "tau_obst": 1.8670623184903243
+      },
+      "metodo": "ORCA"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 99.99999999990905,
+     "periodo_p95_ms": 100.69999999996071,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.5309278350515464,
+     "escudo_frena": 0.4733676975945017,
+     "pista_lidar_min": 0.28,
+     "fallo_hardware": false,
+     "M1_90": false
+    }
+   },
+   "pares": {
+    "1-2": {
+     "centros_min": 0.4652169573005696,
+     "t_centros_min": 34.30904299999929,
+     "huella_min": 0.16253918325244412,
+     "clase": "libre"
+    },
+    "1-3": {
+     "centros_min": 0.45917076818216557,
+     "t_centros_min": 33.01018400000066,
+     "huella_min": 0.15338913660720557,
+     "clase": "libre"
+    },
+    "1-4": {
+     "centros_min": 0.4529440733004462,
+     "t_centros_min": 88.99356799999987,
+     "huella_min": 0.20008535254443457,
+     "clase": "libre"
+    },
+    "2-3": {
+     "centros_min": 0.6223086803347676,
+     "t_centros_min": 32.825731999999334,
+     "huella_min": 0.29121415667172323,
+     "clase": "libre"
+    },
+    "2-4": {
+     "centros_min": 0.2713930740789086,
+     "t_centros_min": 29.108925000000454,
+     "huella_min": 0.056027780910218206,
+     "clase": "libre"
+    },
+    "3-4": {
+     "centros_min": 0.3382943584646365,
+     "t_centros_min": 63.64314999999988,
+     "huella_min": 0.12263713450162378,
+     "clase": "libre"
+    }
+   },
+   "calificacion_B5": "consistente"
+  },
+  {
+   "tag": "mrc_ORCA_A_MN_6",
+   "brazo": "ORCA_A|MN",
+   "sentido": "regreso",
+   "estrato": "r1234",
+   "n_robots": 4,
+   "tol_salida": 0.25,
+   "valida": true,
+   "validez": {
+    "armado_a_menos_de_3s": true,
+    "sin_no_arranca": true,
+    "cero_por_edad_ok": true,
+    "chequeo_salida_ok": true,
+    "planificador_ok": true,
+    "registros_a_bordo_todos": true,
+    "hashes_ok": true
+   },
+   "chequeo_salida": {
+    "1": {
+     "d": 0.2164456946603467,
+     "ok": true
+    },
+    "2": {
+     "d": 0.04326628444874814,
+     "ok": true
+    },
+    "3": {
+     "d": 0.05839285279895144,
+     "ok": true
+    },
+    "4": {
+     "d": 0.21096892747748436,
+     "ok": true
+    }
+   },
+   "dispersion_armado_s": 0.3599999999987631,
+   "M1": 4,
+   "M1_90": 4,
+   "M1_sin_fallo_hw": 4,
+   "n_sin_fallo_hw": 4,
+   "fallo_hw": [],
+   "M2": 0.15328453532257535,
+   "M3": {
+    "contacto_robot": false,
+    "contacto_dudoso": false,
+    "huella_min": 0.14096989715816258,
+    "centros_min": 0.3680390437942692,
+    "contacto_robot_ot_confiable": null,
+    "robots_ot_no_confiable": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "contacto_estructura": false
+   },
+   "robots": {
+    "1": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.212707182320442,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": null,
+     "d_final": 0.1768247374379503,
+     "t_armado": 10125.890694944997,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 28.93408308883434,
+     "ot_icp_mediana": 0.0758405778387599,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0,
+     "dt_tick_p95_ms": 66.17199999999998,
+     "dt_max_ms": 97.97611000067263,
+     "planificador_registrado": "ORCA_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.3506250747686255,
+       "eps_max": 0.10663846418667655,
+       "r": 0.17661320073506515,
+       "tau": 5.248608532033104,
+       "tau_obst": 1.8670623184903243
+      },
+      "metodo": "ORCA"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 101.00000000056752,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.34806629834254144,
+     "escudo_frena": 0.287292817679558,
+     "pista_lidar_min": 0.551,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "2": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.07692307692307693,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": null,
+     "d_final": 0.18431628084897989,
+     "t_armado": 10125.530694944999,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 146.56907391990907,
+     "ot_icp_mediana": 0.08652279966129149,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0,
+     "dt_tick_p95_ms": 53.7915,
+     "dt_max_ms": 81.14799399936601,
+     "planificador_registrado": "ORCA_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.3506250747686255,
+       "eps_max": 0.10663846418667655,
+       "r": 0.17661320073506515,
+       "tau": 5.248608532033104,
+       "tau_obst": 1.8670623184903243
+      },
+      "metodo": "ORCA"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 100.60000000025866,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.358974358974359,
+     "escudo_frena": 0.33903133903133903,
+     "pista_lidar_min": 0.52,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "3": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.14596949891067537,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 43.509578000001056,
+     "d_final": 0.12762986799726786,
+     "t_armado": 10125.657794944998,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 93.5436992730718,
+     "ot_icp_mediana": 0.13853922536174085,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.006521739130434782,
+     "dt_tick_p95_ms": 61.55699999999998,
+     "dt_max_ms": 306.69136899996374,
+     "planificador_registrado": "ORCA_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.3506250747686255,
+       "eps_max": 0.10663846418667655,
+       "r": 0.17661320073506515,
+       "tau": 5.248608532033104,
+       "tau_obst": 1.8670623184903243
+      },
+      "metodo": "ORCA"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 100.91500000025917,
+     "frac_periodo_gt_150": 0.002183406113537118,
+     "escudo_interviene": 0.35947712418300654,
+     "escudo_frena": 0.35076252723311546,
+     "pista_lidar_min": 0.402,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "4": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.16059957173447537,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": null,
+     "d_final": 0.1745933145254996,
+     "t_armado": 10125.65069494502,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 26.24462911369955,
+     "ot_icp_mediana": 0.08929461022228768,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.002136752136752137,
+     "dt_tick_p95_ms": 48.35599999999997,
+     "dt_max_ms": 106.60012600010305,
+     "planificador_registrado": "ORCA_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.3506250747686255,
+       "eps_max": 0.10663846418667655,
+       "r": 0.17661320073506515,
+       "tau": 5.248608532033104,
+       "tau_obst": 1.8670623184903243
+      },
+      "metodo": "ORCA"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 99.99999999990905,
+     "periodo_p95_ms": 100.30000000006112,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.3683083511777302,
+     "escudo_frena": 0.3297644539614561,
+     "pista_lidar_min": 0.376,
+     "fallo_hardware": false,
+     "M1_90": true
+    }
+   },
+   "pares": {
+    "1-2": {
+     "centros_min": 0.557858829719491,
+     "t_centros_min": 19.883960000001025,
+     "huella_min": 0.2918917096560838,
+     "clase": "libre"
+    },
+    "1-3": {
+     "centros_min": 0.8857689661446714,
+     "t_centros_min": 16.20007000000078,
+     "huella_min": 0.645319577706817,
+     "clase": "libre"
+    },
+    "1-4": {
+     "centros_min": 0.5371090434632432,
+     "t_centros_min": 19.96708100000069,
+     "huella_min": 0.25742963638336164,
+     "clase": "libre"
+    },
+    "2-3": {
+     "centros_min": 1.0480703950489203,
+     "t_centros_min": 18.833812000000762,
+     "huella_min": Infinity,
+     "clase": "libre"
+    },
+    "2-4": {
+     "centros_min": 0.525549255603126,
+     "t_centros_min": 20.750256999999692,
+     "huella_min": 0.21706822802016745,
+     "clase": "libre"
+    },
+    "3-4": {
+     "centros_min": 0.3680390437942692,
+     "t_centros_min": 15.117079999999987,
+     "huella_min": 0.14096989715816258,
+     "clase": "libre"
+    }
+   },
+   "calificacion_B5": "consistente"
+  },
+  {
+   "tag": "mrc_ORCA_A_MN_7",
+   "brazo": "ORCA_A|MN",
+   "sentido": "ida",
+   "estrato": "r1234",
+   "n_robots": 4,
+   "tol_salida": 0.25,
+   "valida": true,
+   "validez": {
+    "armado_a_menos_de_3s": true,
+    "sin_no_arranca": true,
+    "cero_por_edad_ok": true,
+    "chequeo_salida_ok": true,
+    "planificador_ok": true,
+    "registros_a_bordo_todos": true,
+    "hashes_ok": true
+   },
+   "chequeo_salida": {
+    "1": {
+     "d": 0.17682271392838653,
+     "ok": true
+    },
+    "2": {
+     "d": 0.18436783111215477,
+     "ok": true
+    },
+    "3": {
+     "d": 0.12763756566544218,
+     "ok": true
+    },
+    "4": {
+     "d": 0.1746197983763584,
+     "ok": true
+    }
+   },
+   "dispersion_armado_s": 0.6311999999998079,
+   "M1": 4,
+   "M1_90": 4,
+   "M1_sin_fallo_hw": 4,
+   "n_sin_fallo_hw": 4,
+   "fallo_hw": [],
+   "M2": 0.07437457741717377,
+   "M3": {
+    "contacto_robot": false,
+    "contacto_dudoso": false,
+    "huella_min": 0.20739604844231146,
+    "centros_min": 0.46674911090434873,
+    "contacto_robot_ot_confiable": null,
+    "robots_ot_no_confiable": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "contacto_estructura": false
+   },
+   "robots": {
+    "1": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.13725490196078433,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": null,
+     "d_final": 0.17555468744809993,
+     "t_armado": 10212.598745365998,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 31.332769842696397,
+     "ot_icp_mediana": 0.09824221491057707,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.007334963325183374,
+     "dt_tick_p95_ms": 66.09199999999996,
+     "dt_max_ms": 120.42989200017473,
+     "planificador_registrado": "ORCA_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.3506250747686255,
+       "eps_max": 0.10663846418667655,
+       "r": 0.17661320073506515,
+       "tau": 5.248608532033104,
+       "tau_obst": 1.8670623184903243
+      },
+      "metodo": "ORCA"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 101.08000000072934,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.49264705882352944,
+     "escudo_frena": 0.4362745098039216,
+     "pista_lidar_min": 0.495,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "2": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.0,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": null,
+     "d_final": 0.15974015399078614,
+     "t_armado": 10212.498845365999,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 150.5295775048291,
+     "ot_icp_mediana": 0.07543675364499004,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0,
+     "dt_tick_p95_ms": 57.248999999999995,
+     "dt_max_ms": 85.64634599952115,
+     "planificador_registrado": "ORCA_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.3506250747686255,
+       "eps_max": 0.10663846418667655,
+       "r": 0.17661320073506515,
+       "tau": 5.248608532033104,
+       "tau_obst": 1.8670623184903243
+      },
+      "metodo": "ORCA"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 101.0999999998603,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.17167381974248927,
+     "escudo_frena": 0.16738197424892703,
+     "pista_lidar_min": 0.465,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "3": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.011494252873563218,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 32.37552500000129,
+     "d_final": 0.09872123249331939,
+     "t_armado": 10213.130045365999,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 94.64822025788104,
+     "ot_icp_mediana": 0.13579723822577908,
+     "frac_cero_por_edad": 0.0028653295128939827,
+     "frac_ciclos_lentos": 0.008595988538681949,
+     "dt_tick_p95_ms": 66.21199999999999,
+     "dt_max_ms": 270.5098710002858,
+     "planificador_registrado": "ORCA_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.3506250747686255,
+       "eps_max": 0.10663846418667655,
+       "r": 0.17661320073506515,
+       "tau": 5.248608532033104,
+       "tau_obst": 1.8670623184903243
+      },
+      "metodo": "ORCA"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 101.299999999992,
+     "frac_periodo_gt_150": 0.005763688760806916,
+     "escudo_interviene": 0.06896551724137931,
+     "escudo_frena": 0.022988505747126436,
+     "pista_lidar_min": 0.554,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "4": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.17330210772833723,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 39.27080500000011,
+     "d_final": 0.07864859121433775,
+     "t_armado": 10212.738845366022,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 29.747445772822957,
+     "ot_icp_mediana": 0.06515543845910243,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0,
+     "dt_tick_p95_ms": 46.39899999999999,
+     "dt_max_ms": 72.25115500023094,
+     "planificador_registrado": "ORCA_A",
+     "marco_registrado": "MN",
+     "conf_b12": {
+      "conf": {
+       "T": 1.3506250747686255,
+       "eps_max": 0.10663846418667655,
+       "r": 0.17661320073506515,
+       "tau": 5.248608532033104,
+       "tau_obst": 1.8670623184903243
+      },
+      "metodo": "ORCA"
+     },
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 99.99999999990905,
+     "periodo_p95_ms": 100.45000000002346,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.24121779859484777,
+     "escudo_frena": 0.1686182669789227,
+     "pista_lidar_min": 0.489,
+     "fallo_hardware": false,
+     "M1_90": true
+    }
+   },
+   "pares": {
+    "1-2": {
+     "centros_min": 0.6840445898112198,
+     "t_centros_min": 9.766171999999642,
+     "huella_min": 0.44049037125539126,
+     "clase": "libre"
+    },
+    "1-3": {
+     "centros_min": 0.5795579900579406,
+     "t_centros_min": 13.883254000000306,
+     "huella_min": 0.21746793161177927,
+     "clase": "libre"
+    },
+    "1-4": {
+     "centros_min": 0.46674911090434873,
+     "t_centros_min": 20.603273999999146,
+     "huella_min": 0.20739604844231146,
+     "clase": "libre"
+    },
+    "2-3": {
+     "centros_min": 0.9730401078650355,
+     "t_centros_min": 11.817106000000422,
+     "huella_min": 0.714532906739209,
+     "clase": "libre"
+    },
+    "2-4": {
+     "centros_min": 0.4701421363811161,
+     "t_centros_min": 14.233280000000377,
+     "huella_min": 0.25905305443463666,
+     "clase": "libre"
+    },
+    "3-4": {
+     "centros_min": 1.4844607097912697,
+     "t_centros_min": 23.250051999999414,
+     "huella_min": Infinity,
+     "clase": "libre"
+    }
+   },
+   "calificacion_B5": "consistente"
+  },
+  {
+   "tag": "mrc_V15a_M15_1",
+   "brazo": "V15a|M15",
+   "sentido": "ida",
+   "estrato": "r1234",
+   "n_robots": 4,
+   "tol_salida": 0.25,
+   "valida": false,
+   "validez": {
+    "armado_a_menos_de_3s": false,
+    "sin_no_arranca": true,
+    "cero_por_edad_ok": true,
+    "chequeo_salida_ok": true,
+    "planificador_ok": true,
+    "registros_a_bordo_todos": true,
+    "hashes_ok": true
+   },
+   "chequeo_salida": {
+    "1": {
+     "d": 0.07985975488317004,
+     "ok": true
+    },
+    "2": {
+     "d": 0.1736507975507168,
+     "ok": true
+    },
+    "3": {
+     "d": 0.1454364676173072,
+     "ok": true
+    },
+    "4": {
+     "d": 0.04155694051539417,
+     "ok": true
+    }
+   },
+   "dispersion_armado_s": 108.13950000000023,
+   "M1": 2,
+   "M1_90": 1,
+   "M1_sin_fallo_hw": 2,
+   "n_sin_fallo_hw": 4,
+   "fallo_hw": [],
+   "M2": 0.07412382628319654,
+   "M3": {
+    "contacto_robot": true,
+    "contacto_dudoso": false,
+    "huella_min": -0.05076500234781722,
+    "centros_min": 0.1972019532002663,
+    "contacto_robot_ot_confiable": false,
+    "robots_ot_no_confiable": [],
+    "contacto_estructura": false
+   },
+   "robots": {
+    "1": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.10344827586206896,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 32.693133000000216,
+     "d_final": 0.12299202595697027,
+     "t_armado": 3472.364582177999,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 0.8869219043674659,
+     "ot_icp_mediana": 0.08615727496273236,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.008595988538681949,
+     "dt_tick_p95_ms": 65.02599999999997,
+     "dt_max_ms": 136.24453599959452,
+     "planificador_registrado": "V15a",
+     "marco_registrado": "M15",
+     "conf_b12": null,
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": true,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 99.99999999990905,
+     "periodo_p95_ms": 101.20000000006257,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.15517241379310345,
+     "escudo_frena": 0.13218390804597702,
+     "pista_lidar_min": 0.484,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "2": {
+     "M1_llega_025": false,
+     "M2_frac_giro_sitio": 0.044799376704324115,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": null,
+     "d_final": 1.9718646916888085,
+     "t_armado": 3580.1838821779993,
+     "llego_declarado": false,
+     "alto": [
+      "archivo de alto /reg/ALTO"
+     ],
+     "fallo": null,
+     "incl_ot_mediana": 2.2774975131571296,
+     "ot_icp_mediana": 0.1063904267333868,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0,
+     "dt_tick_p95_ms": 53.451999999999984,
+     "dt_max_ms": 86.64051499999914,
+     "planificador_registrado": "V15a",
+     "marco_registrado": "M15",
+     "conf_b12": null,
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": true,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 99.99999999990905,
+     "periodo_p95_ms": 100.69999999996071,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.897156213478769,
+     "escudo_frena": 0.8924814959096221,
+     "pista_lidar_min": 0.208,
+     "fallo_hardware": false,
+     "M1_90": false
+    },
+    "3": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.13777777777777778,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": null,
+     "d_final": 0.19415676469543888,
+     "t_armado": 3472.2043821779994,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 6.151341221757816,
+     "ot_icp_mediana": 0.07746566597360546,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0022197558268590455,
+     "dt_tick_p95_ms": 57.14,
+     "dt_max_ms": 101.4254090000577,
+     "planificador_registrado": "V15a",
+     "marco_registrado": "M15",
+     "conf_b12": null,
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": true,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 99.99999999990905,
+     "periodo_p95_ms": 101.01000000011025,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.38666666666666666,
+     "escudo_frena": 0.22,
+     "pista_lidar_min": 0.367,
+     "fallo_hardware": false,
+     "M1_90": false
+    },
+    "4": {
+     "M1_llega_025": false,
+     "M2_frac_giro_sitio": 0.029618082618862042,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": null,
+     "d_final": 1.8427025159425492,
+     "t_armado": 3472.044382177999,
+     "llego_declarado": false,
+     "alto": [
+      "archivo de alto /reg/ALTO"
+     ],
+     "fallo": null,
+     "incl_ot_mediana": 1.751433126025647,
+     "ot_icp_mediana": 0.0607767756016296,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0,
+     "dt_tick_p95_ms": 46.12,
+     "dt_max_ms": 96.24871699998039,
+     "planificador_registrado": "V15a",
+     "marco_registrado": "M15",
+     "conf_b12": null,
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": true,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 99.99999999990905,
+     "periodo_p95_ms": 100.30000000006112,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.872564302416212,
+     "escudo_frena": 0.8604832424006236,
+     "pista_lidar_min": 0.179,
+     "fallo_hardware": false,
+     "M1_90": false
+    }
+   },
+   "pares": {
+    "1-2": {
+     "centros_min": 1.013901299328983,
+     "t_centros_min": 30.259471999999732,
+     "huella_min": Infinity,
+     "clase": "libre"
+    },
+    "1-3": {
+     "centros_min": 0.3965350709962487,
+     "t_centros_min": 60.309799999999996,
+     "huella_min": 0.1479397040453415,
+     "clase": "libre"
+    },
+    "1-4": {
+     "centros_min": 0.7359366394860363,
+     "t_centros_min": 23.779833000000053,
+     "huella_min": 0.3724493999393683,
+     "clase": "libre"
+    },
+    "2-3": {
+     "centros_min": 0.4610824556410708,
+     "t_centros_min": 30.84237099999973,
+     "huella_min": 0.2739236655625788,
+     "clase": "libre"
+    },
+    "2-4": {
+     "centros_min": 0.1972019532002663,
+     "t_centros_min": 30.709002000000055,
+     "huella_min": -0.05076500234781722,
+     "clase": "contacto"
+    },
+    "3-4": {
+     "centros_min": 0.35219920179920905,
+     "t_centros_min": 18.975490999999693,
+     "huella_min": 0.09031607222783326,
+     "clase": "libre"
+    }
+   },
+   "calificacion_B5": "sin banda B5"
+  },
+  {
+   "tag": "mrc_V15a_M15_2",
+   "brazo": "V15a|M15",
+   "sentido": "regreso",
+   "estrato": "r1234",
+   "n_robots": 4,
+   "tol_salida": 0.25,
+   "valida": false,
+   "validez": {
+    "armado_a_menos_de_3s": false,
+    "sin_no_arranca": true,
+    "cero_por_edad_ok": true,
+    "chequeo_salida_ok": true,
+    "planificador_ok": true,
+    "registros_a_bordo_todos": true,
+    "hashes_ok": true
+   },
+   "chequeo_salida": {
+    "1": {
+     "d": 0.06982403415730143,
+     "ok": true
+    },
+    "2": {
+     "d": 0.05730629023065455,
+     "ok": true
+    },
+    "3": {
+     "d": 0.08427120364632275,
+     "ok": true
+    },
+    "4": {
+     "d": 0.07233685056041628,
+     "ok": true
+    }
+   },
+   "dispersion_armado_s": 111.59929999999986,
+   "M1": 2,
+   "M1_90": 2,
+   "M1_sin_fallo_hw": 2,
+   "n_sin_fallo_hw": 3,
+   "fallo_hw": [
+    2
+   ],
+   "M2": 0.1473892878515859,
+   "M3": {
+    "contacto_robot": false,
+    "contacto_dudoso": false,
+    "huella_min": 0.12283035044038267,
+    "centros_min": 0.40874741060097247,
+    "contacto_robot_ot_confiable": false,
+    "robots_ot_no_confiable": [
+     2,
+     3
+    ],
+    "contacto_estructura": false
+   },
+   "robots": {
+    "1": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.040268456375838924,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 28.684433000000354,
+     "d_final": 0.13997808428822003,
+     "t_armado": 5357.451249259,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 3.765210142784747,
+     "ot_icp_mediana": 0.07028306378893906,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.010033444816053512,
+     "dt_tick_p95_ms": 72.684,
+     "dt_max_ms": 145.813798000745,
+     "planificador_registrado": "V15a",
+     "marco_registrado": "M15",
+     "conf_b12": null,
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": true,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 101.41999999977998,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.2785234899328859,
+     "escudo_frena": 0.20134228187919462,
+     "pista_lidar_min": 0.436,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "2": {
+     "M1_llega_025": false,
+     "M2_frac_giro_sitio": 0.15833333333333333,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": null,
+     "d_final": 2.9809363079961972,
+     "t_armado": 5468.971249259,
+     "llego_declarado": false,
+     "alto": [
+      "actuaci\u00f3n muerta 8 s (fallo de hardware: mando sin movimiento)"
+     ],
+     "fallo": null,
+     "incl_ot_mediana": 26.194433769050313,
+     "ot_icp_mediana": 0.08999116140665456,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0,
+     "dt_tick_p95_ms": 48.0725,
+     "dt_max_ms": 89.35776599992096,
+     "planificador_registrado": "V15a",
+     "marco_registrado": "M15",
+     "conf_b12": null,
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": 6.899899999999889,
+     "vigia_alto_s": 11.900000000000091,
+     "periodo_p50_ms": 99.99999999990905,
+     "periodo_p95_ms": 101.4100000000326,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.0,
+     "escudo_frena": 0.0,
+     "pista_lidar_min": 2.515,
+     "fallo_hardware": true,
+     "M1_90": false
+    },
+    "3": {
+     "M1_llega_025": false,
+     "M2_frac_giro_sitio": 0.17637540453074432,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": null,
+     "d_final": 0.30952714469816706,
+     "t_armado": 5357.371949259,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 24.291672805021634,
+     "ot_icp_mediana": 0.1128277347843664,
+     "frac_cero_por_edad": 0.0016155088852988692,
+     "frac_ciclos_lentos": 0.0016155088852988692,
+     "dt_tick_p95_ms": 60.18700000000002,
+     "dt_max_ms": 252.24602400021467,
+     "planificador_registrado": "V15a",
+     "marco_registrado": "M15",
+     "conf_b12": null,
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 99.99999999990905,
+     "periodo_p95_ms": 101.20000000006257,
+     "frac_periodo_gt_150": 0.0016207455429497568,
+     "escudo_interviene": 0.40938511326860844,
+     "escudo_frena": 0.2087378640776699,
+     "pista_lidar_min": 0.43,
+     "fallo_hardware": false,
+     "M1_90": false
+    },
+    "4": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.13644524236983843,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 79.06952000000001,
+     "d_final": 0.1311711771160114,
+     "t_armado": 5357.491549258999,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 1.9386168336213028,
+     "ot_icp_mediana": 0.06858595318693697,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0,
+     "dt_tick_p95_ms": 47.08699999999999,
+     "dt_max_ms": 82.63785799999823,
+     "planificador_registrado": "V15a",
+     "marco_registrado": "M15",
+     "conf_b12": null,
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": true,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 99.99999999990905,
+     "periodo_p95_ms": 101.40000000001237,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.10502692998204669,
+     "escudo_frena": 0.09874326750448834,
+     "pista_lidar_min": 0.443,
+     "fallo_hardware": false,
+     "M1_90": true
+    }
+   },
+   "pares": {
+    "1-2": {
+     "centros_min": 1.3566497845162546,
+     "t_centros_min": 7.134633000000576,
+     "huella_min": Infinity,
+     "clase": "libre"
+    },
+    "1-3": {
+     "centros_min": 0.43353828197865063,
+     "t_centros_min": 23.833723000000646,
+     "huella_min": 0.12283035044038267,
+     "clase": "libre"
+    },
+    "1-4": {
+     "centros_min": 0.4264502071871932,
+     "t_centros_min": 19.950810000000274,
+     "huella_min": 0.17976872910437847,
+     "clase": "libre"
+    },
+    "2-3": {
+     "centros_min": 0.40874741060097247,
+     "t_centros_min": 56.65221500000007,
+     "huella_min": 0.19802928060538286,
+     "clase": "libre"
+    },
+    "2-4": {
+     "centros_min": 1.1702720012885892,
+     "t_centros_min": 25.91774500000065,
+     "huella_min": Infinity,
+     "clase": "libre"
+    },
+    "3-4": {
+     "centros_min": 0.4245785057830883,
+     "t_centros_min": 35.06847800000014,
+     "huella_min": 0.18369822587940293,
+     "clase": "libre"
+    }
+   },
+   "calificacion_B5": "sin banda B5"
+  },
+  {
+   "tag": "mrc_V15a_M15_3",
+   "brazo": "V15a|M15",
+   "sentido": "regreso",
+   "estrato": "r1234",
+   "n_robots": 4,
+   "tol_salida": 0.25,
+   "valida": true,
+   "validez": {
+    "armado_a_menos_de_3s": true,
+    "sin_no_arranca": true,
+    "cero_por_edad_ok": true,
+    "chequeo_salida_ok": true,
+    "planificador_ok": true,
+    "registros_a_bordo_todos": true,
+    "hashes_ok": true
+   },
+   "chequeo_salida": {
+    "1": {
+     "d": 0.07601798443131741,
+     "ok": true
+    },
+    "2": {
+     "d": 0.08631986969406291,
+     "ok": true
+    },
+    "3": {
+     "d": 0.07026392417165438,
+     "ok": true
+    },
+    "4": {
+     "d": 0.08567333905597468,
+     "ok": true
+    }
+   },
+   "dispersion_armado_s": 0.5400999999992564,
+   "M1": 4,
+   "M1_90": 4,
+   "M1_sin_fallo_hw": 4,
+   "n_sin_fallo_hw": 4,
+   "fallo_hw": [],
+   "M2": 0.07722838137472285,
+   "M3": {
+    "contacto_robot": false,
+    "contacto_dudoso": false,
+    "huella_min": 0.2365471458533328,
+    "centros_min": 0.4768920233679737,
+    "contacto_robot_ot_confiable": false,
+    "robots_ot_no_confiable": [
+     2,
+     3
+    ],
+    "contacto_estructura": false
+   },
+   "robots": {
+    "1": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.06909090909090909,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 25.336518999999498,
+     "d_final": 0.11449432751451066,
+     "t_armado": 6491.475405081999,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 0.4276553089599101,
+     "ot_icp_mediana": 0.055450890296277644,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0,
+     "dt_tick_p95_ms": 61.8125,
+     "dt_max_ms": 93.74437799942825,
+     "planificador_registrado": "V15a",
+     "marco_registrado": "M15",
+     "conf_b12": null,
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": true,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 100.99999999965803,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.29454545454545455,
+     "escudo_frena": 0.16,
+     "pista_lidar_min": 0.537,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "2": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.05531914893617021,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": null,
+     "d_final": 0.17390473506204496,
+     "t_armado": 6491.315505082,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 28.791501468056488,
+     "ot_icp_mediana": 0.04084515842943273,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0,
+     "dt_tick_p95_ms": 54.285,
+     "dt_max_ms": 75.73893399967346,
+     "planificador_registrado": "V15a",
+     "marco_registrado": "M15",
+     "conf_b12": null,
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 99.99999999990905,
+     "periodo_p95_ms": 100.7350000000315,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.11914893617021277,
+     "escudo_frena": 0.10638297872340426,
+     "pista_lidar_min": 0.557,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "3": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.12436548223350254,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 36.76030300000002,
+     "d_final": 0.06969261643101071,
+     "t_armado": 6490.995505082,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 31.14622966357709,
+     "ot_icp_mediana": 0.12784844117658292,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.005063291139240506,
+     "dt_tick_p95_ms": 63.44099999999998,
+     "dt_max_ms": 105.33221900004719,
+     "planificador_registrado": "V15a",
+     "marco_registrado": "M15",
+     "conf_b12": null,
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 100.99999999965803,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.37817258883248733,
+     "escudo_frena": 0.24111675126903553,
+     "pista_lidar_min": 0.459,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "4": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.08536585365853659,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 39.17534699999942,
+     "d_final": 0.14293397850756137,
+     "t_armado": 6491.535605081999,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 1.2791611478871485,
+     "ot_icp_mediana": 0.09329374284662256,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0,
+     "dt_tick_p95_ms": 45.055,
+     "dt_max_ms": 86.52523799992196,
+     "planificador_registrado": "V15a",
+     "marco_registrado": "M15",
+     "conf_b12": null,
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": true,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 100.16000000014174,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.09268292682926829,
+     "escudo_frena": 0.07073170731707316,
+     "pista_lidar_min": 0.503,
+     "fallo_hardware": false,
+     "M1_90": true
+    }
+   },
+   "pares": {
+    "1-2": {
+     "centros_min": 0.557863648076302,
+     "t_centros_min": 15.750213000000258,
+     "huella_min": 0.24969797583495545,
+     "clase": "libre"
+    },
+    "1-3": {
+     "centros_min": 0.612761507841346,
+     "t_centros_min": 14.883847999999489,
+     "huella_min": 0.3201176665717869,
+     "clase": "libre"
+    },
+    "1-4": {
+     "centros_min": 0.572338991593269,
+     "t_centros_min": 19.21531899999991,
+     "huella_min": 0.3125028614317352,
+     "clase": "libre"
+    },
+    "2-3": {
+     "centros_min": 0.7161042577572068,
+     "t_centros_min": 17.316890000000058,
+     "huella_min": 0.4785141328446184,
+     "clase": "libre"
+    },
+    "2-4": {
+     "centros_min": 0.742908382693317,
+     "t_centros_min": 11.283696999999847,
+     "huella_min": 0.4802548843319174,
+     "clase": "libre"
+    },
+    "3-4": {
+     "centros_min": 0.4768920233679737,
+     "t_centros_min": 26.86757899999975,
+     "huella_min": 0.2365471458533328,
+     "clase": "libre"
+    }
+   },
+   "calificacion_B5": "sin banda B5"
+  },
+  {
+   "tag": "mrc_V15a_M15_4",
+   "brazo": "V15a|M15",
+   "sentido": "ida",
+   "estrato": "r1234",
+   "n_robots": 4,
+   "tol_salida": 0.25,
+   "valida": true,
+   "validez": {
+    "armado_a_menos_de_3s": true,
+    "sin_no_arranca": true,
+    "cero_por_edad_ok": true,
+    "chequeo_salida_ok": true,
+    "planificador_ok": true,
+    "registros_a_bordo_todos": true,
+    "hashes_ok": true
+   },
+   "chequeo_salida": {
+    "1": {
+     "d": 0.05280971918122658,
+     "ok": true
+    },
+    "2": {
+     "d": 0.14978641483125243,
+     "ok": true
+    },
+    "3": {
+     "d": 0.1911323492243007,
+     "ok": true
+    },
+    "4": {
+     "d": 0.10495070300383894,
+     "ok": true
+    }
+   },
+   "dispersion_armado_s": 0.31990000002406305,
+   "M1": 4,
+   "M1_90": 4,
+   "M1_sin_fallo_hw": 4,
+   "n_sin_fallo_hw": 4,
+   "fallo_hw": [],
+   "M2": 0.055638166047087975,
+   "M3": {
+    "contacto_robot": false,
+    "contacto_dudoso": false,
+    "huella_min": 0.14215521957709928,
+    "centros_min": 0.40687386079963406,
+    "contacto_robot_ot_confiable": false,
+    "robots_ot_no_confiable": [
+     2,
+     3
+    ],
+    "contacto_estructura": false
+   },
+   "robots": {
+    "1": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.06666666666666667,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": null,
+     "d_final": 0.1743614547570651,
+     "t_armado": 7784.867415032999,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 0.9189117207103851,
+     "ot_icp_mediana": 0.09122834504729582,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0078125,
+     "dt_tick_p95_ms": 67.9125,
+     "dt_max_ms": 142.0906199991805,
+     "planificador_registrado": "V15a",
+     "marco_registrado": "M15",
+     "conf_b12": null,
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": true,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 100.96999999959735,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.3333333333333333,
+     "escudo_frena": 0.21568627450980393,
+     "pista_lidar_min": 0.437,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "2": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.0946969696969697,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": null,
+     "d_final": 0.16356752167835784,
+     "t_armado": 7784.843115032998,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 50.6383493264447,
+     "ot_icp_mediana": 0.10142267285099286,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0,
+     "dt_tick_p95_ms": 56.379999999999995,
+     "dt_max_ms": 96.19569599999522,
+     "planificador_registrado": "V15a",
+     "marco_registrado": "M15",
+     "conf_b12": null,
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 101.18000000011307,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.3181818181818182,
+     "escudo_frena": 0.2159090909090909,
+     "pista_lidar_min": 0.407,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "3": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.043824701195219126,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 23.47678200000064,
+     "d_final": 0.14639674533609023,
+     "t_armado": 7784.941815032998,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 43.051312487103075,
+     "ot_icp_mediana": 0.11706183051562821,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.003968253968253968,
+     "dt_tick_p95_ms": 61.220499999999994,
+     "dt_max_ms": 113.07081599989033,
+     "planificador_registrado": "V15a",
+     "marco_registrado": "M15",
+     "conf_b12": null,
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 101.79999999945721,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.3545816733067729,
+     "escudo_frena": 0.13147410358565736,
+     "pista_lidar_min": 0.544,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "4": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.04460966542750929,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 25.450238000000354,
+     "d_final": 0.14974517341804383,
+     "t_armado": 7785.163015033022,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 11.789879333197831,
+     "ot_icp_mediana": 0.08112538083056539,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0,
+     "dt_tick_p95_ms": 48.26899999999999,
+     "dt_max_ms": 77.56965300001184,
+     "planificador_registrado": "V15a",
+     "marco_registrado": "M15",
+     "conf_b12": null,
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": true,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.00000000002274,
+     "periodo_p95_ms": 100.8000000000294,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.08921933085501858,
+     "escudo_frena": 0.08921933085501858,
+     "pista_lidar_min": 0.37,
+     "fallo_hardware": false,
+     "M1_90": true
+    }
+   },
+   "pares": {
+    "1-2": {
+     "centros_min": 0.47849487983571987,
+     "t_centros_min": 12.99993699999959,
+     "huella_min": 0.21231680734950922,
+     "clase": "libre"
+    },
+    "1-3": {
+     "centros_min": 0.5918660318323734,
+     "t_centros_min": 10.615987999999561,
+     "huella_min": 0.3035975002220316,
+     "clase": "libre"
+    },
+    "1-4": {
+     "centros_min": 0.8486249051412527,
+     "t_centros_min": 9.982443999999305,
+     "huella_min": 0.5939690242032432,
+     "clase": "libre"
+    },
+    "2-3": {
+     "centros_min": 0.6983447932941148,
+     "t_centros_min": 15.932564999999158,
+     "huella_min": 0.449722359354344,
+     "clase": "libre"
+    },
+    "2-4": {
+     "centros_min": 0.40687386079963406,
+     "t_centros_min": 10.665639999999257,
+     "huella_min": 0.14215521957709928,
+     "clase": "libre"
+    },
+    "3-4": {
+     "centros_min": 0.6348333789499415,
+     "t_centros_min": 19.050093999999262,
+     "huella_min": 0.3229907838611024,
+     "clase": "libre"
+    }
+   },
+   "calificacion_B5": "sin banda B5"
+  },
+  {
+   "tag": "mrc_V15a_M15_5",
+   "brazo": "V15a|M15",
+   "sentido": "regreso",
+   "estrato": "r1234",
+   "n_robots": 4,
+   "tol_salida": 0.25,
+   "valida": true,
+   "validez": {
+    "armado_a_menos_de_3s": true,
+    "sin_no_arranca": true,
+    "cero_por_edad_ok": true,
+    "chequeo_salida_ok": true,
+    "planificador_ok": true,
+    "registros_a_bordo_todos": true,
+    "hashes_ok": true
+   },
+   "chequeo_salida": {
+    "1": {
+     "d": 0.11590550351471672,
+     "ok": true
+    },
+    "2": {
+     "d": 0.12157630266626793,
+     "ok": true
+    },
+    "3": {
+     "d": 0.15207621290984347,
+     "ok": true
+    },
+    "4": {
+     "d": 0.12609590059157363,
+     "ok": true
+    }
+   },
+   "dispersion_armado_s": 0.3199000000004162,
+   "M1": 4,
+   "M1_90": 4,
+   "M1_sin_fallo_hw": 4,
+   "n_sin_fallo_hw": 4,
+   "fallo_hw": [],
+   "M2": 0.09396009106736307,
+   "M3": {
+    "contacto_robot": false,
+    "contacto_dudoso": false,
+    "huella_min": 0.16809792673661653,
+    "centros_min": 0.4681496232883244,
+    "contacto_robot_ot_confiable": null,
+    "robots_ot_no_confiable": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "contacto_estructura": false
+   },
+   "robots": {
+    "1": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.09669211195928754,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 37.817267000000356,
+     "d_final": 0.13462799278381898,
+     "t_armado": 8946.841138231,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 26.835456173134403,
+     "ot_icp_mediana": 0.06471246531236016,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.01015228426395939,
+     "dt_tick_p95_ms": 66.3385,
+     "dt_max_ms": 131.91754999934346,
+     "planificador_registrado": "V15a",
+     "marco_registrado": "M15",
+     "conf_b12": null,
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 101.1450000003606,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.49363867684478374,
+     "escudo_frena": 0.26717557251908397,
+     "pista_lidar_min": 0.513,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "2": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.0912280701754386,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": null,
+     "d_final": 0.22223447312467082,
+     "t_armado": 8947.141038230999,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 85.59996583487296,
+     "ot_icp_mediana": 0.08227327902074393,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0,
+     "dt_tick_p95_ms": 54.8375,
+     "dt_max_ms": 98.8121560003492,
+     "planificador_registrado": "V15a",
+     "marco_registrado": "M15",
+     "conf_b12": null,
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 100.78500000013264,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.12280701754385964,
+     "escudo_frena": 0.11228070175438597,
+     "pista_lidar_min": 0.579,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "3": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.08620689655172414,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 43.683350000001155,
+     "d_final": 0.02815514066738067,
+     "t_armado": 8946.821138230998,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 61.35319795308067,
+     "ot_icp_mediana": 0.09849301634038515,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.004301075268817204,
+     "dt_tick_p95_ms": 62.57599999999994,
+     "dt_max_ms": 106.14965700005996,
+     "planificador_registrado": "V15a",
+     "marco_registrado": "M15",
+     "conf_b12": null,
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 100.80000000016298,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.15301724137931033,
+     "escudo_frena": 0.14870689655172414,
+     "pista_lidar_min": 0.445,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "4": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.18055555555555555,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 41.176140999999916,
+     "d_final": 0.0842254908029631,
+     "t_armado": 8947.120938231024,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 22.946356286188863,
+     "ot_icp_mediana": 0.06940987660208715,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0,
+     "dt_tick_p95_ms": 47.678,
+     "dt_max_ms": 67.56522199998471,
+     "planificador_registrado": "V15a",
+     "marco_registrado": "M15",
+     "conf_b12": null,
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 99.99999999990905,
+     "periodo_p95_ms": 100.29999999994743,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.09490740740740741,
+     "escudo_frena": 0.07407407407407407,
+     "pista_lidar_min": 0.455,
+     "fallo_hardware": false,
+     "M1_90": true
+    }
+   },
+   "pares": {
+    "1-2": {
+     "centros_min": 0.582555318300331,
+     "t_centros_min": 8.067064999999275,
+     "huella_min": 0.2903164756669756,
+     "clase": "libre"
+    },
+    "1-3": {
+     "centros_min": 0.5093272439100426,
+     "t_centros_min": 24.18362299999899,
+     "huella_min": 0.2660831845315852,
+     "clase": "libre"
+    },
+    "1-4": {
+     "centros_min": 0.6068761993100404,
+     "t_centros_min": 27.050058999999237,
+     "huella_min": 0.3643882062094159,
+     "clase": "libre"
+    },
+    "2-3": {
+     "centros_min": 1.0673462811309178,
+     "t_centros_min": 8.766970999999103,
+     "huella_min": Infinity,
+     "clase": "libre"
+    },
+    "2-4": {
+     "centros_min": 1.6536897173898737,
+     "t_centros_min": 36.11834599999929,
+     "huella_min": Infinity,
+     "clase": "libre"
+    },
+    "3-4": {
+     "centros_min": 0.4681496232883244,
+     "t_centros_min": 26.183951999999408,
+     "huella_min": 0.16809792673661653,
+     "clase": "libre"
+    }
+   },
+   "calificacion_B5": "sin banda B5"
+  },
+  {
+   "tag": "mrc_V15a_M15_6",
+   "brazo": "V15a|M15",
+   "sentido": "ida",
+   "estrato": "r1234",
+   "n_robots": 4,
+   "tol_salida": 0.25,
+   "valida": true,
+   "validez": {
+    "armado_a_menos_de_3s": true,
+    "sin_no_arranca": true,
+    "cero_por_edad_ok": true,
+    "chequeo_salida_ok": true,
+    "planificador_ok": true,
+    "registros_a_bordo_todos": true,
+    "hashes_ok": true
+   },
+   "chequeo_salida": {
+    "1": {
+     "d": 0.13462799278381898,
+     "ok": true
+    },
+    "2": {
+     "d": 0.1649463982783499,
+     "ok": true
+    },
+    "3": {
+     "d": 0.02814714372720609,
+     "ok": true
+    },
+    "4": {
+     "d": 0.08424843063820255,
+     "ok": true
+    }
+   },
+   "dispersion_armado_s": 0.0981999999985419,
+   "M1": 4,
+   "M1_90": 4,
+   "M1_sin_fallo_hw": 4,
+   "n_sin_fallo_hw": 4,
+   "fallo_hw": [],
+   "M2": 0.1151717396433748,
+   "M3": {
+    "contacto_robot": false,
+    "contacto_dudoso": false,
+    "huella_min": 0.11904659217955624,
+    "centros_min": 0.39325215230180244,
+    "contacto_robot_ot_confiable": null,
+    "robots_ot_no_confiable": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "contacto_estructura": false
+   },
+   "robots": {
+    "1": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.050761421319796954,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": null,
+     "d_final": 0.17033353650411903,
+     "t_armado": 9036.646820972,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 25.226623954381555,
+     "ot_icp_mediana": 0.06463751183418477,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.010101010101010102,
+     "dt_tick_p95_ms": 67.14949999999996,
+     "dt_max_ms": 104.89387499910663,
+     "planificador_registrado": "V15a",
+     "marco_registrado": "M15",
+     "conf_b12": null,
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 101.05000000021391,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.06598984771573604,
+     "escudo_frena": 0.02030456852791878,
+     "pista_lidar_min": 0.534,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "2": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.10850439882697947,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": null,
+     "d_final": 0.17206890675540443,
+     "t_armado": 9036.720420972,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 86.26014149005687,
+     "ot_icp_mediana": 0.11358766041435062,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.005847953216374269,
+     "dt_tick_p95_ms": 54.3885,
+     "dt_max_ms": 244.2067309993945,
+     "planificador_registrado": "V15a",
+     "marco_registrado": "M15",
+     "conf_b12": null,
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 101.29999999940082,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.28152492668621704,
+     "escudo_frena": 0.19941348973607037,
+     "pista_lidar_min": 0.407,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "3": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.12183908045977011,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 41.81701900000007,
+     "d_final": 0.13493864278256257,
+     "t_armado": 9036.745020972,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 64.13962211641795,
+     "ot_icp_mediana": 0.09526539256663241,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0022935779816513763,
+     "dt_tick_p95_ms": 64.53,
+     "dt_max_ms": 107.43620099947293,
+     "planificador_registrado": "V15a",
+     "marco_registrado": "M15",
+     "conf_b12": null,
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 101.03500000032,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.10804597701149425,
+     "escudo_frena": 0.09655172413793103,
+     "pista_lidar_min": 0.526,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "4": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.21024258760107817,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": null,
+     "d_final": 0.16807147783309348,
+     "t_armado": 9036.71562097202,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 24.07323038619061,
+     "ot_icp_mediana": 0.07746615958415465,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0,
+     "dt_tick_p95_ms": 47.59449999999998,
+     "dt_max_ms": 80.78613399993628,
+     "planificador_registrado": "V15a",
+     "marco_registrado": "M15",
+     "conf_b12": null,
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 99.99999999990905,
+     "periodo_p95_ms": 100.60999999988098,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.2371967654986523,
+     "escudo_frena": 0.1293800539083558,
+     "pista_lidar_min": 0.409,
+     "fallo_hardware": false,
+     "M1_90": true
+    }
+   },
+   "pares": {
+    "1-2": {
+     "centros_min": 0.9622074485520261,
+     "t_centros_min": 7.983914000000368,
+     "huella_min": 0.6998969479841038,
+     "clase": "libre"
+    },
+    "1-3": {
+     "centros_min": 0.5121466837733112,
+     "t_centros_min": 9.950493000000279,
+     "huella_min": 0.262755224142935,
+     "clase": "libre"
+    },
+    "1-4": {
+     "centros_min": 0.6128542294322525,
+     "t_centros_min": 11.867910000000848,
+     "huella_min": 0.3748781380644009,
+     "clase": "libre"
+    },
+    "2-3": {
+     "centros_min": 0.6368907847009564,
+     "t_centros_min": 19.43443699999989,
+     "huella_min": 0.3951679032148349,
+     "clase": "libre"
+    },
+    "2-4": {
+     "centros_min": 0.39325215230180244,
+     "t_centros_min": 18.88394900000094,
+     "huella_min": 0.11904659217955624,
+     "clase": "libre"
+    },
+    "3-4": {
+     "centros_min": 0.7310146960615771,
+     "t_centros_min": 20.5023970000002,
+     "huella_min": 0.4321009062265515,
+     "clase": "libre"
+    }
+   },
+   "calificacion_B5": "sin banda B5"
+  },
+  {
+   "tag": "mrc_V15a_M15_7",
+   "brazo": "V15a|M15",
+   "sentido": "regreso",
+   "estrato": "r1234",
+   "n_robots": 4,
+   "tol_salida": 0.25,
+   "valida": true,
+   "validez": {
+    "armado_a_menos_de_3s": true,
+    "sin_no_arranca": true,
+    "cero_por_edad_ok": true,
+    "chequeo_salida_ok": true,
+    "planificador_ok": true,
+    "registros_a_bordo_todos": true,
+    "hashes_ok": true
+   },
+   "chequeo_salida": {
+    "1": {
+     "d": 0.17555108544808276,
+     "ok": true
+    },
+    "2": {
+     "d": 0.15974112960662337,
+     "ok": true
+    },
+    "3": {
+     "d": 0.0987429164041656,
+     "ok": true
+    },
+    "4": {
+     "d": 0.07865857505065812,
+     "ok": true
+    }
+   },
+   "dispersion_armado_s": 0.6087999999999738,
+   "M1": 3,
+   "M1_90": 3,
+   "M1_sin_fallo_hw": 3,
+   "n_sin_fallo_hw": 4,
+   "fallo_hw": [],
+   "M2": 0.17271416399029954,
+   "M3": {
+    "contacto_robot": false,
+    "contacto_dudoso": false,
+    "huella_min": 0.1922115171751274,
+    "centros_min": 0.38583946619935083,
+    "contacto_robot_ot_confiable": null,
+    "robots_ot_no_confiable": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "contacto_estructura": false
+   },
+   "robots": {
+    "1": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.0824295010845987,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 44.34535500000129,
+     "d_final": 0.13311584213759095,
+     "t_armado": 10295.995484014999,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 37.36060652753055,
+     "ot_icp_mediana": 0.10355276602480773,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.006493506493506494,
+     "dt_tick_p95_ms": 69.68999999999998,
+     "dt_max_ms": 141.78744799937704,
+     "planificador_registrado": "V15a",
+     "marco_registrado": "M15",
+     "conf_b12": null,
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 101.90500000135216,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.19088937093275488,
+     "escudo_frena": 0.14099783080260303,
+     "pista_lidar_min": 0.254,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "2": {
+     "M1_llega_025": false,
+     "M2_frac_giro_sitio": 0.4148520379676159,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": null,
+     "d_final": 0.6897477277882109,
+     "t_armado": 10295.874784014999,
+     "llego_declarado": false,
+     "alto": [
+      "archivo de alto /reg/ALTO"
+     ],
+     "fallo": null,
+     "incl_ot_mediana": 159.33581316185433,
+     "ot_icp_mediana": 0.08169846221595962,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0,
+     "dt_tick_p95_ms": 53.900000000000006,
+     "dt_max_ms": 89.24835899961181,
+     "planificador_registrado": "V15a",
+     "marco_registrado": "M15",
+     "conf_b12": null,
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 100.80000000016298,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.27191513121161365,
+     "escudo_frena": 0.036292573981016193,
+     "pista_lidar_min": 0.459,
+     "fallo_hardware": false,
+     "M1_90": false
+    },
+    "3": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.22488038277511962,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 40.05493000000024,
+     "d_final": 0.11987897220947476,
+     "t_armado": 10296.483584014999,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 95.55422357503673,
+     "ot_icp_mediana": 0.09864273446786737,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.002386634844868735,
+     "dt_tick_p95_ms": 62.26299999999999,
+     "dt_max_ms": 348.3788529993035,
+     "planificador_registrado": "V15a",
+     "marco_registrado": "M15",
+     "conf_b12": null,
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 100.0000000003638,
+     "periodo_p95_ms": 100.81999999929394,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.43779904306220097,
+     "escudo_frena": 0.3492822966507177,
+     "pista_lidar_min": 0.415,
+     "fallo_hardware": false,
+     "M1_90": true
+    },
+    "4": {
+     "M1_llega_025": true,
+     "M2_frac_giro_sitio": 0.12054794520547946,
+     "M3_contacto_estructura": false,
+     "M4_t_llegada": 34.546400999999605,
+     "d_final": 0.0931575061334298,
+     "t_armado": 10295.934684015021,
+     "llego_declarado": true,
+     "alto": [],
+     "fallo": null,
+     "incl_ot_mediana": 31.19105647636092,
+     "ot_icp_mediana": 0.07734515088336821,
+     "frac_cero_por_edad": 0.0,
+     "frac_ciclos_lentos": 0.0,
+     "dt_tick_p95_ms": 52.805,
+     "dt_max_ms": 71.89116200015633,
+     "planificador_registrado": "V15a",
+     "marco_registrado": "M15",
+     "conf_b12": null,
+     "hashes_b12": {
+      "abordo_b12.py": "1e8161da4aa34fda812e3ffbbf26a7f7d405da0da84a3da1604933784a969b99",
+      "conf_abordo_b12.json": "f9f58c14a3b4cc3a83c2eeff06a805a54e476f307f1dc1319d32e7210b04194b"
+     },
+     "no_arranca": false,
+     "ot_confiable": false,
+     "vigia_aviso_s": null,
+     "vigia_alto_s": null,
+     "periodo_p50_ms": 99.99999999990905,
+     "periodo_p95_ms": 101.20000000006257,
+     "frac_periodo_gt_150": 0.0,
+     "escudo_interviene": 0.0027397260273972603,
+     "escudo_frena": 0.0027397260273972603,
+     "pista_lidar_min": 0.51,
+     "fallo_hardware": false,
+     "M1_90": true
+    }
+   },
+   "pares": {
+    "1-2": {
+     "centros_min": 0.4627039988988641,
+     "t_centros_min": 30.438097999998718,
+     "huella_min": 0.2194404550648958,
+     "clase": "libre"
+    },
+    "1-3": {
+     "centros_min": 0.38583946619935083,
+     "t_centros_min": 12.370856999999887,
+     "huella_min": 0.1922115171751274,
+     "clase": "libre"
+    },
+    "1-4": {
+     "centros_min": 1.44333621992833,
+     "t_centros_min": 29.02113300000019,
+     "huella_min": Infinity,
+     "clase": "libre"
+    },
+    "2-3": {
+     "centros_min": 0.47016058177818354,
+     "t_centros_min": 23.188183999998728,
+     "huella_min": 0.2547496210740558,
+     "clase": "libre"
+    },
+    "2-4": {
+     "centros_min": 0.9065226519938705,
+     "t_centros_min": 11.287478000000192,
+     "huella_min": 0.6226494082659342,
+     "clase": "libre"
+    },
+    "3-4": {
+     "centros_min": 0.5101582761849502,
+     "t_centros_min": 28.988078000000314,
+     "huella_min": 0.2629650383302766,
+     "clase": "libre"
+    }
+   },
+   "calificacion_B5": "sin banda B5"
+  }
+ ]
+}

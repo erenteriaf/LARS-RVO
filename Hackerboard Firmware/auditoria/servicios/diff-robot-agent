@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Agente micro-ROS bajo systemd. Primer plano (`exec`) para que systemd supervise.
+# El log lo redirige ESTE script: systemd 237 (Ubuntu 18.04) no soporta
+# StandardOutput=append:, que es lo que use al principio y por eso no habia log.
+set -uo pipefail
+CONTAINER=rosdev
+DEV=/dev/diff_robot_mcu
+LOG=/var/log/diff-robot-agent.log
+
+exec >> "$LOG" 2>&1
+echo "=== $(date -Is) arrancando agente ==="
+
+# Esperar el dispositivo ANTES de arrancar el contenedor: en un arranque en
+# frio el symlink de udev puede tardar unos segundos en aparecer, y docker ya
+# esta arriba (After=docker.service). Si arrancamos el contenedor primero y
+# el dispositivo no aparece, el primer intento fracasa y hay que esperar un
+# ciclo completo de Restart=always (RestartSec=2) para que funcione. Esperando
+# aqui primero, el arranque en frio puede tener exito a la primera.
+for _ in $(seq 1 30); do
+    [ -e "$DEV" ] && break
+    sleep 2
+done
+[ -e "$DEV" ] || { echo "$DEV nunca aparecio"; exit 1; }
+
+docker ps --format '{{.Names}}' | grep -qx "$CONTAINER" || docker start "$CONTAINER"
+
+# NO se exporta ROS_DOMAIN_ID: en micro-ROS el dominio lo pide el firmware del
+# ESP32 en create_participant. Fijarlo aqui manda las herramientas a un dominio
+# vacio, y el sintoma es "topicos visibles con Publisher count: 0".
+exec docker exec "$CONTAINER" bash -lc "
+  source /opt/ros/humble/install/setup.bash
+  [ -f /opt/robot_ws/install/setup.bash ] && source /opt/robot_ws/install/setup.bash
+  [ -f /ws/install/setup.bash ] && source /ws/install/setup.bash
+  exec ros2 run micro_ros_agent micro_ros_agent serial --dev $DEV -b 921600 -v4
+"

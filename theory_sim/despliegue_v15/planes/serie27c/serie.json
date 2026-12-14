@@ -1,0 +1,678 @@
+[
+ {
+  "escena": "U01",
+  "familia": "gui_intercambio",
+  "N": 4,
+  "sigma_iguales": false,
+  "moviles": [
+   {
+    "robot": 1,
+    "inicio": [
+     -1.154,
+     -0.149,
+     17.4
+    ],
+    "meta": [
+     1.151,
+     0.102
+    ],
+    "sigma": 0.67
+   },
+   {
+    "robot": 4,
+    "inicio": [
+     0.088,
+     -1.229,
+     109.2
+    ],
+    "meta": [
+     -0.066,
+     1.261
+    ],
+    "sigma": 0.0
+   },
+   {
+    "robot": 2,
+    "inicio": [
+     1.229,
+     0.15,
+     -175.4
+    ],
+    "meta": [
+     -1.205,
+     -0.057
+    ],
+    "sigma": 0.33
+   },
+   {
+    "robot": 3,
+    "inicio": [
+     -0.135,
+     1.22,
+     -92.5
+    ],
+    "meta": [
+     0.154,
+     -1.26
+    ],
+    "sigma": 1.0
+   }
+  ],
+  "quieto": null,
+  "orden_brazos": [
+   "V15",
+   "B1h"
+  ],
+  "intentos": 2,
+  "orden_sorteado": [
+   "V15",
+   "B1h"
+  ]
+ },
+ {
+  "escena": "U02",
+  "familia": "gui_cruce",
+  "N": 4,
+  "sigma_iguales": false,
+  "moviles": [
+   {
+    "robot": 3,
+    "inicio": [
+     -0.412,
+     -1.159,
+     82.2
+    ],
+    "meta": [
+     0.38,
+     1.275
+    ],
+    "sigma": 0.33
+   },
+   {
+    "robot": 2,
+    "inicio": [
+     1.225,
+     -0.425,
+     173.6
+    ],
+    "meta": [
+     -1.285,
+     0.395
+    ],
+    "sigma": 0.67
+   },
+   {
+    "robot": 1,
+    "inicio": [
+     0.319,
+     1.197,
+     -94.4
+    ],
+    "meta": [
+     -0.394,
+     -1.275
+    ],
+    "sigma": 0.0
+   },
+   {
+    "robot": 4,
+    "inicio": [
+     -1.323,
+     0.403,
+     -7.7
+    ],
+    "meta": [
+     1.243,
+     -0.296
+    ],
+    "sigma": 1.0
+   }
+  ],
+  "quieto": null,
+  "orden_brazos": [
+   "B1h",
+   "V15"
+  ],
+  "intentos": 1,
+  "orden_sorteado": [
+   "V15",
+   "B1h"
+  ]
+ },
+ {
+  "escena": "U03",
+  "familia": "circulo",
+  "N": 4,
+  "sigma_iguales": false,
+  "moviles": [
+   {
+    "robot": 3,
+    "inicio": [
+     -1.424,
+     -0.519,
+     17.2
+    ],
+    "meta": [
+     0.914,
+     0.206
+    ],
+    "sigma": 0.0
+   },
+   {
+    "robot": 2,
+    "inicio": [
+     0.108,
+     -1.325,
+     107.2
+    ],
+    "meta": [
+     -0.617,
+     1.013
+    ],
+    "sigma": 1.0
+   },
+   {
+    "robot": 1,
+    "inicio": [
+     0.914,
+     0.206,
+     -162.8
+    ],
+    "meta": [
+     -1.424,
+     -0.519
+    ],
+    "sigma": 0.67
+   },
+   {
+    "robot": 4,
+    "inicio": [
+     -0.617,
+     1.013,
+     -72.8
+    ],
+    "meta": [
+     0.108,
+     -1.325
+    ],
+    "sigma": 0.33
+   }
+  ],
+  "quieto": null,
+  "orden_brazos": [
+   "V15",
+   "B1h"
+  ],
+  "intentos": 1,
+  "orden_sorteado": [
+   "B1h",
+   "V15"
+  ]
+ },
+ {
+  "escena": "U04",
+  "familia": "gui_intercambio",
+  "N": 4,
+  "sigma_iguales": false,
+  "moviles": [
+   {
+    "robot": 2,
+    "inicio": [
+     0.639,
+     1.036,
+     -137.1
+    ],
+    "meta": [
+     -0.662,
+     -1.089
+    ],
+    "sigma": 0.33
+   },
+   {
+    "robot": 3,
+    "inicio": [
+     -1.099,
+     0.657,
+     -38.9
+    ],
+    "meta": [
+     1.109,
+     -0.713
+    ],
+    "sigma": 1.0
+   },
+   {
+    "robot": 1,
+    "inicio": [
+     -0.669,
+     -1.019,
+     64.8
+    ],
+    "meta": [
+     0.606,
+     1.083
+    ],
+    "sigma": 0.67
+   },
+   {
+    "robot": 4,
+    "inicio": [
+     1.031,
+     -0.704,
+     156.3
+    ],
+    "meta": [
+     -1.059,
+     0.667
+    ],
+    "sigma": 0.0
+   }
+  ],
+  "quieto": null,
+  "orden_brazos": [
+   "B1h",
+   "V15"
+  ],
+  "intentos": 1,
+  "orden_sorteado": [
+   "V15",
+   "B1h"
+  ]
+ },
+ {
+  "escena": "U05",
+  "familia": "gui_cruce",
+  "N": 4,
+  "sigma_iguales": false,
+  "moviles": [
+   {
+    "robot": 4,
+    "inicio": [
+     0.649,
+     0.952,
+     -136.1
+    ],
+    "meta": [
+     -0.67,
+     -0.94
+    ],
+    "sigma": 0.33
+   },
+   {
+    "robot": 1,
+    "inicio": [
+     -0.972,
+     0.715,
+     -25.6
+    ],
+    "meta": [
+     0.965,
+     -0.664
+    ],
+    "sigma": 1.0
+   },
+   {
+    "robot": 2,
+    "inicio": [
+     -0.748,
+     -0.934,
+     61.6
+    ],
+    "meta": [
+     0.712,
+     0.939
+    ],
+    "sigma": 0.67
+   },
+   {
+    "robot": 3,
+    "inicio": [
+     1.0,
+     -0.692,
+     148.3
+    ],
+    "meta": [
+     -0.975,
+     0.666
+    ],
+    "sigma": 0.0
+   }
+  ],
+  "quieto": null,
+  "orden_brazos": [
+   "V15",
+   "B1h"
+  ],
+  "intentos": 1,
+  "orden_sorteado": [
+   "B1h",
+   "V15"
+  ]
+ },
+ {
+  "escena": "U06",
+  "familia": "circulo",
+  "N": 4,
+  "sigma_iguales": true,
+  "moviles": [
+   {
+    "robot": 2,
+    "inicio": [
+     0.432,
+     -1.094,
+     116.0
+    ],
+    "meta": [
+     -0.484,
+     0.787
+    ],
+    "sigma": 0.5
+   },
+   {
+    "robot": 1,
+    "inicio": [
+     0.915,
+     0.305,
+     -154.0
+    ],
+    "meta": [
+     -0.967,
+     -0.612
+    ],
+    "sigma": 0.5
+   },
+   {
+    "robot": 3,
+    "inicio": [
+     -0.484,
+     0.787,
+     -64.0
+    ],
+    "meta": [
+     0.432,
+     -1.094
+    ],
+    "sigma": 0.5
+   },
+   {
+    "robot": 4,
+    "inicio": [
+     -0.967,
+     -0.612,
+     26.0
+    ],
+    "meta": [
+     0.915,
+     0.305
+    ],
+    "sigma": 0.5
+   }
+  ],
+  "quieto": null,
+  "orden_brazos": [
+   "B1h",
+   "V15"
+  ],
+  "intentos": 1,
+  "orden_sorteado": [
+   "B1h",
+   "V15"
+  ]
+ },
+ {
+  "escena": "U07",
+  "familia": "gui_intercambio",
+  "N": 3,
+  "sigma_iguales": false,
+  "moviles": [
+   {
+    "robot": 4,
+    "inicio": [
+     -0.843,
+     -1.252,
+     49.1
+    ],
+    "meta": [
+     0.943,
+     1.143
+    ],
+    "sigma": 0.5
+   },
+   {
+    "robot": 2,
+    "inicio": [
+     1.438,
+     -0.257,
+     -173.8
+    ],
+    "meta": [
+     -1.426,
+     0.224
+    ],
+    "sigma": 0.0
+   },
+   {
+    "robot": 3,
+    "inicio": [
+     -0.571,
+     1.339,
+     -73.8
+    ],
+    "meta": [
+     0.593,
+     -1.313
+    ],
+    "sigma": 1.0
+   }
+  ],
+  "quieto": {
+   "robot": 1,
+   "inicio": [
+    -0.464,
+    0.18,
+    151.6
+   ]
+  },
+  "orden_brazos": [
+   "V15",
+   "B1h"
+  ],
+  "intentos": 1,
+  "orden_sorteado": [
+   "V15",
+   "B1h"
+  ]
+ },
+ {
+  "escena": "U08",
+  "familia": "gui_cruce",
+  "N": 3,
+  "sigma_iguales": false,
+  "moviles": [
+   {
+    "robot": 1,
+    "inicio": [
+     0.851,
+     1.108,
+     -129.8
+    ],
+    "meta": [
+     -0.949,
+     -1.159
+    ],
+    "sigma": 0.5
+   },
+   {
+    "robot": 2,
+    "inicio": [
+     -1.142,
+     0.855,
+     -49.8
+    ],
+    "meta": [
+     1.185,
+     -0.873
+    ],
+    "sigma": 1.0
+   },
+   {
+    "robot": 3,
+    "inicio": [
+     -0.949,
+     -1.155,
+     36.6
+    ],
+    "meta": [
+     0.871,
+     1.143
+    ],
+    "sigma": 0.0
+   }
+  ],
+  "quieto": {
+   "robot": 4,
+   "inicio": [
+    -0.391,
+    -0.159,
+    -133.3
+   ]
+  },
+  "orden_brazos": [
+   "B1h",
+   "V15"
+  ],
+  "intentos": 1,
+  "orden_sorteado": [
+   "B1h",
+   "V15"
+  ]
+ },
+ {
+  "escena": "U09",
+  "familia": "circulo",
+  "N": 3,
+  "sigma_iguales": false,
+  "moviles": [
+   {
+    "robot": 4,
+    "inicio": [
+     1.432,
+     -0.24,
+     -178.8
+    ],
+    "meta": [
+     -0.848,
+     -0.287
+    ],
+    "sigma": 0.0
+   },
+   {
+    "robot": 3,
+    "inicio": [
+     -0.299,
+     0.712,
+     -58.8
+    ],
+    "meta": [
+     0.882,
+     -1.239
+    ],
+    "sigma": 1.0
+   },
+   {
+    "robot": 1,
+    "inicio": [
+     -0.258,
+     -1.263,
+     61.2
+    ],
+    "meta": [
+     0.841,
+     0.735
+    ],
+    "sigma": 0.5
+   }
+  ],
+  "quieto": {
+   "robot": 2,
+   "inicio": [
+    -1.29,
+    0.835,
+    -35.5
+   ]
+  },
+  "orden_brazos": [
+   "V15",
+   "B1h"
+  ],
+  "intentos": 4,
+  "orden_sorteado": [
+   "B1h",
+   "V15"
+  ]
+ },
+ {
+  "escena": "U10",
+  "familia": "gui_intercambio",
+  "N": 3,
+  "sigma_iguales": false,
+  "moviles": [
+   {
+    "robot": 1,
+    "inicio": [
+     1.225,
+     0.009,
+     174.0
+    ],
+    "meta": [
+     -1.276,
+     0.052
+    ],
+    "sigma": 1.0
+   },
+   {
+    "robot": 3,
+    "inicio": [
+     -0.625,
+     1.108,
+     -70.8
+    ],
+    "meta": [
+     0.619,
+     -1.167
+    ],
+    "sigma": 0.0
+   },
+   {
+    "robot": 2,
+    "inicio": [
+     -0.656,
+     -1.114,
+     55.0
+    ],
+    "meta": [
+     0.752,
+     1.036
+    ],
+    "sigma": 0.5
+   }
+  ],
+  "quieto": {
+   "robot": 4,
+   "inicio": [
+    -0.519,
+    -0.231,
+    -17.3
+   ]
+  },
+  "orden_brazos": [
+   "B1h",
+   "V15"
+  ],
+  "intentos": 4,
+  "orden_sorteado": [
+   "V15",
+   "B1h"
+  ]
+ }
+]

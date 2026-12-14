@@ -1,0 +1,24 @@
+{
+ "literal_D5pp": {
+  "n": 200,
+  "exito": 0.415,
+  "contacto": 0.105,
+  "contacto_robot": 18,
+  "contacto_estructura": 3,
+  "timeout": 0.48,
+  "T_llegada_media": 40.52847682119205,
+  "J_sigma_media": 53.37852747627318,
+  "inversiones_por_min": 82.93460662791135,
+  "frac_parado": 0.19318035801945846,
+  "holgura_min_mediana": 0.11306135331374273,
+  "ms_por_tick": 26.801243840436513,
+  "kw": {
+   "d_safe": 2.1,
+   "T_nh": 0.35,
+   "eps_max": 0.1,
+   "O_moviles": true,
+   "O_historial": true
+  },
+  "robots_llegan": 0.583011583011583
+ }
+}

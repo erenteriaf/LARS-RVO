@@ -1,0 +1,31 @@
+== ser_AVOCADOL_1
+  r1 llega015 True t_mov 51.2 d_fin 0.10 rec/recta 1.54 det 0.44 giro 0.44 cmp p50/p95 5.9/10.4 per p50/p95 100/101 δ 6729.28 loc {'pos_med': 0.031, 'pos_p95': 0.058, 'rumbo_med': 9.924, 'rumbo_p95': 24.763, 'rango_mov': 3.043, 'costo_min': 0.031}
+  r2 llega015 False t_mov None d_fin 3.09 rec/recta 0.01 det None giro None cmp p50/p95 None/None per p50/p95 None/None δ None loc None
+  r3 llega015 False t_mov None d_fin 0.64 rec/recta 2.06 det 0.57 giro 0.57 cmp p50/p95 6.8/12.6 per p50/p95 100/102 δ 987.64 loc {'pos_med': 0.049, 'pos_p95': 0.132, 'rumbo_med': 15.367, 'rumbo_p95': 33.654, 'rango_mov': 2.853, 'costo_min': 0.049}
+  r4 llega015 True t_mov 60.8 d_fin 0.05 rec/recta 1.35 det 0.21 giro 0.2 cmp p50/p95 5.7/7.8 per p50/p95 100/100 δ 1421.18 loc {'pos_med': 0.024, 'pos_p95': 0.062, 'rumbo_med': 1.96, 'rumbo_p95': 7.058, 'rango_mov': 3.07, 'costo_min': 0.024}
+  pares {'1-2': (1.354, inf, 'libre'), '1-3': (0.54, 0.196, 'libre'), '1-4': (0.57, 0.311, 'libre'), '2-3': (0.532, 0.298, 'libre'), '2-4': (0.965, 0.734, 'libre'), '3-4': (0.625, 0.269, 'libre')} rumbo {1: 'ot', 2: 'ot', 3: 'icp', 4: 'ot'}
+== ser_BBPSOL_1
+  r1 llega015 True t_mov 79.6 d_fin 0.07 rec/recta 1.60 det 0.3 giro 0.3 cmp p50/p95 60.1/89.2 per p50/p95 100/200 δ 6728.96 loc {'pos_med': 0.031, 'pos_p95': 0.128, 'rumbo_med': 14.693, 'rumbo_p95': 35.839, 'rango_mov': 3.428, 'costo_min': 0.031}
+  r2 llega015 True t_mov 43.3 d_fin 0.09 rec/recta 1.21 det 0.01 giro 0.01 cmp p50/p95 62.9/88.3 per p50/p95 100/200 δ 2809.2 loc {'pos_med': 0.041, 'pos_p95': 0.072, 'rumbo_med': 13.133, 'rumbo_p95': 30.916, 'rango_mov': 3.072, 'costo_min': 0.041}
+  r3 llega015 False t_mov None d_fin 1.17 rec/recta 2.02 det 0.15 giro 0.15 cmp p50/p95 67.7/100.7 per p50/p95 200/200 δ 987.57 loc {'pos_med': 0.034, 'pos_p95': 0.088, 'rumbo_med': 14.218, 'rumbo_p95': 25.733, 'rango_mov': 2.696, 'costo_min': 0.034}
+  r4 llega015 False t_mov None d_fin 2.41 rec/recta 0.56 det 0.06 giro 0.06 cmp p50/p95 57.8/77.9 per p50/p95 100/200 δ 1422.95 loc {'pos_med': 0.046, 'pos_p95': 0.137, 'rumbo_med': 2.993, 'rumbo_p95': 38.014, 'rango_mov': 0.777, 'costo_min': 0.046}
+  pares {'1-2': (1.234, inf, 'libre'), '1-3': (0.893, 0.542, 'libre'), '1-4': (0.543, 0.211, 'libre'), '2-3': (1.166, inf, 'libre'), '2-4': (1.031, inf, 'libre'), '3-4': (1.347, inf, 'libre')} rumbo {1: 'icp', 2: 'icp', 3: 'icp', 4: 'ot'}
+== ser_ORCAL_1
+  r1 llega015 False t_mov None d_fin 1.81 rec/recta 1.66 det 0.65 giro 0.63 cmp p50/p95 6.4/11.0 per p50/p95 100/101 δ 6729.2 loc {'pos_med': 0.04, 'pos_p95': 0.066, 'rumbo_med': 15.673, 'rumbo_p95': 30.791, 'rango_mov': 1.601, 'costo_min': 0.04}
+  r2 llega015 False t_mov None d_fin 1.57 rec/recta 1.51 det 0.68 giro 0.66 cmp p50/p95 4.2/8.0 per p50/p95 100/101 δ 2809.48 loc {'pos_med': 0.03, 'pos_p95': 0.06, 'rumbo_med': 13.393, 'rumbo_p95': 24.398, 'rango_mov': 1.543, 'costo_min': 0.03}
+  r3 llega015 False t_mov None d_fin 2.36 rec/recta 1.81 det 0.59 giro 0.58 cmp p50/p95 5.9/10.8 per p50/p95 100/101 δ 987.6 loc {'pos_med': 0.056, 'pos_p95': 0.112, 'rumbo_med': 18.035, 'rumbo_p95': 33.472, 'rango_mov': 1.503, 'costo_min': 0.056}
+  r4 llega015 False t_mov None d_fin 2.40 rec/recta 1.16 det 0.49 giro 0.48 cmp p50/p95 5.7/8.3 per p50/p95 100/100 δ 1420.97 loc {'pos_med': 0.051, 'pos_p95': 0.089, 'rumbo_med': 7.121, 'rumbo_p95': 20.921, 'rango_mov': 0.96, 'costo_min': 0.051}
+  pares {'1-2': (0.572, 0.228, 'libre'), '1-3': (0.464, 0.177, 'libre'), '1-4': (0.945, 0.605, 'libre'), '2-3': (0.565, 0.262, 'libre'), '2-4': (0.529, 0.211, 'libre'), '3-4': (0.541, 0.182, 'libre')} rumbo {1: 'icp', 2: 'icp', 3: 'icp', 4: 'ot'}
+== ser_AVOCADOL_2
+  r1 llega015 False t_mov None d_fin 2.23 rec/recta 1.58 det 0.7 giro 0.68 cmp p50/p95 6.8/12.0 per p50/p95 100/101 δ 6729.14 loc {'pos_med': 0.043, 'pos_p95': 0.073, 'rumbo_med': 18.462, 'rumbo_p95': 37.16, 'rango_mov': 1.164, 'costo_min': 0.043}
+  r2 llega015 False t_mov None d_fin 2.17 rec/recta 1.48 det 0.63 giro 0.61 cmp p50/p95 5.9/10.0 per p50/p95 100/101 δ 2809.2 loc {'pos_med': 0.047, 'pos_p95': 0.078, 'rumbo_med': 21.515, 'rumbo_p95': 44.492, 'rango_mov': 1.308, 'costo_min': 0.047}
+  r3 llega015 False t_mov None d_fin 2.06 rec/recta 1.75 det 0.6 giro 0.6 cmp p50/p95 5.7/10.7 per p50/p95 100/101 δ 987.61 loc {'pos_med': 0.042, 'pos_p95': 0.115, 'rumbo_med': 16.355, 'rumbo_p95': 35.911, 'rango_mov': 1.747, 'costo_min': 0.042}
+  r4 llega015 False t_mov None d_fin 1.68 rec/recta 1.43 det 0.48 giro 0.47 cmp p50/p95 4.9/7.4 per p50/p95 100/100 δ 1421.04 loc {'pos_med': 0.021, 'pos_p95': 0.055, 'rumbo_med': 5.67, 'rumbo_p95': 14.291, 'rango_mov': 1.575, 'costo_min': 0.021}
+  pares {'1-2': (0.562, 0.235, 'libre'), '1-3': (0.552, 0.247, 'libre'), '1-4': (0.782, 0.442, 'libre'), '2-3': (0.574, 0.217, 'libre'), '2-4': (0.463, 0.185, 'libre'), '3-4': (0.549, 0.183, 'libre')} rumbo {1: 'icp', 2: 'icp', 3: 'icp', 4: 'ot'}
+== ser_BBPSOL_2
+  r1 llega015 True t_mov 79.0 d_fin 0.08 rec/recta 1.93 det 0.15 giro 0.14 cmp p50/p95 66.1/99.6 per p50/p95 101/200 δ 6729.35 loc {'pos_med': 0.033, 'pos_p95': 0.07, 'rumbo_med': 6.294, 'rumbo_p95': 13.707, 'rango_mov': 3.419, 'costo_min': 0.033}
+  r2 llega015 True t_mov 72.3 d_fin 0.05 rec/recta 1.99 det 0.16 giro 0.15 cmp p50/p95 60.9/87.7 per p50/p95 100/200 δ 2809.42 loc {'pos_med': 0.038, 'pos_p95': 0.073, 'rumbo_med': 11.043, 'rumbo_p95': 23.622, 'rango_mov': 3.642, 'costo_min': 0.038}
+  r3 llega015 False t_mov None d_fin 1.45 rec/recta 1.56 det 0.32 giro 0.31 cmp p50/p95 69.0/109.5 per p50/p95 200/201 δ 987.4 loc {'pos_med': 0.05, 'pos_p95': 0.091, 'rumbo_med': 16.56, 'rumbo_p95': 36.734, 'rango_mov': 2.066, 'costo_min': 0.05}
+  r4 llega015 False t_mov None d_fin 2.85 rec/recta 0.86 det 0.17 giro 0.16 cmp p50/p95 57.1/78.5 per p50/p95 100/200 δ 1420.61 loc {'pos_med': 0.058, 'pos_p95': 0.092, 'rumbo_med': 3.226, 'rumbo_p95': 31.174, 'rango_mov': 1.323, 'costo_min': 0.058}
+  pares {'1-2': (0.701, 0.38, 'libre'), '1-3': (0.697, 0.392, 'libre'), '1-4': (0.603, 0.316, 'libre'), '2-3': (0.659, 0.375, 'libre'), '2-4': (1.163, inf, 'libre'), '3-4': (1.155, inf, 'libre')} rumbo {1: 'ot', 2: 'icp', 3: 'icp', 4: 'ot'}
+guardado /home/erenteria/Documents/Tec de Monterrey/MultiRoboticSystems/theory_sim/comparadores/resultados/fisico_20261127/metricas.json

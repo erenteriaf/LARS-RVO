@@ -1,0 +1,620 @@
+{
+ "total": {
+  "episodios": 20,
+  "ticks": 4181,
+  "comparaciones": 12221,
+  "max_dif_mando": 0.0,
+  "max_dif_obs": 0.0,
+  "paridad": true
+ },
+ "episodios": [
+  {
+   "semilla": 130900600,
+   "modo": "nominal",
+   "N": 2,
+   "v_max": 0.3,
+   "ticks": 160,
+   "comparaciones": 320,
+   "max_dif_mando": 0.0,
+   "max_dif_obs": 0.0,
+   "cobertura": {
+    "escudo": 0,
+    "pistas_moviles": 168,
+    "pistas": 298,
+    "a_no_nulo": 0
+   },
+   "exito": true,
+   "contacto": null,
+   "t_fin": 16.0,
+   "alfa_media": 0.5,
+   "alfa_std": 0.0,
+   "t_paso_ms": {
+    "p50": 0.4182024999863643,
+    "p95": 0.47333809957308404,
+    "max": 2.6861890000873245
+   },
+   "sigmas": null
+  },
+  {
+   "semilla": 130900600,
+   "modo": "alfa",
+   "N": 2,
+   "v_max": 0.3,
+   "ticks": 172,
+   "comparaciones": 344,
+   "max_dif_mando": 0.0,
+   "max_dif_obs": 0.0,
+   "cobertura": {
+    "escudo": 0,
+    "pistas_moviles": 136,
+    "pistas": 305,
+    "a_no_nulo": 318
+   },
+   "exito": true,
+   "contacto": null,
+   "t_fin": 17.2,
+   "alfa_media": 0.14724980978807642,
+   "alfa_std": 0.14316632897600653,
+   "t_paso_ms": {
+    "p50": 0.8202815001823183,
+    "p95": 0.88949210003193,
+    "max": 0.940251999963948
+   },
+   "sigmas": null
+  },
+  {
+   "semilla": 130900600,
+   "modo": "alfa",
+   "N": 2,
+   "v_max": 0.3,
+   "ticks": 173,
+   "comparaciones": 346,
+   "max_dif_mando": 0.0,
+   "max_dif_obs": 0.0,
+   "cobertura": {
+    "escudo": 0,
+    "pistas_moviles": 148,
+    "pistas": 307,
+    "a_no_nulo": 320
+   },
+   "exito": true,
+   "contacto": null,
+   "t_fin": 17.3,
+   "alfa_media": 0.16927104502628024,
+   "alfa_std": 0.13928718678456992,
+   "t_paso_ms": {
+    "p50": 0.7726314997853478,
+    "p95": 0.8359242501683184,
+    "max": 0.8887260000847164
+   },
+   "sigmas": [
+    0.2,
+    0.8
+   ]
+  },
+  {
+   "semilla": 130900600,
+   "modo": "mov",
+   "N": 2,
+   "v_max": 0.3,
+   "ticks": 142,
+   "comparaciones": 284,
+   "max_dif_mando": 0.0,
+   "max_dif_obs": 0.0,
+   "cobertura": {
+    "escudo": 0,
+    "pistas_moviles": 113,
+    "pistas": 259,
+    "a_no_nulo": 272
+   },
+   "exito": true,
+   "contacto": null,
+   "t_fin": 14.2,
+   "alfa_media": 0.5,
+   "alfa_std": 0.0,
+   "t_paso_ms": {
+    "p50": 0.7195409998530522,
+    "p95": 0.8081723498889913,
+    "max": 0.8450619998257025
+   },
+   "sigmas": null
+  },
+  {
+   "semilla": 130900600,
+   "modo": "mov",
+   "N": 2,
+   "v_max": 0.3,
+   "ticks": 138,
+   "comparaciones": 276,
+   "max_dif_mando": 0.0,
+   "max_dif_obs": 0.0,
+   "cobertura": {
+    "escudo": 0,
+    "pistas_moviles": 113,
+    "pistas": 255,
+    "a_no_nulo": 268
+   },
+   "exito": true,
+   "contacto": null,
+   "t_fin": 13.8,
+   "alfa_media": 0.49552238805970156,
+   "alfa_std": 0.14993315507689453,
+   "t_paso_ms": {
+    "p50": 0.6308840002020588,
+    "p95": 0.6836787499651109,
+    "max": 0.7139239996831748
+   },
+   "sigmas": [
+    0.2,
+    0.8
+   ]
+  },
+  {
+   "semilla": 130900601,
+   "modo": "nominal",
+   "N": 3,
+   "v_max": 0.2,
+   "ticks": 273,
+   "comparaciones": 819,
+   "max_dif_mando": 0.0,
+   "max_dif_obs": 0.0,
+   "cobertura": {
+    "escudo": 96,
+    "pistas_moviles": 613,
+    "pistas": 696,
+    "a_no_nulo": 0
+   },
+   "exito": true,
+   "contacto": null,
+   "t_fin": 27.3,
+   "alfa_media": 0.5,
+   "alfa_std": 0.0,
+   "t_paso_ms": {
+    "p50": 0.3360189994054963,
+    "p95": 0.3788942995925026,
+    "max": 0.41231400064134505
+   },
+   "sigmas": null
+  },
+  {
+   "semilla": 130900601,
+   "modo": "alfa",
+   "N": 3,
+   "v_max": 0.2,
+   "ticks": 283,
+   "comparaciones": 849,
+   "max_dif_mando": 0.0,
+   "max_dif_obs": 0.0,
+   "cobertura": {
+    "escudo": 160,
+    "pistas_moviles": 648,
+    "pistas": 732,
+    "a_no_nulo": 752
+   },
+   "exito": true,
+   "contacto": null,
+   "t_fin": 28.3,
+   "alfa_media": 0.2588218009805676,
+   "alfa_std": 0.2842880491626905,
+   "t_paso_ms": {
+    "p50": 0.664784999571566,
+    "p95": 0.7303954000235535,
+    "max": 0.7948380007292144
+   },
+   "sigmas": null
+  },
+  {
+   "semilla": 130900601,
+   "modo": "alfa",
+   "N": 3,
+   "v_max": 0.2,
+   "ticks": 274,
+   "comparaciones": 822,
+   "max_dif_mando": 0.0,
+   "max_dif_obs": 0.0,
+   "cobertura": {
+    "escudo": 109,
+    "pistas_moviles": 579,
+    "pistas": 695,
+    "a_no_nulo": 715
+   },
+   "exito": true,
+   "contacto": null,
+   "t_fin": 27.4,
+   "alfa_media": 0.22457118509436028,
+   "alfa_std": 0.21804004415172495,
+   "t_paso_ms": {
+    "p50": 1.3351225002224965,
+    "p95": 1.8205677000878493,
+    "max": 2.325890000065556
+   },
+   "sigmas": [
+    0.2,
+    0.8,
+    0.5
+   ]
+  },
+  {
+   "semilla": 130900601,
+   "modo": "mov",
+   "N": 3,
+   "v_max": 0.2,
+   "ticks": 123,
+   "comparaciones": 369,
+   "max_dif_mando": 0.0,
+   "max_dif_obs": 0.0,
+   "cobertura": {
+    "escudo": 0,
+    "pistas_moviles": 295,
+    "pistas": 339,
+    "a_no_nulo": 359
+   },
+   "exito": true,
+   "contacto": null,
+   "t_fin": 12.3,
+   "alfa_media": 0.5,
+   "alfa_std": 0.0,
+   "t_paso_ms": {
+    "p50": 1.6101740002341103,
+    "p95": 1.761149600133649,
+    "max": 1.8283780000274419
+   },
+   "sigmas": null
+  },
+  {
+   "semilla": 130900601,
+   "modo": "mov",
+   "N": 3,
+   "v_max": 0.2,
+   "ticks": 124,
+   "comparaciones": 372,
+   "max_dif_mando": 0.0,
+   "max_dif_obs": 0.0,
+   "cobertura": {
+    "escudo": 0,
+    "pistas_moviles": 298,
+    "pistas": 340,
+    "a_no_nulo": 360
+   },
+   "exito": true,
+   "contacto": null,
+   "t_fin": 12.4,
+   "alfa_media": 0.49583333333333335,
+   "alfa_std": 0.12189191478063217,
+   "t_paso_ms": {
+    "p50": 1.5432414998031163,
+    "p95": 1.7630667999583238,
+    "max": 1.938950000294426
+   },
+   "sigmas": [
+    0.2,
+    0.8,
+    0.5
+   ]
+  },
+  {
+   "semilla": 130900602,
+   "modo": "nominal",
+   "N": 4,
+   "v_max": 0.2,
+   "ticks": 416,
+   "comparaciones": 1664,
+   "max_dif_mando": 0.0,
+   "max_dif_obs": 0.0,
+   "cobertura": {
+    "escudo": 218,
+    "pistas_moviles": 1081,
+    "pistas": 1228,
+    "a_no_nulo": 0
+   },
+   "exito": true,
+   "contacto": null,
+   "t_fin": 41.6,
+   "alfa_media": 0.5,
+   "alfa_std": 0.0,
+   "t_paso_ms": {
+    "p50": 0.8628634996057372,
+    "p95": 1.0648275494531845,
+    "max": 1.1859080004796851
+   },
+   "sigmas": null
+  },
+  {
+   "semilla": 130900602,
+   "modo": "alfa",
+   "N": 4,
+   "v_max": 0.2,
+   "ticks": 312,
+   "comparaciones": 1248,
+   "max_dif_mando": 0.0,
+   "max_dif_obs": 0.0,
+   "cobertura": {
+    "escudo": 156,
+    "pistas_moviles": 1027,
+    "pistas": 1115,
+    "a_no_nulo": 1142
+   },
+   "exito": true,
+   "contacto": null,
+   "t_fin": 31.2,
+   "alfa_media": 0.23641388135469202,
+   "alfa_std": 0.22908467433246343,
+   "t_paso_ms": {
+    "p50": 1.756065500103432,
+    "p95": 1.9116020000637945,
+    "max": 2.008075999583525
+   },
+   "sigmas": null
+  },
+  {
+   "semilla": 130900602,
+   "modo": "alfa",
+   "N": 4,
+   "v_max": 0.2,
+   "ticks": 279,
+   "comparaciones": 1116,
+   "max_dif_mando": 0.0,
+   "max_dif_obs": 0.0,
+   "cobertura": {
+    "escudo": 191,
+    "pistas_moviles": 889,
+    "pistas": 968,
+    "a_no_nulo": 995
+   },
+   "exito": true,
+   "contacto": null,
+   "t_fin": 27.9,
+   "alfa_media": 0.2760704295311987,
+   "alfa_std": 0.18521097540167825,
+   "t_paso_ms": {
+    "p50": 1.7441160002817924,
+    "p95": 1.91199399978359,
+    "max": 2.0472480000535143
+   },
+   "sigmas": [
+    0.2,
+    0.8,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "semilla": 130900602,
+   "modo": "mov",
+   "N": 4,
+   "v_max": 0.2,
+   "ticks": 194,
+   "comparaciones": 776,
+   "max_dif_mando": 0.0,
+   "max_dif_obs": 0.0,
+   "cobertura": {
+    "escudo": 226,
+    "pistas_moviles": 620,
+    "pistas": 712,
+    "a_no_nulo": 739
+   },
+   "exito": true,
+   "contacto": null,
+   "t_fin": 19.4,
+   "alfa_media": 0.5,
+   "alfa_std": 0.0,
+   "t_paso_ms": {
+    "p50": 1.674086499861005,
+    "p95": 1.8581297499622451,
+    "max": 1.9665809995785821
+   },
+   "sigmas": null
+  },
+  {
+   "semilla": 130900602,
+   "modo": "mov",
+   "N": 4,
+   "v_max": 0.2,
+   "ticks": 190,
+   "comparaciones": 760,
+   "max_dif_mando": 0.0,
+   "max_dif_obs": 0.0,
+   "cobertura": {
+    "escudo": 169,
+    "pistas_moviles": 607,
+    "pistas": 701,
+    "a_no_nulo": 728
+   },
+   "exito": true,
+   "contacto": null,
+   "t_fin": 19.0,
+   "alfa_media": 0.49760599966543617,
+   "alfa_std": 0.10192333061071959,
+   "t_paso_ms": {
+    "p50": 1.678244499998982,
+    "p95": 1.8427004006753123,
+    "max": 2.0452179996937048
+   },
+   "sigmas": [
+    0.2,
+    0.8,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "semilla": 130900603,
+   "modo": "nominal",
+   "N": 2,
+   "v_max": 0.3,
+   "ticks": 195,
+   "comparaciones": 390,
+   "max_dif_mando": 0.0,
+   "max_dif_obs": 0.0,
+   "cobertura": {
+    "escudo": 101,
+    "pistas_moviles": 222,
+    "pistas": 332,
+    "a_no_nulo": 0
+   },
+   "exito": true,
+   "contacto": null,
+   "t_fin": 19.5,
+   "alfa_media": 0.5,
+   "alfa_std": 0.0,
+   "t_paso_ms": {
+    "p50": 0.7175204996201501,
+    "p95": 0.8208318002289161,
+    "max": 0.8980540005723014
+   },
+   "sigmas": null
+  },
+  {
+   "semilla": 130900603,
+   "modo": "alfa",
+   "N": 2,
+   "v_max": 0.3,
+   "ticks": 195,
+   "comparaciones": 390,
+   "max_dif_mando": 0.0,
+   "max_dif_obs": 0.0,
+   "cobertura": {
+    "escudo": 104,
+    "pistas_moviles": 249,
+    "pistas": 357,
+    "a_no_nulo": 370
+   },
+   "exito": true,
+   "contacto": null,
+   "t_fin": 19.5,
+   "alfa_media": 0.18239045500074338,
+   "alfa_std": 0.18526687356748497,
+   "t_paso_ms": {
+    "p50": 1.5555600002699066,
+    "p95": 1.671457849943181,
+    "max": 1.7100880004363717
+   },
+   "sigmas": null
+  },
+  {
+   "semilla": 130900603,
+   "modo": "alfa",
+   "N": 2,
+   "v_max": 0.3,
+   "ticks": 292,
+   "comparaciones": 584,
+   "max_dif_mando": 0.0,
+   "max_dif_obs": 0.0,
+   "cobertura": {
+    "escudo": 104,
+    "pistas_moviles": 342,
+    "pistas": 479,
+    "a_no_nulo": 492
+   },
+   "exito": true,
+   "contacto": null,
+   "t_fin": 29.2,
+   "alfa_media": 0.25866499685686106,
+   "alfa_std": 0.2609811537397269,
+   "t_paso_ms": {
+    "p50": 1.52624200018181,
+    "p95": 1.6510197999195952,
+    "max": 1.7909540001710411
+   },
+   "sigmas": [
+    0.2,
+    0.8
+   ]
+  },
+  {
+   "semilla": 130900603,
+   "modo": "mov",
+   "N": 2,
+   "v_max": 0.3,
+   "ticks": 115,
+   "comparaciones": 230,
+   "max_dif_mando": 0.0,
+   "max_dif_obs": 0.0,
+   "cobertura": {
+    "escudo": 44,
+    "pistas_moviles": 173,
+    "pistas": 201,
+    "a_no_nulo": 214
+   },
+   "exito": true,
+   "contacto": null,
+   "t_fin": 11.5,
+   "alfa_media": 0.5,
+   "alfa_std": 0.0,
+   "t_paso_ms": {
+    "p50": 1.484145499944134,
+    "p95": 1.5895270504188375,
+    "max": 1.6360580002583447
+   },
+   "sigmas": null
+  },
+  {
+   "semilla": 130900603,
+   "modo": "mov",
+   "N": 2,
+   "v_max": 0.3,
+   "ticks": 131,
+   "comparaciones": 262,
+   "max_dif_mando": 0.0,
+   "max_dif_obs": 0.0,
+   "cobertura": {
+    "escudo": 54,
+    "pistas_moviles": 189,
+    "pistas": 220,
+    "a_no_nulo": 233
+   },
+   "exito": true,
+   "contacto": null,
+   "t_fin": 13.1,
+   "alfa_media": 0.5178343965177874,
+   "alfa_std": 0.14756259614862297,
+   "t_paso_ms": {
+    "p50": 1.4700665001328161,
+    "p95": 1.5896156500275538,
+    "max": 1.6767820006862166
+   },
+   "sigmas": [
+    0.2,
+    0.8
+   ]
+  }
+ ],
+ "huella": {
+  "sha256": {
+   "__init__.py": "b2edf01a41384e56b8f93698678777f6ea6208ffeeae5d2a9af1658b1e0ea6c0",
+   "aceptacion.py": "ac5038b28d781167beceb9c6f9fab9c55e347551e7a700f917a9a9e50928c5cc",
+   "dev.py": "58f6b92a4fbd55f09ef4a4ae1f1d594339d537bab13f209743ba11a3bd01fec6",
+   "entorno.py": "6f6f44849ed7955b67be57c487ad0fa4bd32005642981477a9c323adfe70c503",
+   "escudo.py": "2d965fbbd545838465c4eefa3c6e7b4ab0aa8214d61bccc0033d238940960d40",
+   "evaluar.py": "11f23a7fd03927c51e749574c4c6488719b8c3e8fe3fbf1fb96bee35f4845792",
+   "exportar.py": "e5c34077440b255b8240ad52698c4006b4e56c109d7ca2dca59f7995bdc88ccd",
+   "humo.py": "6f7767b1bc576e851be91404e84c46c474c865226ebfc87e42db919347d278ef",
+   "linea_base.py": "330f380793e32739ede78319e53c817bc982c15721bbea29c6435e2bb2f0f6a9",
+   "mappo.py": "7215040c52f525bb6cfb8658b06ac317c640e186a4ccf4929b1fb5b224fbb891",
+   "mundo.py": "eacefe7bca9079689e4bdcc1125c806a1b51b646fdf4a9709315ee2062866d11",
+   "nominal.py": "0e5cd8085f558536a578f656aef8630b57a70f845f3643329dd6bee22b41c01e",
+   "orquestador.py": "b4ee27bf229641fe3d51fa41f67e673ccb2c142ec298807847139b5daf4a418a",
+   "params.py": "48480e519bf59f64443c960c31a75eebf022c619e3670a8410b9bd3ca3136693",
+   "percepcion.py": "6579c233b29ed98b8d38f7ec06cde11b49b3d59905218662090291a2fff733ae",
+   "perfil.py": "3e69149f21e0be70b788f385a0b21036878a520b04e5db765aea238647400b32",
+   "planta.py": "8ad3367e995240f2bdbdea9374bbfd16b0536f901d6561e7c06633b95981ba2a",
+   "protocolo.py": "7dd7ec72b12bace70988f6fe3e14b5d5d4aae9ad4abed7f9440c043496573269",
+   "red.py": "3d36482d6eb3ff7c4b2a6d37c93e71cc4ef75ff2da5cd8ea29be0333d9f786ab"
+  },
+  "distintos_del_protocolo": [],
+  "perfil": {
+   "V13B_PERFIL": "v14",
+   "V13B_PISTA": "radial",
+   "V13B_ESTR": "r2",
+   "V13B_CAUTELA": "0.01,0.175,0.35,2.0,0.35,2.0,1.0,0.85",
+   "V13B_ALFA": "0.5,0.5,0.5",
+   "V13B_T_INV": "3",
+   "V13B_T_NH": "1.4",
+   "V13B_TIPO": "orig",
+   "V13B_DIR": "orig"
+  },
+  "paquete": "v14r"
+ },
+ "paquete": "v14r",
+ "mejoras": "desactivadas"
+}

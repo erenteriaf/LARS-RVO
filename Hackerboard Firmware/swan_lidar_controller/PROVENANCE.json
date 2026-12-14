@@ -1,0 +1,12 @@
+{
+  "version": "1.0.2",
+  "source": "Hackerboard Firmware/lidar_arranque",
+  "authors": {"Fable": "secuencia de arranque robusto y driver ROS", "Astra": "supervisión, validación en robot3 y paquete portable"},
+  "verified_robot": "robot3",
+  "driver_sha256": {
+    "lidar_lib.py": "cf92c1788cfc3f3c0eae3315192b69db662077ed560b94afbf829764b7ff0ebc",
+    "lidar_nodo.py": "8c00514f0d47435d4f860a8dc704380ff9b5e9a864d4adb5e5ec907d5e6d8a8a"
+  },
+  "physical_limits": "La causa física no está demostrada. Un encendido corregido y continuidad local120s verificados; no20 encendidos ni validación física en robots2/4.",
+  "excluded": ["credenciales", "reset del controlador USB completo", "corte VBUS", "comandos de ruedas"]
+}

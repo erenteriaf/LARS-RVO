@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Consola de diagnostico bajo systemd.
+set -uo pipefail
+CONTAINER=rosdev
+exec >> /var/log/diff-robot-gui.log 2>&1
+echo "=== $(date -Is) arrancando consola ==="
+docker ps --format '{{.Names}}' | grep -qx "$CONTAINER" || docker start "$CONTAINER"
+exec docker exec "$CONTAINER" bash -lc "
+  source /opt/ros/humble/install/setup.bash
+  [ -f /opt/robot_ws/install/setup.bash ] && source /opt/robot_ws/install/setup.bash
+  [ -f /ws/install/setup.bash ] && source /ws/install/setup.bash
+  exec python3 /ws/robot_gui.py
+"

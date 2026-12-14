@@ -1,0 +1,5 @@
+ORCAL_oraculo {"exito": 0.485, "contacto": 0.0, "contacto_robot": 0, "contacto_estructura": 0, "timeout": 0.515, "inversiones_por_min": 65.46658506100606, "ms_por_tick": 3.8812897932367707, "robots_llegan": 0.5386100386100386}
+AVOCADOL_oraculo {"exito": 0.485, "contacto": 0.0, "contacto_robot": 0, "contacto_estructura": 0, "timeout": 0.515, "inversiones_por_min": 62.72479121069382, "ms_por_tick": 4.214321507030742, "robots_llegan": 0.5424710424710425}
+V14nominal_oraculo {"exito": 0.42, "contacto": 0.015, "contacto_robot": 0, "contacto_estructura": 3, "timeout": 0.565, "inversiones_por_min": 2.4993256232735312, "ms_por_tick": 3.089081323608218, "robots_llegan": 0.48841698841698844}
+BBPSOL_oraculo {"exito": 0.5, "contacto": 0.005, "contacto_robot": 0, "contacto_estructura": 1, "timeout": 0.495, "inversiones_por_min": 69.1288066729195, "ms_por_tick": 32.84383494284711, "robots_llegan": 0.6525096525096525}
+FIN

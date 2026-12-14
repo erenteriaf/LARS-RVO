@@ -1,0 +1,118 @@
+{
+ "corrida": "par_ot_213317",
+ "orden": "adelante",
+ "arena": [
+  4.0,
+  4.0
+ ],
+ "robots": {
+  "robot1": {
+   "n_barridos": 2548,
+   "n_localizados": 2548,
+   "inicio": {
+    "t": 4322.9437,
+    "desempate": "rumbo aproximado",
+    "pose": [
+     -1.4001289921404063,
+     0.10902859077543423,
+     -0.07616859161674672
+    ]
+   },
+   "stats": {
+    "barridos": 2547,
+    "corregidos": 2529,
+    "redetecciones": 254,
+    "saltos": 0,
+    "discrepancias": 0
+   },
+   "T_arena_a_ot_del_otro": [
+    0.04125068038303481,
+    0.08443655752246326,
+    0.008191868743310588
+   ],
+   "sesgo_rumbo_deg": -0.6563345789354482,
+   "L": {
+    "pos_mediana": 0.10744166556006438,
+    "pos_p95": 0.11206887319685666,
+    "pos_max": 0.13871827228408462,
+    "rumbo_mediana_deg": 0.525767534199779,
+    "rumbo_p95_deg": 2.170145576051369
+   },
+   "L_T_propio": {
+    "pos_mediana": 0.035666102744606895,
+    "pos_p95": 0.0738657965753057,
+    "pos_max": 0.09071818690378736,
+    "rumbo_mediana_deg": 0.525767534199779,
+    "rumbo_p95_deg": 2.170145576051369
+   },
+   "L3_salto_max": 0.029038585097200625,
+   "L3_vuelcos": 0,
+   "L4_cobertura": 0.9929356357927787,
+   "D1_frac_detectado": 1.0,
+   "D1_frac_bien": 0.34065934065934067,
+   "D1_pos_mediana": 0.1135311163359595,
+   "D1_rumbo_mediana_deg": 0.637717939918147,
+   "pasa": {
+    "L1": false,
+    "L2": true,
+    "L3": true,
+    "L4": true,
+    "D1": false
+   }
+  },
+  "robot2": {
+   "n_barridos": 2230,
+   "n_localizados": 2230,
+   "inicio": {
+    "t": 4322.8128,
+    "desempate": "rumbo aproximado",
+    "pose": [
+     1.2519798758170964,
+     -0.06117327157549035,
+     -3.044504109728622
+    ]
+   },
+   "stats": {
+    "barridos": 2229,
+    "corregidos": 2095,
+    "redetecciones": 230,
+    "saltos": 0,
+    "discrepancias": 0
+   },
+   "T_arena_a_ot_del_otro": [
+    -0.01753093989415494,
+    0.06558780810433928,
+    -0.005662083457184978
+   ],
+   "sesgo_rumbo_deg": -1.3322441406300058,
+   "L": {
+    "pos_mediana": 0.08578573294202865,
+    "pos_p95": 0.09248625564744366,
+    "pos_max": 0.10000500881843373,
+    "rumbo_mediana_deg": 0.41028805653351347,
+    "rumbo_p95_deg": 1.764830558611181
+   },
+   "L_T_propio": {
+    "pos_mediana": 0.016708255879585427,
+    "pos_p95": 0.058943194525740004,
+    "pos_max": 0.13684346384725984,
+    "rumbo_mediana_deg": 0.41028805653353895,
+    "rumbo_p95_deg": 1.764830558611167
+   },
+   "L3_salto_max": 0.08068315128730896,
+   "L3_vuelcos": 0,
+   "L4_cobertura": 0.9399103139013453,
+   "D1_frac_detectado": 0.9928251121076234,
+   "D1_frac_bien": 0.9730941704035875,
+   "D1_pos_mediana": 0.082196022080291,
+   "D1_rumbo_mediana_deg": 0.34339017304744013,
+   "pasa": {
+    "L1": false,
+    "L2": true,
+    "L3": true,
+    "L4": true,
+    "D1": true
+   }
+  }
+ }
+}

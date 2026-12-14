@@ -1,0 +1,695 @@
+{
+ "por_brazo": {
+  "BBPSO_R|M15": {
+   "giro_C5": 1
+  },
+  "B1|M0": {
+   "estructura": 13,
+   "acercamiento": 2,
+   "giro_planificador": 3
+  },
+  "ORCA|M0": {
+   "acercamiento": 2
+  },
+  "AVOCADO|M0": {
+   "acercamiento": 2
+  },
+  "BBPSO|M0": {
+   "giro_planificador": 15,
+   "acercamiento": 3
+  }
+ },
+ "episodios": [
+  {
+   "brazo": "BBPSO_R|M15",
+   "semilla": 147000014,
+   "tipo": "heterogeneo",
+   "contacto": "robot",
+   "t": 80.3,
+   "mecanismo": "giro_C5",
+   "par": [
+    1,
+    2
+   ],
+   "quieto_implicado": true,
+   "pista_movil": [
+    [
+     false
+    ]
+   ]
+  },
+  {
+   "brazo": "B1|M0",
+   "semilla": 147000003,
+   "tipo": "heterogeneo",
+   "contacto": "estructura",
+   "t": 26.8,
+   "mecanismo": "estructura"
+  },
+  {
+   "brazo": "B1|M0",
+   "semilla": 147000004,
+   "tipo": "heterogeneo",
+   "contacto": "robot",
+   "t": 6.4,
+   "mecanismo": "acercamiento",
+   "par": [
+    1,
+    2
+   ],
+   "quieto_implicado": true,
+   "pista_movil": [
+    [
+     false
+    ]
+   ]
+  },
+  {
+   "brazo": "B1|M0",
+   "semilla": 147000010,
+   "tipo": "heterogeneo",
+   "contacto": "estructura",
+   "t": 35.0,
+   "mecanismo": "estructura"
+  },
+  {
+   "brazo": "B1|M0",
+   "semilla": 147000011,
+   "tipo": "heterogeneo",
+   "contacto": "estructura",
+   "t": 8.5,
+   "mecanismo": "estructura"
+  },
+  {
+   "brazo": "B1|M0",
+   "semilla": 147000018,
+   "tipo": "heterogeneo",
+   "contacto": "robot",
+   "t": 14.4,
+   "mecanismo": "giro_planificador",
+   "par": [
+    0,
+    1
+   ],
+   "quieto_implicado": false,
+   "pista_movil": [
+    [
+     false
+    ],
+    [
+     true
+    ]
+   ]
+  },
+  {
+   "brazo": "B1|M0",
+   "semilla": 147000019,
+   "tipo": "heterogeneo",
+   "contacto": "estructura",
+   "t": 11.0,
+   "mecanismo": "estructura"
+  },
+  {
+   "brazo": "B1|M0",
+   "semilla": 147000022,
+   "tipo": "heterogeneo",
+   "contacto": "estructura",
+   "t": 16.4,
+   "mecanismo": "estructura"
+  },
+  {
+   "brazo": "B1|M0",
+   "semilla": 147100008,
+   "tipo": "extremos",
+   "contacto": "estructura",
+   "t": 38.2,
+   "mecanismo": "estructura"
+  },
+  {
+   "brazo": "B1|M0",
+   "semilla": 147100009,
+   "tipo": "extremos",
+   "contacto": "estructura",
+   "t": 22.6,
+   "mecanismo": "estructura"
+  },
+  {
+   "brazo": "B1|M0",
+   "semilla": 147100018,
+   "tipo": "extremos",
+   "contacto": "estructura",
+   "t": 23.9,
+   "mecanismo": "estructura"
+  },
+  {
+   "brazo": "B1|M0",
+   "semilla": 147100022,
+   "tipo": "extremos",
+   "contacto": "estructura",
+   "t": 46.3,
+   "mecanismo": "estructura"
+  },
+  {
+   "brazo": "B1|M0",
+   "semilla": 147200001,
+   "tipo": "iguales",
+   "contacto": "estructura",
+   "t": 26.5,
+   "mecanismo": "estructura"
+  },
+  {
+   "brazo": "B1|M0",
+   "semilla": 147200008,
+   "tipo": "iguales",
+   "contacto": "estructura",
+   "t": 16.2,
+   "mecanismo": "estructura"
+  },
+  {
+   "brazo": "B1|M0",
+   "semilla": 147200009,
+   "tipo": "iguales",
+   "contacto": "robot",
+   "t": 19.2,
+   "mecanismo": "acercamiento",
+   "par": [
+    0,
+    1
+   ],
+   "quieto_implicado": false,
+   "pista_movil": [
+    [
+     false
+    ],
+    [
+     false
+    ]
+   ]
+  },
+  {
+   "brazo": "B1|M0",
+   "semilla": 147200010,
+   "tipo": "iguales",
+   "contacto": "robot",
+   "t": 20.1,
+   "mecanismo": "giro_planificador",
+   "par": [
+    0,
+    1
+   ],
+   "quieto_implicado": false,
+   "pista_movil": [
+    [
+     false
+    ],
+    [
+     false
+    ]
+   ]
+  },
+  {
+   "brazo": "B1|M0",
+   "semilla": 147300003,
+   "tipo": "extremos",
+   "contacto": "robot",
+   "t": 10.5,
+   "mecanismo": "giro_planificador",
+   "par": [
+    0,
+    3
+   ],
+   "quieto_implicado": false,
+   "pista_movil": [
+    [
+     false
+    ],
+    [
+     false
+    ]
+   ]
+  },
+  {
+   "brazo": "B1|M0",
+   "semilla": 147300004,
+   "tipo": "extremos",
+   "contacto": "estructura",
+   "t": 36.4,
+   "mecanismo": "estructura"
+  },
+  {
+   "brazo": "B1|M0",
+   "semilla": 147300007,
+   "tipo": "extremos",
+   "contacto": "estructura",
+   "t": 27.7,
+   "mecanismo": "estructura"
+  },
+  {
+   "brazo": "ORCA|M0",
+   "semilla": 147000021,
+   "tipo": "heterogeneo",
+   "contacto": "robot",
+   "t": 19.5,
+   "mecanismo": "acercamiento",
+   "par": [
+    0,
+    2
+   ],
+   "quieto_implicado": true,
+   "pista_movil": [
+    [
+     false
+    ]
+   ]
+  },
+  {
+   "brazo": "ORCA|M0",
+   "semilla": 147300001,
+   "tipo": "extremos",
+   "contacto": "robot",
+   "t": 80.6,
+   "mecanismo": "acercamiento",
+   "par": [
+    3,
+    4
+   ],
+   "quieto_implicado": true,
+   "pista_movil": [
+    [
+     false
+    ]
+   ]
+  },
+  {
+   "brazo": "AVOCADO|M0",
+   "semilla": 147000021,
+   "tipo": "heterogeneo",
+   "contacto": "robot",
+   "t": 19.5,
+   "mecanismo": "acercamiento",
+   "par": [
+    0,
+    2
+   ],
+   "quieto_implicado": true,
+   "pista_movil": [
+    [
+     false
+    ]
+   ]
+  },
+  {
+   "brazo": "AVOCADO|M0",
+   "semilla": 147300001,
+   "tipo": "extremos",
+   "contacto": "robot",
+   "t": 50.7,
+   "mecanismo": "acercamiento",
+   "par": [
+    2,
+    4
+   ],
+   "quieto_implicado": true,
+   "pista_movil": [
+    [
+     false
+    ]
+   ]
+  },
+  {
+   "brazo": "BBPSO|M0",
+   "semilla": 147000007,
+   "tipo": "heterogeneo",
+   "contacto": "robot",
+   "t": 14.9,
+   "mecanismo": "giro_planificador",
+   "par": [
+    0,
+    2
+   ],
+   "quieto_implicado": false,
+   "pista_movil": [
+    [
+     false
+    ],
+    [
+     false
+    ]
+   ]
+  },
+  {
+   "brazo": "BBPSO|M0",
+   "semilla": 147000011,
+   "tipo": "heterogeneo",
+   "contacto": "robot",
+   "t": 25.7,
+   "mecanismo": "giro_planificador",
+   "par": [
+    2,
+    3
+   ],
+   "quieto_implicado": false,
+   "pista_movil": [
+    [
+     false
+    ],
+    [
+     false
+    ]
+   ]
+  },
+  {
+   "brazo": "BBPSO|M0",
+   "semilla": 147000016,
+   "tipo": "heterogeneo",
+   "contacto": "robot",
+   "t": 16.5,
+   "mecanismo": "giro_planificador",
+   "par": [
+    0,
+    2
+   ],
+   "quieto_implicado": false,
+   "pista_movil": [
+    [
+     false
+    ],
+    [
+     false
+    ]
+   ]
+  },
+  {
+   "brazo": "BBPSO|M0",
+   "semilla": 147000018,
+   "tipo": "heterogeneo",
+   "contacto": "robot",
+   "t": 31.6,
+   "mecanismo": "giro_planificador",
+   "par": [
+    0,
+    2
+   ],
+   "quieto_implicado": false,
+   "pista_movil": [
+    [
+     false
+    ],
+    [
+     false
+    ]
+   ]
+  },
+  {
+   "brazo": "BBPSO|M0",
+   "semilla": 147000019,
+   "tipo": "heterogeneo",
+   "contacto": "robot",
+   "t": 65.3,
+   "mecanismo": "acercamiento",
+   "par": [
+    1,
+    4
+   ],
+   "quieto_implicado": true,
+   "pista_movil": [
+    [
+     false
+    ]
+   ]
+  },
+  {
+   "brazo": "BBPSO|M0",
+   "semilla": 147100003,
+   "tipo": "extremos",
+   "contacto": "robot",
+   "t": 13.6,
+   "mecanismo": "giro_planificador",
+   "par": [
+    1,
+    2
+   ],
+   "quieto_implicado": false,
+   "pista_movil": [
+    [
+     false
+    ],
+    [
+     false
+    ]
+   ]
+  },
+  {
+   "brazo": "BBPSO|M0",
+   "semilla": 147100008,
+   "tipo": "extremos",
+   "contacto": "robot",
+   "t": 40.6,
+   "mecanismo": "giro_planificador",
+   "par": [
+    0,
+    1
+   ],
+   "quieto_implicado": false,
+   "pista_movil": [
+    [
+     false
+    ],
+    [
+     false
+    ]
+   ]
+  },
+  {
+   "brazo": "BBPSO|M0",
+   "semilla": 147100010,
+   "tipo": "extremos",
+   "contacto": "robot",
+   "t": 41.2,
+   "mecanismo": "acercamiento",
+   "par": [
+    1,
+    2
+   ],
+   "quieto_implicado": false,
+   "pista_movil": [
+    [
+     false
+    ],
+    [
+     false
+    ]
+   ]
+  },
+  {
+   "brazo": "BBPSO|M0",
+   "semilla": 147200006,
+   "tipo": "iguales",
+   "contacto": "robot",
+   "t": 16.3,
+   "mecanismo": "giro_planificador",
+   "par": [
+    1,
+    2
+   ],
+   "quieto_implicado": false,
+   "pista_movil": [
+    [
+     false
+    ],
+    [
+     false
+    ]
+   ]
+  },
+  {
+   "brazo": "BBPSO|M0",
+   "semilla": 147200009,
+   "tipo": "iguales",
+   "contacto": "robot",
+   "t": 9.6,
+   "mecanismo": "giro_planificador",
+   "par": [
+    1,
+    2
+   ],
+   "quieto_implicado": false,
+   "pista_movil": [
+    [
+     false
+    ],
+    [
+     false
+    ]
+   ]
+  },
+  {
+   "brazo": "BBPSO|M0",
+   "semilla": 147200010,
+   "tipo": "iguales",
+   "contacto": "robot",
+   "t": 5.9,
+   "mecanismo": "giro_planificador",
+   "par": [
+    1,
+    2
+   ],
+   "quieto_implicado": false,
+   "pista_movil": [
+    [
+     true
+    ],
+    [
+     false
+    ]
+   ]
+  },
+  {
+   "brazo": "BBPSO|M0",
+   "semilla": 147200011,
+   "tipo": "iguales",
+   "contacto": "robot",
+   "t": 16.8,
+   "mecanismo": "giro_planificador",
+   "par": [
+    0,
+    2
+   ],
+   "quieto_implicado": false,
+   "pista_movil": [
+    [
+     false
+    ],
+    [
+     false
+    ]
+   ]
+  },
+  {
+   "brazo": "BBPSO|M0",
+   "semilla": 147300000,
+   "tipo": "extremos",
+   "contacto": "robot",
+   "t": 18.2,
+   "mecanismo": "giro_planificador",
+   "par": [
+    0,
+    2
+   ],
+   "quieto_implicado": false,
+   "pista_movil": [
+    [
+     false
+    ],
+    [
+     false
+    ]
+   ]
+  },
+  {
+   "brazo": "BBPSO|M0",
+   "semilla": 147300004,
+   "tipo": "extremos",
+   "contacto": "robot",
+   "t": 34.5,
+   "mecanismo": "giro_planificador",
+   "par": [
+    2,
+    3
+   ],
+   "quieto_implicado": false,
+   "pista_movil": [
+    [
+     false
+    ],
+    [
+     false
+    ]
+   ]
+  },
+  {
+   "brazo": "BBPSO|M0",
+   "semilla": 147300005,
+   "tipo": "extremos",
+   "contacto": "robot",
+   "t": 39.0,
+   "mecanismo": "giro_planificador",
+   "par": [
+    1,
+    3
+   ],
+   "quieto_implicado": false,
+   "pista_movil": [
+    [
+     false
+    ],
+    [
+     false
+    ]
+   ]
+  },
+  {
+   "brazo": "BBPSO|M0",
+   "semilla": 147300009,
+   "tipo": "extremos",
+   "contacto": "robot",
+   "t": 49.4,
+   "mecanismo": "acercamiento",
+   "par": [
+    0,
+    3
+   ],
+   "quieto_implicado": false,
+   "pista_movil": [
+    [
+     false
+    ],
+    [
+     false
+    ]
+   ]
+  },
+  {
+   "brazo": "BBPSO|M0",
+   "semilla": 147300010,
+   "tipo": "extremos",
+   "contacto": "robot",
+   "t": 28.1,
+   "mecanismo": "giro_planificador",
+   "par": [
+    1,
+    3
+   ],
+   "quieto_implicado": false,
+   "pista_movil": [
+    [
+     false
+    ],
+    [
+     false
+    ]
+   ]
+  },
+  {
+   "brazo": "BBPSO|M0",
+   "semilla": 147300014,
+   "tipo": "extremos",
+   "contacto": "robot",
+   "t": 12.8,
+   "mecanismo": "giro_planificador",
+   "par": [
+    0,
+    1
+   ],
+   "quieto_implicado": false,
+   "pista_movil": [
+    [
+     false
+    ],
+    [
+     false
+    ]
+   ]
+  }
+ ]
+}

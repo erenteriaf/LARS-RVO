@@ -1,0 +1,18 @@
+V15a|MN        n=2000 errores=0 exito_real=0.747 contacto=0.0005  338 s
+B1|MN          n=2000 errores=0 exito_real=0.751 contacto=0.0000  213 s
+B1s|MN         n=2000 errores=0 exito_real=0.757 contacto=0.0005  193 s
+ORCA|MN        n=2000 errores=0 exito_real=0.368 contacto=0.0000  456 s
+AVOCADO|MN     n=2000 errores=0 exito_real=0.367 contacto=0.0000  460 s
+BBPSO|MN       n=2000 errores=0 exito_real=0.537 contacto=0.0000  1976 s
+ORCA_P|MN      n=2000 errores=0 exito_real=0.219 contacto=0.0030  470 s
+AVOCADO_P|MN   n=2000 errores=0 exito_real=0.226 contacto=0.0030  476 s
+BBPSO_P|MN     n=2000 errores=0 exito_real=0.242 contacto=0.0130  2498 s
+ORCA_PH|MN     n=2000 errores=0 exito_real=0.272 contacto=0.0000  452 s
+AVOCADO_PH|MN  n=2000 errores=0 exito_real=0.269 contacto=0.0000  466 s
+ORCA_A|MN      n=2000 errores=0 exito_real=0.688 contacto=0.0000  319 s
+AVOCADO_A|MN   n=2000 errores=0 exito_real=0.671 contacto=0.0000  356 s
+BBPSO_A|MN     n=2000 errores=0 exito_real=0.695 contacto=0.0005  1677 s
+ORCA_Ae|MN     n=2000 errores=0 exito_real=0.655 contacto=0.0000  330 s
+AVOCADO_Ae|MN  n=2000 errores=0 exito_real=0.623 contacto=0.0000  385 s
+BBPSO_Ae|MN    n=2000 errores=0 exito_real=0.545 contacto=0.0005  2280 s
+guardado /home/erenteria/Documents/Tec de Monterrey/MultiRoboticSystems/theory_sim/despliegue_marco/resultados/sim_149_b12.json

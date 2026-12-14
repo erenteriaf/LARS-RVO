@@ -1,0 +1,150 @@
+ORCA      0  Q=0.3667  exito_real=0.367  contacto=0.0000  err=0  {"T": 0.35, "eps_max": 0.1, "tau": 2.5, "tau_obst": 2.5, "r": 0.2301}
+AVOCADO   0  Q=0.3583  exito_real=0.392  contacto=0.0083  err=0  {"T": 0.35, "eps_max": 0.1, "tau": 2.5, "tau_obst": 2.5, "a": 0.3, "kappa": 14.15, "eps_e": 3.22, "delta_A": 0.57, "r": 0.2301}
+BBPSO     0  Q=-1.5417  exito_real=0.492  contacto=0.2083  err=0  {"T_nh": 0.35, "eps_max": 0.1, "d_safe": 2.1, "alfa": 2.0, "beta": 3.0, "T_h": 1.5, "r": 0.2301}
+  ronda 144 s
+ORCA      1  Q=-0.7167  exito_real=0.733  contacto=0.1500  err=0  {"T": 1.4, "eps_max": 0.05, "tau": 2.5, "tau_obst": 2.5, "r": 0.18}
+AVOCADO   1  Q=-0.8250  exito_real=0.708  contacto=0.1583  err=0  {"T": 1.4, "eps_max": 0.05, "tau": 2.5, "tau_obst": 2.5, "a": 0.3, "kappa": 14.15, "eps_e": 3.22, "delta_A": 0.57, "r": 0.18}
+BBPSO     1  Q=-9.1500  exito_real=0.050  contacto=0.9250  err=0  {"T_nh": 1.4, "eps_max": 0.05, "d_safe": 2.1, "alfa": 2.0, "beta": 3.0, "T_h": 1.5, "r": 0.18}
+  ronda 65 s
+ORCA      2  Q=0.7167  exito_real=0.717  contacto=0.0000  err=0  {"T": 1.1345, "eps_max": 0.0961, "tau": 3.3775, "tau_obst": 3.3775, "r": 0.2301}
+AVOCADO   2  Q=0.7083  exito_real=0.708  contacto=0.0000  err=0  {"T": 1.0419, "eps_max": 0.1146, "tau": 1.6955, "tau_obst": 1.6955, "a": 1.4341, "kappa": 10.9757, "eps_e": 1.5589, "delta_A": 0.3127, "r": 0.2301}
+BBPSO     2  Q=-1.6250  exito_real=0.492  contacto=0.2167  err=0  {"T_nh": 0.3747, "eps_max": 0.1181, "d_safe": 1.6107, "alfa": 1.0, "beta": 5.0, "T_h": 2.5, "r": 0.2301}
+  ronda 154 s
+ORCA      3  Q=0.4333  exito_real=0.717  contacto=0.0333  err=0  {"T": 0.4549, "eps_max": 0.0636, "r": 0.213, "tau": 4.7102, "tau_obst": 1.0033}
+AVOCADO   3  Q=-0.8417  exito_real=0.692  contacto=0.1583  err=0  {"T": 1.0941, "eps_max": 0.0357, "r": 0.19, "tau": 3.5064, "tau_obst": 1.4534, "a": 1.7423, "kappa": 15.0056, "eps_e": 2.6818, "delta_A": 0.7658}
+BBPSO     3  Q=-4.9667  exito_real=0.150  contacto=0.5167  err=0  {"T_nh": 1.8322, "eps_max": 0.0604, "r": 0.2239, "d_safe": 0.8965, "alfa": 1.2115, "beta": 7.027, "T_h": 2.9493}
+  ronda 141 s
+ORCA      4  Q=-0.2250  exito_real=0.725  contacto=0.1000  err=0  {"T": 1.7737, "eps_max": 0.087, "r": 0.1779, "tau": 2.3622, "tau_obst": 4.2364}
+AVOCADO   4  Q=0.5500  exito_real=0.750  contacto=0.0250  err=0  {"T": 0.5639, "eps_max": 0.0696, "r": 0.2213, "tau": 2.0697, "tau_obst": 1.6536, "a": 2.0397, "kappa": 19.4797, "eps_e": 4.8733, "delta_A": 0.6922}
+BBPSO     4  Q=-9.1750  exito_real=0.025  contacto=0.9250  err=0  {"T_nh": 1.5508, "eps_max": 0.0759, "r": 0.1501, "d_safe": 1.6836, "alfa": 1.7356, "beta": 4.2907, "T_h": 2.4373}
+  ronda 86 s
+ORCA      5  Q=0.2250  exito_real=0.758  contacto=0.0583  err=0  {"T": 0.7823, "eps_max": 0.0404, "r": 0.2285, "tau": 1.9315, "tau_obst": 5.8351}
+AVOCADO   5  Q=0.4500  exito_real=0.733  contacto=0.0333  err=0  {"T": 0.8977, "eps_max": 0.0592, "r": 0.2078, "tau": 4.5993, "tau_obst": 5.4319, "a": 0.9967, "kappa": 10.5592, "eps_e": 1.4466, "delta_A": 0.1433}
+BBPSO     5  Q=-0.1833  exito_real=0.683  contacto=0.0917  err=0  {"T_nh": 0.4134, "eps_max": 0.1021, "r": 0.1698, "d_safe": 1.3956, "alfa": 1.9565, "beta": 8.9864, "T_h": 1.9627}
+  ronda 137 s
+ORCA      6  Q=-0.5083  exito_real=0.692  contacto=0.1250  err=0  {"T": 1.4829, "eps_max": 0.1175, "r": 0.1611, "tau": 5.3692, "tau_obst": 3.1845}
+AVOCADO   6  Q=-1.0333  exito_real=0.667  contacto=0.1750  err=0  {"T": 1.6703, "eps_max": 0.1159, "r": 0.1585, "tau": 1.1344, "tau_obst": 3.6898, "a": 0.732, "kappa": 2.1313, "eps_e": 5.5311, "delta_A": 0.4033}
+BBPSO     6  Q=0.5750  exito_real=0.775  contacto=0.0250  err=0  {"T_nh": 0.8762, "eps_max": 0.0979, "r": 0.185, "d_safe": 0.626, "alfa": 2.4976, "beta": 5.914, "T_h": 2.3996}
+  ronda 129 s
+ORCA      7  Q=0.5917  exito_real=0.792  contacto=0.0250  err=0  {"T": 1.0839, "eps_max": 0.0724, "r": 0.1893, "tau": 3.3372, "tau_obst": 2.3546}
+AVOCADO   7  Q=-0.3000  exito_real=0.733  contacto=0.1083  err=0  {"T": 1.6195, "eps_max": 0.0913, "r": 0.178, "tau": 5.204, "tau_obst": 4.1406, "a": 2.5907, "kappa": 5.3952, "eps_e": 3.5079, "delta_A": 0.5202}
+BBPSO     7  Q=-6.6417  exito_real=0.142  contacto=0.6833  err=0  {"T_nh": 1.0438, "eps_max": 0.0326, "r": 0.1991, "d_safe": 1.9768, "alfa": 2.8525, "beta": 4.0265, "T_h": 1.5347}
+  ronda 112 s
+ORCA      8  Q=0.6083  exito_real=0.725  contacto=0.0167  err=0  {"T": 1.0227, "eps_max": 0.0908, "r": 0.213, "tau": 3.113, "tau_obst": 2.7821}
+AVOCADO   8  Q=0.4917  exito_real=0.608  contacto=0.0167  err=0  {"T": 0.6145, "eps_max": 0.1072, "r": 0.2205, "tau": 3.1105, "tau_obst": 1.2512, "a": 1.6605, "kappa": 14.5122, "eps_e": 2.036, "delta_A": 0.3091}
+BBPSO     8  Q=-0.0583  exito_real=0.642  contacto=0.0750  err=0  {"T_nh": 1.0793, "eps_max": 0.1065, "r": 0.1755, "d_safe": 0.9556, "alfa": 2.2233, "beta": 6.4287, "T_h": 2.4002}
+  ronda 158 s
+ORCA      9  Q=0.6667  exito_real=0.700  contacto=0.0083  err=0  {"T": 1.1671, "eps_max": 0.0906, "r": 0.2233, "tau": 3.8761, "tau_obst": 2.7705}
+AVOCADO   9  Q=0.5250  exito_real=0.725  contacto=0.0250  err=0  {"T": 0.9381, "eps_max": 0.1028, "r": 0.2143, "tau": 3.0841, "tau_obst": 0.9598, "a": 1.1141, "kappa": 12.0877, "eps_e": 2.9248, "delta_A": 0.3625}
+BBPSO     9  Q=0.0417  exito_real=0.742  contacto=0.0750  err=0  {"T_nh": 0.9179, "eps_max": 0.1145, "r": 0.171, "d_safe": 0.7336, "alfa": 2.5992, "beta": 6.8369, "T_h": 2.2994}
+  ronda 136 s
+ORCA     10  Q=0.7000  exito_real=0.733  contacto=0.0083  err=0  {"T": 0.9089, "eps_max": 0.0959, "r": 0.2284, "tau": 4.0421, "tau_obst": 3.6238}
+AVOCADO  10  Q=0.3333  exito_real=0.700  contacto=0.0417  err=0  {"T": 0.8782, "eps_max": 0.0939, "r": 0.2142, "tau": 1.8933, "tau_obst": 2.2473, "a": 1.1285, "kappa": 11.1578, "eps_e": 2.4917, "delta_A": 0.3377}
+BBPSO    10  Q=0.3917  exito_real=0.758  contacto=0.0417  err=0  {"T_nh": 1.016, "eps_max": 0.1058, "r": 0.1928, "d_safe": 0.5589, "alfa": 2.4479, "beta": 5.1299, "T_h": 2.3882}
+  ronda 138 s
+ORCA     11  Q=0.6667  exito_real=0.700  contacto=0.0083  err=0  {"T": 0.8694, "eps_max": 0.0848, "r": 0.2289, "tau": 3.4472, "tau_obst": 3.3731}
+AVOCADO  11  Q=0.2667  exito_real=0.717  contacto=0.0500  err=0  {"T": 1.3191, "eps_max": 0.1144, "r": 0.2202, "tau": 2.1317, "tau_obst": 2.9558, "a": 1.6159, "kappa": 9.794, "eps_e": 1.5204, "delta_A": 0.2437}
+BBPSO    11  Q=0.0917  exito_real=0.708  contacto=0.0667  err=0  {"T_nh": 0.8568, "eps_max": 0.0885, "r": 0.2002, "d_safe": 0.6411, "alfa": 2.5636, "beta": 5.9943, "T_h": 2.429}
+  ronda 151 s
+ORCA     12  Q=0.6917  exito_real=0.725  contacto=0.0083  err=0  {"T": 1.1447, "eps_max": 0.0844, "r": 0.2239, "tau": 3.7749, "tau_obst": 4.6383}
+AVOCADO  12  Q=0.4083  exito_real=0.525  contacto=0.0167  err=0  {"T": 0.5888, "eps_max": 0.1087, "r": 0.2243, "tau": 1.4347, "tau_obst": 1.3194, "a": 1.418, "kappa": 15.9964, "eps_e": 0.9864, "delta_A": 0.3742}
+BBPSO    12  Q=0.0500  exito_real=0.667  contacto=0.0667  err=0  {"T_nh": 1.1658, "eps_max": 0.1091, "r": 0.1871, "d_safe": 0.6024, "alfa": 2.7188, "beta": 5.412, "T_h": 2.3805}
+  ronda 143 s
+ORCA     13  Q=0.5750  exito_real=0.692  contacto=0.0167  err=0  {"T": 1.1097, "eps_max": 0.0937, "r": 0.2178, "tau": 3.5576, "tau_obst": 3.8759}
+AVOCADO  13  Q=0.7083  exito_real=0.708  contacto=0.0000  err=0  {"T": 1.2783, "eps_max": 0.1197, "r": 0.2164, "tau": 2.2296, "tau_obst": 1.7616, "a": 0.7984, "kappa": 14.8091, "eps_e": 1.8831, "delta_A": 0.3938}
+BBPSO    13  Q=0.1917  exito_real=0.725  contacto=0.0583  err=0  {"T_nh": 0.7232, "eps_max": 0.0885, "r": 0.1811, "d_safe": 0.5994, "alfa": 2.3932, "beta": 5.6455, "T_h": 2.5442}
+  ronda 134 s
+ORCA     14  Q=0.1167  exito_real=0.733  contacto=0.0667  err=0  {"T": 1.3694, "eps_max": 0.0877, "r": 0.2287, "tau": 4.9189, "tau_obst": 4.9664}
+AVOCADO  14  Q=0.7417  exito_real=0.775  contacto=0.0083  err=0  {"T": 1.21, "eps_max": 0.1046, "r": 0.2082, "tau": 2.1208, "tau_obst": 1.6522, "a": 1.2355, "kappa": 17.7159, "eps_e": 1.8899, "delta_A": 0.455}
+BBPSO    14  Q=0.3917  exito_real=0.758  contacto=0.0417  err=0  {"T_nh": 0.7483, "eps_max": 0.1159, "r": 0.1804, "d_safe": 0.5863, "alfa": 2.4985, "beta": 5.8787, "T_h": 2.2046}
+  ronda 132 s
+ORCA     15  Q=0.5083  exito_real=0.708  contacto=0.0250  err=0  {"T": 0.9963, "eps_max": 0.0771, "r": 0.2239, "tau": 3.7249, "tau_obst": 4.2973}
+AVOCADO  15  Q=0.4917  exito_real=0.692  contacto=0.0250  err=0  {"T": 0.8514, "eps_max": 0.1147, "r": 0.206, "tau": 1.5509, "tau_obst": 0.9414, "a": 1.2322, "kappa": 16.5861, "eps_e": 3.1018, "delta_A": 0.3419}
+BBPSO    15  Q=0.3750  exito_real=0.742  contacto=0.0417  err=0  {"T_nh": 0.7306, "eps_max": 0.1132, "r": 0.1924, "d_safe": 0.8054, "alfa": 2.3326, "beta": 6.3734, "T_h": 2.2298}
+  ronda 150 s
+ORCA     16  Q=0.5750  exito_real=0.692  contacto=0.0167  err=0  {"T": 1.0699, "eps_max": 0.0936, "r": 0.2297, "tau": 3.6302, "tau_obst": 5.2145}
+AVOCADO  16  Q=0.5167  exito_real=0.717  contacto=0.0250  err=0  {"T": 1.1942, "eps_max": 0.1089, "r": 0.2207, "tau": 2.2662, "tau_obst": 0.8453, "a": 1.5072, "kappa": 16.692, "eps_e": 2.4874, "delta_A": 0.2947}
+BBPSO    16  Q=-0.3333  exito_real=0.700  contacto=0.1083  err=0  {"T_nh": 1.033, "eps_max": 0.1055, "r": 0.1853, "d_safe": 0.5079, "alfa": 2.2163, "beta": 6.5537, "T_h": 2.2119}
+  ronda 145 s
+ORCA     17  Q=0.5583  exito_real=0.675  contacto=0.0167  err=0  {"T": 0.9455, "eps_max": 0.1006, "r": 0.2224, "tau": 3.6638, "tau_obst": 1.5226}
+AVOCADO  17  Q=0.6500  exito_real=0.683  contacto=0.0083  err=0  {"T": 0.9002, "eps_max": 0.1065, "r": 0.2239, "tau": 2.8172, "tau_obst": 2.4709, "a": 1.2119, "kappa": 19.6414, "eps_e": 2.6646, "delta_A": 0.4332}
+BBPSO    17  Q=0.1750  exito_real=0.708  contacto=0.0583  err=0  {"T_nh": 0.6269, "eps_max": 0.1083, "r": 0.1973, "d_safe": 0.8622, "alfa": 2.0429, "beta": 5.3995, "T_h": 2.461}
+  ronda 151 s
+ORCA     18  Q=0.0083  exito_real=0.708  contacto=0.0750  err=0  {"T": 1.3318, "eps_max": 0.0843, "r": 0.2301, "tau": 3.1656, "tau_obst": 4.2387}
+AVOCADO  18  Q=0.1417  exito_real=0.675  contacto=0.0583  err=0  {"T": 1.2971, "eps_max": 0.1174, "r": 0.2278, "tau": 1.7572, "tau_obst": 2.6905, "a": 1.2738, "kappa": 16.9496, "eps_e": 1.3768, "delta_A": 0.3985}
+BBPSO    18  Q=0.2000  exito_real=0.733  contacto=0.0583  err=0  {"T_nh": 0.8116, "eps_max": 0.1133, "r": 0.1824, "d_safe": 0.8138, "alfa": 2.3314, "beta": 4.4016, "T_h": 2.322}
+  ronda 137 s
+ORCA     19  Q=0.6000  exito_real=0.600  contacto=0.0000  err=0  {"T": 0.7484, "eps_max": 0.0971, "r": 0.2285, "tau": 3.5527, "tau_obst": 2.9963}
+AVOCADO  19  Q=0.5333  exito_real=0.733  contacto=0.0250  err=0  {"T": 1.2335, "eps_max": 0.1009, "r": 0.2158, "tau": 2.8254, "tau_obst": 2.2273, "a": 1.5009, "kappa": 15.6638, "eps_e": 1.7263, "delta_A": 0.4503}
+BBPSO    19  Q=-0.1667  exito_real=0.700  contacto=0.0917  err=0  {"T_nh": 0.5106, "eps_max": 0.1172, "r": 0.1839, "d_safe": 0.6653, "alfa": 2.58, "beta": 5.5929, "T_h": 2.304}
+  ronda 140 s
+ORCA     20  Q=0.6083  exito_real=0.725  contacto=0.0167  err=0  {"T": 0.9662, "eps_max": 0.0894, "r": 0.2003, "tau": 3.8577, "tau_obst": 2.0204}
+AVOCADO  20  Q=0.6833  exito_real=0.717  contacto=0.0083  err=0  {"T": 1.1866, "eps_max": 0.1142, "r": 0.2258, "tau": 2.8514, "tau_obst": 1.5236, "a": 1.317, "kappa": 18.6195, "eps_e": 2.3603, "delta_A": 0.3991}
+BBPSO    20  Q=0.1417  exito_real=0.675  contacto=0.0583  err=0  {"T_nh": 0.8469, "eps_max": 0.1045, "r": 0.1834, "d_safe": 0.9491, "alfa": 2.5011, "beta": 5.7432, "T_h": 2.7414}
+  ronda 141 s
+ORCA     21  Q=0.6917  exito_real=0.725  contacto=0.0083  err=0  {"T": 0.9657, "eps_max": 0.086, "r": 0.2137, "tau": 4.0244, "tau_obst": 4.9641}
+AVOCADO  21  Q=0.6000  exito_real=0.717  contacto=0.0167  err=0  {"T": 1.2121, "eps_max": 0.0986, "r": 0.2132, "tau": 2.6092, "tau_obst": 2.6237, "a": 1.2377, "kappa": 18.3244, "eps_e": 3.0074, "delta_A": 0.4888}
+BBPSO    21  Q=-0.0667  exito_real=0.717  contacto=0.0833  err=0  {"T_nh": 0.9531, "eps_max": 0.1147, "r": 0.198, "d_safe": 0.5118, "alfa": 2.554, "beta": 6.4744, "T_h": 2.6262}
+  ronda 138 s
+ORCA     22  Q=0.6500  exito_real=0.650  contacto=0.0000  err=0  {"T": 1.2091, "eps_max": 0.1149, "r": 0.2273, "tau": 3.6428, "tau_obst": 3.0932}
+AVOCADO  22  Q=0.5750  exito_real=0.692  contacto=0.0167  err=0  {"T": 0.6885, "eps_max": 0.0943, "r": 0.2203, "tau": 1.9995, "tau_obst": 1.5055, "a": 0.9141, "kappa": 18.672, "eps_e": 2.3035, "delta_A": 0.5279}
+BBPSO    22  Q=0.0833  exito_real=0.700  contacto=0.0667  err=0  {"T_nh": 0.8908, "eps_max": 0.1093, "r": 0.2065, "d_safe": 1.0922, "alfa": 2.4261, "beta": 6.0998, "T_h": 2.3191}
+  ronda 158 s
+ORCA     23  Q=0.7333  exito_real=0.767  contacto=0.0083  err=0  {"T": 1.0007, "eps_max": 0.0867, "r": 0.2281, "tau": 3.3202, "tau_obst": 2.4782}
+AVOCADO  23  Q=0.4417  exito_real=0.642  contacto=0.0250  err=0  {"T": 0.9091, "eps_max": 0.1121, "r": 0.2277, "tau": 2.8125, "tau_obst": 0.7288, "a": 0.3166, "kappa": 13.455, "eps_e": 1.1223, "delta_A": 0.5276}
+BBPSO    23  Q=0.4500  exito_real=0.733  contacto=0.0333  err=0  {"T_nh": 0.9557, "eps_max": 0.0886, "r": 0.1751, "d_safe": 0.758, "alfa": 2.5063, "beta": 5.0199, "T_h": 2.3679}
+  ronda 146 s
+ORCA     24  Q=0.2500  exito_real=0.700  contacto=0.0500  err=0  {"T": 0.6546, "eps_max": 0.0824, "r": 0.1837, "tau": 3.7287, "tau_obst": 1.8315}
+AVOCADO  24  Q=-0.0167  exito_real=0.767  contacto=0.0833  err=0  {"T": 1.2836, "eps_max": 0.1112, "r": 0.1999, "tau": 2.8458, "tau_obst": 1.8478, "a": 1.0146, "kappa": 18.2795, "eps_e": 2.7058, "delta_A": 0.3553}
+BBPSO    24  Q=-0.4750  exito_real=0.642  contacto=0.1167  err=0  {"T_nh": 0.9489, "eps_max": 0.0936, "r": 0.1851, "d_safe": 1.0039, "alfa": 2.7101, "beta": 5.3762, "T_h": 2.1943}
+  ronda 137 s
+ORCA     25  Q=0.4500  exito_real=0.733  contacto=0.0333  err=0  {"T": 1.0108, "eps_max": 0.0717, "r": 0.2138, "tau": 3.6845, "tau_obst": 2.0332}
+AVOCADO  25  Q=0.6750  exito_real=0.708  contacto=0.0083  err=0  {"T": 1.1638, "eps_max": 0.115, "r": 0.2156, "tau": 3.6107, "tau_obst": 0.6543, "a": 1.389, "kappa": 13.854, "eps_e": 1.347, "delta_A": 0.4734}
+BBPSO    25  Q=-0.0083  exito_real=0.692  contacto=0.0750  err=0  {"T_nh": 1.1445, "eps_max": 0.0833, "r": 0.1836, "d_safe": 0.6576, "alfa": 2.6799, "beta": 4.5807, "T_h": 2.761}
+  ronda 139 s
+ORCA     26  Q=0.6667  exito_real=0.667  contacto=0.0000  err=0  {"T": 0.9489, "eps_max": 0.0981, "r": 0.2283, "tau": 2.6085, "tau_obst": 2.5277}
+AVOCADO  26  Q=0.7167  exito_real=0.750  contacto=0.0083  err=0  {"T": 1.2764, "eps_max": 0.1161, "r": 0.2134, "tau": 2.4001, "tau_obst": 2.0565, "a": 1.1603, "kappa": 15.1397, "eps_e": 3.0246, "delta_A": 0.5198}
+BBPSO    26  Q=0.4083  exito_real=0.775  contacto=0.0417  err=0  {"T_nh": 0.7133, "eps_max": 0.091, "r": 0.1891, "d_safe": 0.7696, "alfa": 2.1497, "beta": 4.4257, "T_h": 2.1395}
+  ronda 136 s
+ORCA     27  Q=-0.1583  exito_real=0.625  contacto=0.0833  err=0  {"T": 1.4878, "eps_max": 0.1147, "r": 0.2267, "tau": 3.5855, "tau_obst": 1.2989}
+AVOCADO  27  Q=-0.0833  exito_real=0.700  contacto=0.0833  err=0  {"T": 1.5452, "eps_max": 0.1108, "r": 0.2118, "tau": 2.3573, "tau_obst": 0.5198, "a": 0.7595, "kappa": 11.6194, "eps_e": 3.1837, "delta_A": 0.4714}
+BBPSO    27  Q=-0.7250  exito_real=0.642  contacto=0.1417  err=0  {"T_nh": 0.9875, "eps_max": 0.094, "r": 0.163, "d_safe": 0.5526, "alfa": 2.2173, "beta": 5.4938, "T_h": 2.4727}
+  ronda 134 s
+ORCA     28  Q=0.6917  exito_real=0.725  contacto=0.0083  err=0  {"T": 1.0481, "eps_max": 0.1009, "r": 0.2292, "tau": 3.6985, "tau_obst": 2.4811}
+AVOCADO  28  Q=0.5500  exito_real=0.667  contacto=0.0167  err=0  {"T": 0.9824, "eps_max": 0.1198, "r": 0.2157, "tau": 2.4359, "tau_obst": 1.7395, "a": 1.7904, "kappa": 18.9387, "eps_e": 3.1123, "delta_A": 0.5504}
+BBPSO    28  Q=0.0750  exito_real=0.775  contacto=0.0750  err=0  {"T_nh": 0.8528, "eps_max": 0.0864, "r": 0.1777, "d_safe": 0.5236, "alfa": 2.1903, "beta": 3.591, "T_h": 2.3283}
+  ronda 130 s
+ORCA     29  Q=0.4917  exito_real=0.608  contacto=0.0167  err=0  {"T": 0.943, "eps_max": 0.1196, "r": 0.2255, "tau": 3.002, "tau_obst": 4.0545}
+AVOCADO  29  Q=0.5417  exito_real=0.658  contacto=0.0167  err=0  {"T": 0.8498, "eps_max": 0.1011, "r": 0.2224, "tau": 3.2231, "tau_obst": 1.7782, "a": 1.0614, "kappa": 18.6884, "eps_e": 1.1388, "delta_A": 0.5021}
+BBPSO    29  Q=0.3750  exito_real=0.658  contacto=0.0333  err=0  {"T_nh": 0.6815, "eps_max": 0.1024, "r": 0.1974, "d_safe": 0.9358, "alfa": 2.0106, "beta": 5.3768, "T_h": 2.0396}
+  ronda 153 s
+ORCA     30  Q=0.2917  exito_real=0.492  contacto=0.0250  err=0  {"T": 0.4527, "eps_max": 0.0983, "r": 0.2185, "tau": 4.3349, "tau_obst": 5.9505}
+AVOCADO  30  Q=0.6250  exito_real=0.742  contacto=0.0167  err=0  {"T": 0.9127, "eps_max": 0.0985, "r": 0.2055, "tau": 1.9698, "tau_obst": 1.0164, "a": 1.5652, "kappa": 18.6315, "eps_e": 2.3493, "delta_A": 0.6023}
+BBPSO    30  Q=0.4833  exito_real=0.767  contacto=0.0333  err=0  {"T_nh": 0.9089, "eps_max": 0.0842, "r": 0.1816, "d_safe": 0.5345, "alfa": 2.329, "beta": 4.901, "T_h": 2.1292}
+  ronda 144 s
+ORCA     31  Q=0.6083  exito_real=0.642  contacto=0.0083  err=0  {"T": 1.0049, "eps_max": 0.1141, "r": 0.2258, "tau": 5.1085, "tau_obst": 3.536}
+AVOCADO  31  Q=0.5667  exito_real=0.683  contacto=0.0167  err=0  {"T": 0.9709, "eps_max": 0.1108, "r": 0.215, "tau": 1.7519, "tau_obst": 1.9021, "a": 1.646, "kappa": 17.6436, "eps_e": 1.3865, "delta_A": 0.5641}
+BBPSO    31  Q=0.2583  exito_real=0.792  contacto=0.0583  err=0  {"T_nh": 0.8076, "eps_max": 0.0832, "r": 0.1744, "d_safe": 0.5445, "alfa": 2.5233, "beta": 4.5112, "T_h": 1.9219}
+  ronda 130 s
+ORCA     32  Q=0.6667  exito_real=0.700  contacto=0.0083  err=0  {"T": 0.9018, "eps_max": 0.0887, "r": 0.2291, "tau": 5.3657, "tau_obst": 2.1411}
+AVOCADO  32  Q=0.5583  exito_real=0.758  contacto=0.0250  err=0  {"T": 1.1512, "eps_max": 0.0968, "r": 0.2187, "tau": 1.4418, "tau_obst": 0.6945, "a": 1.1437, "kappa": 18.0849, "eps_e": 2.6914, "delta_A": 0.6399}
+BBPSO    32  Q=0.2750  exito_real=0.808  contacto=0.0583  err=0  {"T_nh": 0.5772, "eps_max": 0.1001, "r": 0.1887, "d_safe": 0.6719, "alfa": 2.4088, "beta": 5.3513, "T_h": 1.8292}
+  ronda 131 s
+ORCA     33  Q=0.7167  exito_real=0.717  contacto=0.0000  err=0  {"T": 0.8046, "eps_max": 0.0974, "r": 0.2144, "tau": 5.5517, "tau_obst": 1.7461}
+AVOCADO  33  Q=0.6250  exito_real=0.625  contacto=0.0000  err=0  {"T": 0.7634, "eps_max": 0.1104, "r": 0.2287, "tau": 1.6676, "tau_obst": 0.8345, "a": 1.5913, "kappa": 13.5236, "eps_e": 1.9017, "delta_A": 0.6397}
+BBPSO    33  Q=-0.1583  exito_real=0.708  contacto=0.0917  err=0  {"T_nh": 0.9337, "eps_max": 0.1128, "r": 0.1909, "d_safe": 0.6871, "alfa": 1.959, "beta": 4.4848, "T_h": 1.9079}
+  ronda 145 s
+ORCA     34  Q=0.6667  exito_real=0.667  contacto=0.0000  err=0  {"T": 0.982, "eps_max": 0.1063, "r": 0.221, "tau": 5.9305, "tau_obst": 2.1515}
+AVOCADO  34  Q=0.6417  exito_real=0.758  contacto=0.0167  err=0  {"T": 1.1244, "eps_max": 0.1146, "r": 0.2163, "tau": 1.2987, "tau_obst": 1.5055, "a": 0.6872, "kappa": 14.7634, "eps_e": 0.7498, "delta_A": 0.6551}
+BBPSO    34  Q=0.2167  exito_real=0.750  contacto=0.0583  err=0  {"T_nh": 0.8108, "eps_max": 0.0994, "r": 0.1862, "d_safe": 0.5857, "alfa": 2.4784, "beta": 4.4273, "T_h": 2.3727}
+  ronda 137 s
+ORCA     35  Q=0.6500  exito_real=0.683  contacto=0.0083  err=0  {"T": 0.9071, "eps_max": 0.0989, "r": 0.2177, "tau": 4.7019, "tau_obst": 2.8714}
+AVOCADO  35  Q=0.5750  exito_real=0.775  contacto=0.0250  err=0  {"T": 1.1826, "eps_max": 0.1088, "r": 0.1969, "tau": 1.2496, "tau_obst": 1.3718, "a": 1.2844, "kappa": 17.3844, "eps_e": 0.6866, "delta_A": 0.7134}
+BBPSO    35  Q=0.5500  exito_real=0.833  contacto=0.0333  err=0  {"T_nh": 0.5296, "eps_max": 0.0936, "r": 0.1881, "d_safe": 0.5036, "alfa": 2.4274, "beta": 5.4303, "T_h": 2.2196}
+  ronda 134 s
+MEJOR ORCA {"T": 1.0006871746770227, "eps_max": 0.0866784884434767, "r": 0.22811587075951645, "tau": 3.320207174119261, "tau_obst": 2.4781985268512954} Q=0.7333 exito_real=0.767 contacto=0.0083
+MEJOR AVOCADO {"T": 1.2100333040638742, "eps_max": 0.10458651396251001, "r": 0.20824466504076244, "tau": 2.1207691888769578, "tau_obst": 1.6522425887664716, "a": 1.2354552294711265, "kappa": 17.71590331917775, "eps_e": 1.889949526342749, "delta_A": 0.45500392630897546} Q=0.7417 exito_real=0.775 contacto=0.0083
+MEJOR BBPSO {"T_nh": 0.8762331912050719, "eps_max": 0.09788744557446014, "r": 0.18504520338473887, "d_safe": 0.6260077473515736, "alfa": 2.4975622124461534, "beta": 5.913972361921868, "T_h": 2.3996101413069697} Q=0.5750 exito_real=0.775 contacto=0.0250
+ajuste M0 congelado sha256 f4cd377b57b7879be97c31b2b7fb22647295b33f3a12a862be7bd26a820c3bfb
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 5 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

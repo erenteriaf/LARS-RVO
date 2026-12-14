@@ -1,0 +1,120 @@
+--- src/sllidar_node.cpp	2026-10-08 00:58:42.752897642 -0600
++++ src/sllidar_node.cpp	2026-10-08 01:04:57.433057827 -0600
+@@ -39,6 +39,9 @@
+ #include "math.h"
+ 
+ #include <signal.h>
++#include <thread>
++#include <chrono>
++#include <cstring>
+ 
+ #ifndef _countof
+ #define _countof(_Array) (int)(sizeof(_Array) / sizeof(_Array[0]))
+@@ -181,7 +184,7 @@
+                 return false;
+             }
+         
+-            ans=drv->startScan(0,1);
++            ans=drv->startScan(false, false);   // PATCH (SWAN): standard SCAN only (no typical/express)
+             if (SL_IS_FAIL(ans)) {
+                 RCLCPP_WARN(this->get_logger(), "Failed to start scan: %08x", ans);
+             }
+@@ -290,6 +293,10 @@
+             return -1;
+         }
+         
++        // PATCH (SWAN): opening the port resets the A1; let it boot before talking.
++        RCLCPP_INFO(this->get_logger(), "port open; waiting 10 s for the LIDAR to boot");
++        std::this_thread::sleep_for(std::chrono::seconds(10));
++
+         // get sllidar device info
+         if (!getSLLIDARDeviceInfo(drv)) {
+             return -1;
+@@ -307,34 +314,20 @@
+ 
+         drv->setMotorSpeed();
+ 
+-        LidarScanMode current_scan_mode;
+-        if (scan_mode.empty()) {
+-            op_result = drv->startScan(false /* not force scan */, true /* use typical scan mode */, 0, &current_scan_mode);
+-        } else {
+-            std::vector<LidarScanMode> allSupportedScanModes;
+-            op_result = drv->getAllSupportedScanModes(allSupportedScanModes);
+-
+-            if (SL_IS_OK(op_result)) {
+-                sl_u16 selectedScanMode = sl_u16(-1);
+-                for (std::vector<LidarScanMode>::iterator iter = allSupportedScanModes.begin(); iter != allSupportedScanModes.end(); iter++) {
+-                    if (iter->scan_mode == scan_mode) {
+-                        selectedScanMode = iter->id;
+-                        break;
+-                    }
+-                }
+-
+-                if (selectedScanMode == sl_u16(-1)) {
+-                    RCLCPP_ERROR(this->get_logger(),"scan mode `%s' is not supported by lidar, supported modes:", scan_mode.c_str());
+-                    for (std::vector<LidarScanMode>::iterator iter = allSupportedScanModes.begin(); iter != allSupportedScanModes.end(); iter++) {
+-                        RCLCPP_ERROR(this->get_logger(),"\t%s: max_distance: %.1f m, Point number: %.1fK",  iter->scan_mode,
+-                                iter->max_distance, (1000/iter->us_per_sample));
+-                    }
+-                    op_result = SL_RESULT_OPERATION_FAIL;
+-                } else {
+-                    op_result = drv->startScanExpress(false /* not force scan */, selectedScanMode, 0, &current_scan_mode);
+-                }
+-            }
++        // PATCH (SWAN, 2026-10-08): RPLIDAR A1 fw 1.29 -> standard SCAN (0x20)
++        // only. EXPRESS_SCAN and GET_LIDAR_CONF leave this unit mute, so the
++        // scan_mode parameter is ignored. T_standard = 508 us, measured with
++        // GET_SAMPLERATE (theory_sim/data/README.md).
++        if (!scan_mode.empty() && scan_mode != "Standard") {
++            RCLCPP_WARN(this->get_logger(), "scan_mode '%s' ignored: only Standard is allowed on this A1", scan_mode.c_str());
+         }
++        LidarScanMode current_scan_mode;
++        current_scan_mode.id = 0;
++        current_scan_mode.us_per_sample = 508.0f;
++        current_scan_mode.max_distance = 12.0f;
++        current_scan_mode.ans_type = SL_LIDAR_ANS_TYPE_MEASUREMENT;
++        strcpy(current_scan_mode.scan_mode, "Standard");
++        op_result = drv->startScan(false /* not force */, false /* NOT typical: standard SCAN */, 0, &current_scan_mode);
+ 
+         if(SL_IS_OK(op_result))
+         {
+--- sdk/src/sl_lidar_driver.cpp	2026-10-08 00:58:42.754001856 -0600
++++ sdk/src/sl_lidar_driver.cpp	2026-10-08 00:58:42.768668899 -0600
+@@ -485,8 +485,10 @@
+ 
+             if (IS_OK(ans)) {
+                 _isConnected = true;
+-                // the first dev info local cache will be taken here
+-                checkMotorCtrlSupport(_isSupportingMotorCtrl, 500);
++                // PATCH (SWAN, 2026-10-08): RPLIDAR A1 fw 1.29. Opening the port
++                // resets the module, so nothing is sent here; the caller waits for
++                // the boot. The A1 has no motor controller: the motor is the DTR line.
++                _isSupportingMotorCtrl = MotorCtrlSupportNone;
+             }
+             
+             return ans;
+@@ -973,6 +975,11 @@
+ 
+             Result<nullptr_t> ans = SL_RESULT_OK;
+             
++            if(speed == DEFAULT_MOTOR_SPEED && _isSupportingMotorCtrl == MotorCtrlSupportNone){
++                // PATCH (SWAN): getDesiredSpeed() sends GET_LIDAR_CONF, which leaves
++                // the A1 fw 1.29 mute. With DTR motor control only nonzero matters.
++                speed = 600;
++            }
+             if(speed == DEFAULT_MOTOR_SPEED){
+                 sl_lidar_response_desired_rot_speed_t desired_speed;
+                 ans = getDesiredSpeed(desired_speed);
+@@ -1189,8 +1196,10 @@
+                 outSupport = true;
+             }
+             else {
+-                // if lidar firmware >= 1.24
+-                outSupport = (devinfo.firmware_version >= ((0x1 << 8) | 24));
++                // PATCH (SWAN, 2026-10-08): the A1 fw 1.29 goes mute after
++                // GET_LIDAR_CONF even though it reports >= 1.24. Treat every
++                // triangulation unit as legacy: standard SCAN plus GET_SAMPLERATE only.
++                outSupport = false;
+             }
+             return RESULT_OK;
+         }

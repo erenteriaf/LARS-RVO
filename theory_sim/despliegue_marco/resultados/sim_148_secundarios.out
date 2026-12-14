@@ -1,0 +1,11 @@
+ORCA_R|M15   n=600 errores=0 éxito=0.333 contacto=0.000  156 s
+AVOCADO_R|M15 n=600 errores=0 éxito=0.440 contacto=0.000  139 s
+BBPSO_R|M15  n=600 errores=0 éxito=0.105 contacto=0.000  933 s
+ORCA_R|MN    n=600 errores=0 éxito=0.468 contacto=0.000  136 s
+AVOCADO_R|MN n=600 errores=0 éxito=0.568 contacto=0.000  129 s
+BBPSO_R|MN   n=600 errores=0 éxito=0.618 contacto=0.000  638 s
+B1|M0        n=600 errores=0 éxito=0.800 contacto=0.188  39 s
+ORCA|M0      n=600 errores=0 éxito=0.480 contacto=0.002  126 s
+AVOCADO|M0   n=600 errores=0 éxito=0.485 contacto=0.002  127 s
+BBPSO|M0     n=600 errores=0 éxito=0.630 contacto=0.193  525 s
+guardado /home/erenteria/Documents/Tec de Monterrey/MultiRoboticSystems/theory_sim/despliegue_marco/resultados/sim_148_secundarios.json

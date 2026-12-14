@@ -1,0 +1,20 @@
+[robot1] LLEGO edades[odom 0.02 lidar 0.19 ot 0.00] pose(0.86, -0.02, 28°) d_meta 0.04 β 0° pistas 1 (móviles 0) [0.70m +109°] orca α 0.50 u_N(0.00,+0.00) u(0.00,+0.00) | para armar: ya en la meta
+  "LLEGO"
+ "fin_motivo": "llegó",
+HUMO orca literal OK
+[robot1] LLEGO edades[odom 0.01 lidar 0.22 ot 0.01] pose(0.87, -0.02, 38°) d_meta 0.04 β -0° pistas 1 (móviles 0) [0.71m +99°] orca α 0.50 u_N(0.00,+0.00) u(0.00,+0.00) | para armar: ya en la meta
+  "LLEGO"
+ "fin_motivo": "llegó",
+HUMO orca reajustado OK
+[robot1] LLEGO edades[odom 0.01 lidar 0.16 ot 0.01] pose(0.87, -0.02, 28°) d_meta 0.04 β 0° pistas 1 (móviles 0) [0.71m +109°] avocado α 1.00 u_N(0.00,+0.00) u(0.00,+0.00) | para armar: ya en la meta
+  "LLEGO"
+ "fin_motivo": "llegó",
+HUMO avocado literal OK
+[robot1] LLEGO edades[odom 0.01 lidar 0.14 ot 0.01] pose(0.87, -0.02, 38°) d_meta 0.04 β 1° pistas 1 (móviles 0) [0.71m +101°] avocado α 1.00 u_N(0.00,+0.00) u(0.00,+0.00) | para armar: ya en la meta
+  "LLEGO"
+ "fin_motivo": "llegó",
+HUMO avocado reajustado OK
+HUMO bbpso literal FALLA
+HUMO bbpso reajustado FALLA
+HUMO bbpso_voraz literal FALLA
+HUMO bbpso_voraz reajustado FALLA

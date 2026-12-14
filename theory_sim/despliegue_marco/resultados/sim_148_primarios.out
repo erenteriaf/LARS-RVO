@@ -1,0 +1,13 @@
+V15a|M15     n=2000 errores=0 éxito=0.957 contacto=0.003  333 s
+B1|M15       n=2000 errores=0 éxito=0.958 contacto=0.003  195 s
+B1h|M15      n=2000 errores=0 éxito=0.955 contacto=0.003  198 s
+ORCA|M15     n=2000 errores=0 éxito=0.367 contacto=0.000  508 s
+AVOCADO|M15  n=2000 errores=0 éxito=0.378 contacto=0.000  518 s
+BBPSO|M15    n=2000 errores=0 éxito=0.331 contacto=0.001  3028 s
+V15a|MN      n=2000 errores=0 éxito=0.929 contacto=0.001  341 s
+B1|MN        n=2000 errores=0 éxito=0.939 contacto=0.001  208 s
+B1h|MN       n=2000 errores=0 éxito=0.932 contacto=0.002  209 s
+ORCA|MN      n=2000 errores=0 éxito=0.507 contacto=0.000  447 s
+AVOCADO|MN   n=2000 errores=0 éxito=0.512 contacto=0.000  450 s
+BBPSO|MN     n=2000 errores=0 éxito=0.711 contacto=0.000  1935 s
+guardado /home/erenteria/Documents/Tec de Monterrey/MultiRoboticSystems/theory_sim/despliegue_marco/resultados/sim_148_primarios.json

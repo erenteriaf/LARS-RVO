@@ -1,0 +1,841 @@
+{
+ "fuente": "despliegue_marco/resultados/sim_148_primarios.json",
+ "banco": 148,
+ "margen": 0.005,
+ "brazos": {
+  "V15a|M15": {
+   "n": 2000,
+   "exito": 0.957,
+   "exito_real": 0.784,
+   "robots_llegan": 0.9862916666666667,
+   "contactos": 0.0025,
+   "contactos_robot": 0.0005,
+   "T_restringido": 29.30859166666667,
+   "P_ok": 0.560719131614654,
+   "conflictos": 2948,
+   "titubeo_dec_min": 10.988220097614994,
+   "giro_sitio": 0.05803571428571429,
+   "recorrido_recta": 1.339000933907662,
+   "llegada_proximidad": 173,
+   "escudo_frac": 0.16663113731741838,
+   "c5": 1560,
+   "c5n": 0,
+   "inv_final": 367740,
+   "v_min": 80146,
+   "seg_cpu_ep": 2.94309
+  },
+  "B1|M15": {
+   "n": 2000,
+   "exito": 0.9575,
+   "exito_real": 0.786,
+   "robots_llegan": 0.9850833333333334,
+   "contactos": 0.003,
+   "contactos_robot": 0.001,
+   "T_restringido": 30.438287499999998,
+   "P_ok": 0.42934051144010765,
+   "conflictos": 2972,
+   "titubeo_dec_min": 11.75208830051759,
+   "giro_sitio": 0.0547945205479452,
+   "recorrido_recta": 1.340330161311749,
+   "llegada_proximidad": 153,
+   "escudo_frac": 0.16664361789513638,
+   "c5": 1880,
+   "c5n": 0,
+   "inv_final": 385088,
+   "v_min": 61816,
+   "seg_cpu_ep": 1.73438
+  },
+  "B1h|M15": {
+   "n": 2000,
+   "exito": 0.955,
+   "exito_real": 0.7805,
+   "robots_llegan": 0.984625,
+   "contactos": 0.003,
+   "contactos_robot": 0.001,
+   "T_restringido": 30.553849999999997,
+   "P_ok": 0.5091031692515172,
+   "conflictos": 2966,
+   "titubeo_dec_min": 11.561724302991584,
+   "giro_sitio": 0.056105610561056105,
+   "recorrido_recta": 1.3386611318164858,
+   "llegada_proximidad": 172,
+   "escudo_frac": 0.16478670540970675,
+   "c5": 1696,
+   "c5n": 0,
+   "inv_final": 383680,
+   "v_min": 62084,
+   "seg_cpu_ep": 1.7588000000000001
+  },
+  "ORCA|M15": {
+   "n": 2000,
+   "exito": 0.3675,
+   "exito_real": 0.2425,
+   "robots_llegan": 0.4582083333333334,
+   "contactos": 0.0,
+   "contactos_robot": 0.0,
+   "T_restringido": 72.03725,
+   "P_ok": 0.3963470319634703,
+   "conflictos": 3285,
+   "titubeo_dec_min": 24.256826837664814,
+   "giro_sitio": 0.2777777777777778,
+   "recorrido_recta": 1.2013859162653548,
+   "llegada_proximidad": 402,
+   "escudo_frac": 0.058902031759099915,
+   "c5": 1232,
+   "c5n": 0,
+   "inv_final": 2142816,
+   "v_min": 128456,
+   "seg_cpu_ep": 4.535625
+  },
+  "AVOCADO|M15": {
+   "n": 2000,
+   "exito": 0.378,
+   "exito_real": 0.241,
+   "robots_llegan": 0.46241666666666664,
+   "contactos": 0.0,
+   "contactos_robot": 0.0,
+   "T_restringido": 71.70743333333336,
+   "P_ok": 0.4040219378427788,
+   "conflictos": 3282,
+   "titubeo_dec_min": 24.258263640332437,
+   "giro_sitio": 0.2777777777777778,
+   "recorrido_recta": 1.2016915624395854,
+   "llegada_proximidad": 434,
+   "escudo_frac": 0.058244638694820425,
+   "c5": 1193,
+   "c5n": 0,
+   "inv_final": 2133749,
+   "v_min": 127602,
+   "seg_cpu_ep": 4.622190000000001
+  },
+  "BBPSO|M15": {
+   "n": 2000,
+   "exito": 0.3305,
+   "exito_real": 0.2345,
+   "robots_llegan": 0.5593333333333332,
+   "contactos": 0.0005,
+   "contactos_robot": 0.0005,
+   "T_restringido": 73.31659583333332,
+   "P_ok": 0.7301486871243278,
+   "conflictos": 3161,
+   "titubeo_dec_min": 30.75321885884562,
+   "giro_sitio": 0.1811111111111111,
+   "recorrido_recta": 1.6575904706458262,
+   "llegada_proximidad": 378,
+   "escudo_frac": 0.05749922034068297,
+   "c5": 1023,
+   "c5n": 0,
+   "inv_final": 2057223,
+   "v_min": 31771,
+   "seg_cpu_ep": 27.079985
+  },
+  "V15a|MN": {
+   "n": 2000,
+   "exito": 0.929,
+   "exito_real": 0.7315,
+   "robots_llegan": 0.977,
+   "contactos": 0.0005,
+   "contactos_robot": 0.0,
+   "T_restringido": 32.11592916666667,
+   "P_ok": 0.5537835086528673,
+   "conflictos": 2947,
+   "titubeo_dec_min": 10.601222731891337,
+   "giro_sitio": 0.06842105263157895,
+   "recorrido_recta": 1.3365661524190264,
+   "llegada_proximidad": 291,
+   "escudo_frac": 0.2513250520660667,
+   "c5": 0,
+   "c5n": 1788,
+   "inv_final": 401859,
+   "v_min": 101730,
+   "seg_cpu_ep": 3.03425
+  },
+  "B1|MN": {
+   "n": 2000,
+   "exito": 0.939,
+   "exito_real": 0.7315,
+   "robots_llegan": 0.9800416666666666,
+   "contactos": 0.001,
+   "contactos_robot": 0.0,
+   "T_restringido": 32.956316666666666,
+   "P_ok": 0.4238836265223275,
+   "conflictos": 2956,
+   "titubeo_dec_min": 11.285217140851078,
+   "giro_sitio": 0.0625,
+   "recorrido_recta": 1.3275200607910764,
+   "llegada_proximidad": 290,
+   "escudo_frac": 0.2495534494017442,
+   "c5": 0,
+   "c5n": 1562,
+   "inv_final": 414900,
+   "v_min": 79208,
+   "seg_cpu_ep": 1.853795
+  },
+  "B1h|MN": {
+   "n": 2000,
+   "exito": 0.932,
+   "exito_real": 0.7285,
+   "robots_llegan": 0.9779583333333334,
+   "contactos": 0.0015,
+   "contactos_robot": 0.0,
+   "T_restringido": 33.09855,
+   "P_ok": 0.4876145232439769,
+   "conflictos": 2947,
+   "titubeo_dec_min": 11.089680919512887,
+   "giro_sitio": 0.06201550387596899,
+   "recorrido_recta": 1.3259983354174782,
+   "llegada_proximidad": 293,
+   "escudo_frac": 0.25147210950693677,
+   "c5": 0,
+   "c5n": 1669,
+   "inv_final": 414776,
+   "v_min": 81364,
+   "seg_cpu_ep": 1.8573450000000002
+  },
+  "ORCA|MN": {
+   "n": 2000,
+   "exito": 0.507,
+   "exito_real": 0.379,
+   "robots_llegan": 0.5814166666666667,
+   "contactos": 0.0,
+   "contactos_robot": 0.0,
+   "T_restringido": 64.98885833333333,
+   "P_ok": 0.3823619163869393,
+   "conflictos": 3277,
+   "titubeo_dec_min": 32.49710402819426,
+   "giro_sitio": 0.45111111111111113,
+   "recorrido_recta": 1.2949981081354993,
+   "llegada_proximidad": 276,
+   "escudo_frac": 0.1301967255857621,
+   "c5": 0,
+   "c5n": 15697,
+   "inv_final": 0,
+   "v_min": 0,
+   "seg_cpu_ep": 3.9848649999999997
+  },
+  "AVOCADO|MN": {
+   "n": 2000,
+   "exito": 0.5125,
+   "exito_real": 0.3795,
+   "robots_llegan": 0.586125,
+   "contactos": 0.0,
+   "contactos_robot": 0.0,
+   "T_restringido": 64.63485833333333,
+   "P_ok": 0.3778184034125533,
+   "conflictos": 3282,
+   "titubeo_dec_min": 32.6632011718169,
+   "giro_sitio": 0.4485645933014354,
+   "recorrido_recta": 1.2829333968116878,
+   "llegada_proximidad": 296,
+   "escudo_frac": 0.1294539544957653,
+   "c5": 0,
+   "c5n": 15545,
+   "inv_final": 0,
+   "v_min": 0,
+   "seg_cpu_ep": 4.0159650000000005
+  },
+  "BBPSO|MN": {
+   "n": 2000,
+   "exito": 0.711,
+   "exito_real": 0.5255,
+   "robots_llegan": 0.7970416666666668,
+   "contactos": 0.0,
+   "contactos_robot": 0.0,
+   "T_restringido": 57.577529166666665,
+   "P_ok": 0.48824427480916033,
+   "conflictos": 3275,
+   "titubeo_dec_min": 38.61819645885445,
+   "giro_sitio": 0.30726256983240224,
+   "recorrido_recta": 1.4006361522372737,
+   "llegada_proximidad": 307,
+   "escudo_frac": 0.1593731448905846,
+   "c5": 0,
+   "c5n": 12962,
+   "inv_final": 0,
+   "v_min": 0,
+   "seg_cpu_ep": 17.32573
+  }
+ },
+ "primarias": [
+  {
+   "marco": "M15",
+   "comparador": "ORCA",
+   "n": 2000,
+   "d_exito": 0.5415,
+   "ic_exito": [
+    0.516,
+    0.5675
+   ],
+   "p_exito": 0.00024993751562109475,
+   "d_contacto": 0.0025,
+   "ic_contacto": [
+    -0.0013554650049483934,
+    0.007635034396957854
+   ],
+   "tabla_contacto": {
+    "a": 0,
+    "b": 5,
+    "c": 0,
+    "d": 1995,
+    "n": 2000
+   },
+   "no_inferior": false,
+   "holm_rechaza": true,
+   "p_holm": 0.0014996250937265685,
+   "supera": false
+  },
+  {
+   "marco": "M15",
+   "comparador": "AVOCADO",
+   "n": 2000,
+   "d_exito": 0.543,
+   "ic_exito": [
+    0.51749375,
+    0.5695062500000001
+   ],
+   "p_exito": 0.00024993751562109475,
+   "d_contacto": 0.0025,
+   "ic_contacto": [
+    -0.0013554650049483934,
+    0.007635034396957854
+   ],
+   "tabla_contacto": {
+    "a": 0,
+    "b": 5,
+    "c": 0,
+    "d": 1995,
+    "n": 2000
+   },
+   "no_inferior": false,
+   "holm_rechaza": true,
+   "p_holm": 0.0014996250937265685,
+   "supera": false
+  },
+  {
+   "marco": "M15",
+   "comparador": "BBPSO",
+   "n": 2000,
+   "d_exito": 0.5495,
+   "ic_exito": [
+    0.524,
+    0.5755
+   ],
+   "p_exito": 0.00024993751562109475,
+   "d_contacto": 0.002,
+   "ic_contacto": [
+    -0.0022573496845637205,
+    0.007154644094041134
+   ],
+   "tabla_contacto": {
+    "a": 0,
+    "b": 5,
+    "c": 1,
+    "d": 1994,
+    "n": 2000
+   },
+   "no_inferior": false,
+   "holm_rechaza": true,
+   "p_holm": 0.0014996250937265685,
+   "supera": false
+  },
+  {
+   "marco": "MN",
+   "comparador": "ORCA",
+   "n": 2000,
+   "d_exito": 0.3525,
+   "ic_exito": [
+    0.32699375,
+    0.379
+   ],
+   "p_exito": 0.00024993751562109475,
+   "d_contacto": 0.0005,
+   "ic_contacto": [
+    -0.0029963709415019766,
+    0.0044081463054179496
+   ],
+   "tabla_contacto": {
+    "a": 0,
+    "b": 1,
+    "c": 0,
+    "d": 1999,
+    "n": 2000
+   },
+   "no_inferior": true,
+   "holm_rechaza": true,
+   "p_holm": 0.0014996250937265685,
+   "supera": true
+  },
+  {
+   "marco": "MN",
+   "comparador": "AVOCADO",
+   "n": 2000,
+   "d_exito": 0.352,
+   "ic_exito": [
+    0.3255,
+    0.3795
+   ],
+   "p_exito": 0.00024993751562109475,
+   "d_contacto": 0.0005,
+   "ic_contacto": [
+    -0.0029963709415019766,
+    0.0044081463054179496
+   ],
+   "tabla_contacto": {
+    "a": 0,
+    "b": 1,
+    "c": 0,
+    "d": 1999,
+    "n": 2000
+   },
+   "no_inferior": true,
+   "holm_rechaza": true,
+   "p_holm": 0.0014996250937265685,
+   "supera": true
+  },
+  {
+   "marco": "MN",
+   "comparador": "BBPSO",
+   "n": 2000,
+   "d_exito": 0.206,
+   "ic_exito": [
+    0.18049375,
+    0.232
+   ],
+   "p_exito": 0.00024993751562109475,
+   "d_contacto": 0.0005,
+   "ic_contacto": [
+    -0.0029963709415019766,
+    0.0044081463054179496
+   ],
+   "tabla_contacto": {
+    "a": 0,
+    "b": 1,
+    "c": 0,
+    "d": 1999,
+    "n": 2000
+   },
+   "no_inferior": true,
+   "holm_rechaza": true,
+   "p_holm": 0.0014996250937265685,
+   "supera": true
+  }
+ ],
+ "secundarias": [
+  {
+   "tipo": "aporte RL",
+   "a": "V15a|M15",
+   "b": "B1|M15",
+   "exito_real": [
+    -0.002,
+    -0.020506249999999976,
+    0.016
+   ],
+   "n": 2000,
+   "contacto": [
+    -0.0005,
+    -0.004,
+    0.003
+   ],
+   "T_restringido": [
+    -1.1296958333333333,
+    -1.4605227604166668,
+    -0.7938850520833333
+   ],
+   "robots_llegan": [
+    0.0012083333333333332,
+    -0.0030416666666666665,
+    0.005583333333333333
+   ]
+  },
+  {
+   "tipo": "regla a mano",
+   "a": "B1h|M15",
+   "b": "B1|M15",
+   "exito_real": [
+    -0.0055,
+    -0.023006249999999975,
+    0.013
+   ],
+   "n": 2000,
+   "contacto": [
+    0.0,
+    -0.0035,
+    0.0035062500000001364
+   ],
+   "T_restringido": [
+    0.11556250000000001,
+    -0.23044708333333327,
+    0.4564943229166676
+   ],
+   "robots_llegan": [
+    -0.00045833333333333305,
+    -0.004416666666666667,
+    0.003666666666666667
+   ]
+  },
+  {
+   "tipo": "N13 sin RL \u2212 comparador",
+   "a": "B1|M15",
+   "b": "ORCA|M15",
+   "exito_real": [
+    0.5435,
+    0.518,
+    0.571
+   ],
+   "n": 2000,
+   "contacto": [
+    0.003,
+    0.0005,
+    0.006
+   ],
+   "T_restringido": [
+    -41.5989625,
+    -42.5865428125,
+    -40.574385416666665
+   ],
+   "robots_llegan": [
+    0.526875,
+    0.5052489583333334,
+    0.547875
+   ]
+  },
+  {
+   "tipo": "N13 sin RL \u2212 comparador",
+   "a": "B1|M15",
+   "b": "AVOCADO|M15",
+   "exito_real": [
+    0.545,
+    0.51949375,
+    0.572
+   ],
+   "n": 2000,
+   "contacto": [
+    0.003,
+    0.0005,
+    0.006
+   ],
+   "T_restringido": [
+    -41.26914583333333,
+    -42.26285526041667,
+    -40.2328790625
+   ],
+   "robots_llegan": [
+    0.5226666666666667,
+    0.5010411458333334,
+    0.5442088541666666
+   ]
+  },
+  {
+   "tipo": "N13 sin RL \u2212 comparador",
+   "a": "B1|M15",
+   "b": "BBPSO|M15",
+   "exito_real": [
+    0.5515,
+    0.5265,
+    0.577
+   ],
+   "n": 2000,
+   "contacto": [
+    0.0025,
+    0.0,
+    0.006
+   ],
+   "T_restringido": [
+    -42.87830833333334,
+    -43.54146723958333,
+    -42.217948541666665
+   ],
+   "robots_llegan": [
+    0.42575,
+    0.408125,
+    0.44316718750000006
+   ]
+  },
+  {
+   "tipo": "aporte RL",
+   "a": "V15a|MN",
+   "b": "B1|MN",
+   "exito_real": [
+    0.0,
+    -0.0215,
+    0.0215
+   ],
+   "n": 2000,
+   "contacto": [
+    -0.0005,
+    -0.0025,
+    0.0015
+   ],
+   "T_restringido": [
+    -0.8403875,
+    -1.2150803645833332,
+    -0.47022046874999934
+   ],
+   "robots_llegan": [
+    -0.003041666666666667,
+    -0.007583333333333333,
+    0.0013750000000000001
+   ]
+  },
+  {
+   "tipo": "regla a mano",
+   "a": "B1h|MN",
+   "b": "B1|MN",
+   "exito_real": [
+    -0.003,
+    -0.0235,
+    0.0175
+   ],
+   "n": 2000,
+   "contacto": [
+    0.0005,
+    -0.002,
+    0.003
+   ],
+   "T_restringido": [
+    0.1422333333333333,
+    -0.21043291666666655,
+    0.5097804166666667
+   ],
+   "robots_llegan": [
+    -0.002083333333333333,
+    -0.006375,
+    0.002125
+   ]
+  },
+  {
+   "tipo": "N13 sin RL \u2212 comparador",
+   "a": "B1|MN",
+   "b": "ORCA|MN",
+   "exito_real": [
+    0.3525,
+    0.3245,
+    0.379
+   ],
+   "n": 2000,
+   "contacto": [
+    0.001,
+    0.0,
+    0.003
+   ],
+   "T_restringido": [
+    -32.03254166666667,
+    -33.09631947916666,
+    -30.92233822916667
+   ],
+   "robots_llegan": [
+    0.398625,
+    0.37708281250000003,
+    0.4196286458333334
+   ]
+  },
+  {
+   "tipo": "N13 sin RL \u2212 comparador",
+   "a": "B1|MN",
+   "b": "AVOCADO|MN",
+   "exito_real": [
+    0.352,
+    0.324,
+    0.3795
+   ],
+   "n": 2000,
+   "contacto": [
+    0.001,
+    0.0,
+    0.003
+   ],
+   "T_restringido": [
+    -31.678541666666664,
+    -32.788612604166666,
+    -30.566899531249998
+   ],
+   "robots_llegan": [
+    0.3939166666666667,
+    0.37199791666666665,
+    0.41520937500000005
+   ]
+  },
+  {
+   "tipo": "N13 sin RL \u2212 comparador",
+   "a": "B1|MN",
+   "b": "BBPSO|MN",
+   "exito_real": [
+    0.206,
+    0.179,
+    0.2335
+   ],
+   "n": 2000,
+   "contacto": [
+    0.001,
+    0.0,
+    0.003
+   ],
+   "T_restringido": [
+    -24.621212500000002,
+    -25.509791666666665,
+    -23.735690989583333
+   ],
+   "robots_llegan": [
+    0.183,
+    0.165625,
+    0.20037604166666673
+   ]
+  },
+  {
+   "tipo": "sensibilidad al marco",
+   "a": "V15a|M15",
+   "b": "V15a|MN",
+   "exito_real": [
+    0.0525,
+    0.031,
+    0.0735
+   ],
+   "n": 2000,
+   "contacto": [
+    0.002,
+    -0.0005,
+    0.005
+   ],
+   "T_restringido": [
+    -2.8073375,
+    -3.165105104166666,
+    -2.4586439062500003
+   ],
+   "robots_llegan": [
+    0.009291666666666669,
+    0.004666145833333335,
+    0.014
+   ]
+  },
+  {
+   "tipo": "sensibilidad al marco",
+   "a": "B1|M15",
+   "b": "B1|MN",
+   "exito_real": [
+    0.0545,
+    0.0345,
+    0.0745
+   ],
+   "n": 2000,
+   "contacto": [
+    0.002,
+    -0.001,
+    0.0055
+   ],
+   "T_restringido": [
+    -2.5180291666666665,
+    -2.8652256249999994,
+    -2.1482180729166656
+   ],
+   "robots_llegan": [
+    0.005041666666666667,
+    4.114583333333471e-05,
+    0.009916666666666667
+   ]
+  },
+  {
+   "tipo": "sensibilidad al marco",
+   "a": "B1h|M15",
+   "b": "B1h|MN",
+   "exito_real": [
+    0.052,
+    0.0315,
+    0.0725
+   ],
+   "n": 2000,
+   "contacto": [
+    0.0015,
+    -0.0015,
+    0.0045
+   ],
+   "T_restringido": [
+    -2.5446999999999997,
+    -2.9140425520833335,
+    -2.1873512499999985
+   ],
+   "robots_llegan": [
+    0.006666666666666666,
+    0.002125,
+    0.011250520833333345
+   ]
+  },
+  {
+   "tipo": "sensibilidad al marco",
+   "a": "ORCA|M15",
+   "b": "ORCA|MN",
+   "exito_real": [
+    -0.1365,
+    -0.15800625,
+    -0.116
+   ],
+   "n": 2000,
+   "contacto": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "T_restringido": [
+    7.048391666666666,
+    6.372306354166667,
+    7.770755781250001
+   ],
+   "robots_llegan": [
+    -0.12320833333333334,
+    -0.14066718749999998,
+    -0.10520781249999998
+   ]
+  },
+  {
+   "tipo": "sensibilidad al marco",
+   "a": "AVOCADO|M15",
+   "b": "AVOCADO|MN",
+   "exito_real": [
+    -0.1385,
+    -0.16,
+    -0.1175
+   ],
+   "n": 2000,
+   "contacto": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "T_restringido": [
+    7.0725750000000005,
+    6.401770520833333,
+    7.765141822916667
+   ],
+   "robots_llegan": [
+    -0.12370833333333334,
+    -0.1412505208333333,
+    -0.10654114583333331
+   ]
+  },
+  {
+   "tipo": "sensibilidad al marco",
+   "a": "BBPSO|M15",
+   "b": "BBPSO|MN",
+   "exito_real": [
+    -0.291,
+    -0.316,
+    -0.266
+   ],
+   "n": 2000,
+   "contacto": [
+    0.0005,
+    0.0,
+    0.002
+   ],
+   "T_restringido": [
+    15.739066666666666,
+    14.968662239583335,
+    16.51039458333333
+   ],
+   "robots_llegan": [
+    -0.23770833333333335,
+    -0.2572932291666667,
+    -0.21758333333333335
+   ]
+  }
+ ]
+}

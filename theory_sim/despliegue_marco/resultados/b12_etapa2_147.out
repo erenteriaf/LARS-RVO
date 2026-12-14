@@ -1,0 +1,13 @@
+ORCA     cand i=22  Q1=0.7667  Q2=0.6920  exito_real=0.692  contacto=0.0000  err=0
+ORCA     cand i= 8  Q1=0.7417  Q2=0.6600  exito_real=0.660  contacto=0.0020  err=0
+ORCA     cand i=33  Q1=0.7333  Q2=0.6520  exito_real=0.652  contacto=0.0000  err=0
+ELEGIDO ORCA i=22 {"T": 1.3506, "eps_max": 0.1066, "r": 0.1766, "tau": 5.2486, "tau_obst": 1.8671}  frontera=[]
+AVOCADO  cand i=24  Q1=0.7250  Q2=0.6560  exito_real=0.656  contacto=0.0000  err=0
+AVOCADO  cand i=32  Q1=0.7250  Q2=0.6660  exito_real=0.666  contacto=0.0000  err=0
+AVOCADO  cand i=34  Q1=0.7167  Q2=0.6700  exito_real=0.670  contacto=0.0000  err=0
+ELEGIDO AVOCADO i=34 {"T": 1.7642, "eps_max": 0.1116, "r": 0.2203, "tau": 3.3063, "tau_obst": 3.579, "a": 1.1341, "kappa": 8.1882, "eps_e": 4.5986, "delta_A": 0.5267}  frontera=[]
+BBPSO    cand i=21  Q1=0.7250  Q2=0.7040  exito_real=0.704  contacto=0.0040  err=0
+BBPSO    cand i=30  Q1=0.7250  Q2=0.7240  exito_real=0.724  contacto=0.0000  err=0
+BBPSO    cand i=12  Q1=0.7167  Q2=0.6920  exito_real=0.692  contacto=0.0000  err=0
+ELEGIDO BBPSO i=30 {"T_nh": 0.6695, "eps_max": 0.0989, "r": 0.1707, "d_safe": 0.8024, "alfa": 2.609, "beta": 6.2577, "T_h": 2.2436}  frontera=[]
+etapa 2 sha256 f59a9da5c08d69832163c888af632f0fd9fe457969dc2b266aa92b465dff2b22
