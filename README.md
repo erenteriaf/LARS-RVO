@@ -41,43 +41,43 @@ in success and is about 1 s faster ([#129](theory_sim/LAB_NOTEBOOK.md#s129)).*
 
 ## Model
 
-At each 0.1 s tick, robot $i$ solves the RVO2 linear program for a velocity $v$. Every neighbour $j$ contributes an ORCA
-half-plane in which robot $i$ takes the share $\alpha_i$ of the avoidance $u_{ij}$; LIDAR sectors add hard constraints:
+At each 0.1 s tick, robot $`i`$ solves the RVO2 linear program for a velocity $`v`$. Every neighbour $`j`$ contributes an ORCA
+half-plane in which robot $`i`$ takes the share $`\alpha_i`$ of the avoidance $`u_{ij}`$; LIDAR sectors add hard constraints:
 
-$$
+```math
 v_i^{\star} = \arg\min_{v} \lVert v - v_i^{\mathrm{pref}} \rVert
 \quad \text{s.t.} \quad \big(v - (v_i + \alpha_i u_{ij})\big)\cdot n_{ij} \ge 0 \;\; \forall j, \qquad
 v \cdot n_k \le b_k \;\; \forall k, \qquad \lVert v \rVert \le v_{\max}\, h(\alpha_i)\, s_i .
-$$
+```
 
-$v_i$ is the velocity committed on the previous tick. $\alpha = 1/2$ is reciprocal ORCA. A larger α also widens the avoidance radius, lengthens the horizon and lowers the cruise
-factor $h(\alpha) = 1 - 0.15\,\alpha$. The policy outputs $a_i = (a_\alpha, a_s) \in [-1, 1]^2$, which moves α and the
-yield factor $s$ at no more than 0.1 per tick:
+$`v_i`$ is the velocity committed on the previous tick. $`\alpha = 1/2`$ is reciprocal ORCA. A larger α also widens the avoidance radius, lengthens the horizon and lowers the cruise
+factor $`h(\alpha) = 1 - 0.15\,\alpha`$. The policy outputs $`a_i = (a_\alpha, a_s) \in [-1, 1]^2`$, which moves α and the
+yield factor $`s`$ at no more than 0.1 per tick:
 
-$$
-\alpha_i^{\ast} = \operatorname{clip}(0.5 + 0.5\, a_\alpha,\; 0,\; 1), \qquad
-s_i^{\ast} = \operatorname{clip}\big(1 + 0.7\, a_s,\; 0.3,\; 1/h(\alpha_i)\big).
-$$
+```math
+\alpha_i^{\ast} = \mathrm{clip}(0.5 + 0.5\, a_\alpha,\; 0,\; 1), \qquad
+s_i^{\ast} = \mathrm{clip}\big(1 + 0.7\, a_s,\; 0.3,\; 1/h(\alpha_i)\big).
+```
 
-$a = 0$ is exactly N13. The mean action has a symmetric branch that never receives σ as input and a priority branch gated by the effective
+$`a = 0`$ is exactly N13. The mean action has a symmetric branch that never receives σ as input and a priority branch gated by the effective
 priority:
 
-$$
+```math
 \mu_i = \mu_0(o_i) + \big(2\,\sigma_{\mathrm{ef},i} - 1\big)\, \mu_\sigma(o_i, \sigma_i), \qquad
 \sigma_{\mathrm{ef}} = 0.5 + (\sigma - 0.5)\, e^{-\max(0,\, t_b - 6)/3},
-$$
+```
 
-where $t_b$ is the time the robot has been blocked: a high-priority robot that cannot move eventually yields. Both branches
+where $`t_b`$ is the time the robot has been blocked: a high-priority robot that cannot move eventually yields. Both branches
 are recurrent (GRU) and the policy is trained with MAPPO and a critic that sees the true state. The reward is cooperative: each
 robot receives the sum of every learning robot's progress term, weighted ten to one by priority inside a conflict. A
 right-of-way potential
 
-$$
-\Psi_{ij} = -45\, \lvert \sigma_i - \sigma_j \rvert\, \operatorname{clip}\!\left(\frac{A_L - A_H}{0.3},\, 0,\, 1\right),
-$$
+```math
+\Psi_{ij} = -45\, \lvert \sigma_i - \sigma_j \rvert\, \mathrm{clip}\!\left(\frac{A_L - A_H}{0.3},\, 0,\, 1\right),
+```
 
-where $A$ is each robot's progress toward its goal since the conflict began and $L$, $H$ are the lower- and higher-priority
-robots, is paid to both as its per-tick change. A conflict therefore costs at most $\Psi$ when it closes, and yielding in the
+where $`A`$ is each robot's progress toward its goal since the conflict began and $`L`$, $`H`$ are the lower- and higher-priority
+robots, is paid to both as its per-tick change. A conflict therefore costs at most $`\Psi`$ when it closes, and yielding in the
 right order costs nothing. Penalties for contact, low clearance and oscillation complete the reward. The full formulation, with the code that computes each term, is in
 [`theory_sim/MODEL.md`](theory_sim/MODEL.md).
 
