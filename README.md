@@ -7,14 +7,13 @@ on board each robot, decides how much of each avoidance manoeuvre the robot take
 
 Integrative project, Multi-Robot Systems, Tecnológico de Monterrey, 2026. Author: Emiliano Rafael Renteria Flores.
 
-[![Four robots crossing the arena](media/arena_robots.gif)](media/arena_robots.mp4)
+<p align="center"><a href="media/arena_robots.mp4"><img src="media/arena_robots.gif" alt="Four robots crossing the arena" width="100%"></a></p>
 
-*The four robots in the arena (real time; click for the video).*
+<p align="center"><em>The four robots in the arena (real time; click for the video).</em></p>
 
-![Final physical series replayed from OptiTrack](media/arena_final_series.gif)
+<p align="center"><img src="media/arena_final_series.gif" alt="Final physical series replayed from OptiTrack"></p>
 
-*Final physical series, 11 Dec 2026: one run per planner in the same scenario, replayed from OptiTrack at 4× speed. Each
-robot crosses to the opposite corner; colour is its priority σ.*
+<p align="center"><em>Final physical series, 11 Dec 2026: one run per planner in the same scenario, replayed from OptiTrack at 4× speed. Each robot crosses to the opposite corner; colour is its priority σ.</em></p>
 
 ## Problem
 
@@ -33,11 +32,9 @@ higher σ should pass first, without contact and without deadlock, in a 3.94 m a
 3. **Deployment layers.** Safety shield, deadlock release and arrival by estimated pose.
 4. **On-board execution.** The whole loop runs on each robot's Jetson Nano; the laptop only starts the runs and measures.
 
-![V15 against N13 without the policy](media/sim_v15_vs_n13.gif)
+<p align="center"><img src="media/sim_v15_vs_n13.gif" alt="V15 against N13 without the policy"></p>
 
-*The same four-robot scenario (seed 149 000 208) with V15 and with N13 alone. With V15 the σ = 1 robot passes first and all
-four arrive by 25.7 s; with N13 alone the last arrival is at 38.4 s. Seed chosen for illustration: in aggregate V15 matches N13
-in success and is about 1 s faster ([#129](theory_sim/LAB_NOTEBOOK.md#s129)).*
+<p align="center"><em>The same four-robot scenario (seed 149 000 208) with V15 and with N13 alone. With V15 the σ = 1 robot passes first and all four arrive by 25.7 s; with N13 alone the last arrival is at 38.4 s. Seed chosen for illustration: in aggregate V15 matches N13 in success and is about 1 s faster (<a href="theory_sim/LAB_NOTEBOOK.md#s129">#129</a>).</em></p>
 
 ## Model
 
@@ -98,14 +95,13 @@ than 1 s without an accepted correction; every use is logged. In a stationary on
 ([#97](theory_sim/LAB_NOTEBOOK.md#s97)); over the 20 Nov runs the 95th-percentile error was 8–12 cm
 ([#102](theory_sim/LAB_NOTEBOOK.md#s102)).
 
-![LIDAR scan matched to the arena map](media/lidar_scan_on_map.gif)
+<p align="center"><img src="media/lidar_scan_on_map.gif" alt="LIDAR scan matched to the arena map"></p>
 
-*Robot r1's raw scan (left) and the same scan placed on the arena map with the on-board pose (right). Walls appear sharp; the
-other robots return only a few rays each (numbers). V14 on board, 20 Nov 2026.*
+<p align="center"><em>Robot r1's raw scan (left) and the same scan placed on the arena map with the on-board pose (right). Walls appear sharp; the other robots return only a few rays each (numbers). V14 on board, 20 Nov 2026.</em></p>
 
-![On-board pose against OptiTrack](media/onboard_localization.gif)
+<p align="center"><img src="media/onboard_localization.gif" alt="On-board pose against OptiTrack"></p>
 
-*Same run: OptiTrack trajectory (solid) against the pose each robot estimates on board (dashed), and the error over time.*
+<p align="center"><em>Same run: OptiTrack trajectory (solid) against the pose each robot estimates on board (dashed), and the error over time.</em></p>
 
 **Deployment framework.** Each Jetson runs a micro-ROS agent connected to the motor board (`/odom`, `/cmd_vel`), the
 `swan-lidar` service (`/scan`), and a ROS 2 Humble container with two processes: a relay between ROS 2 and TCP, which sends a
@@ -128,10 +124,9 @@ The policy outputs two numbers: a correction to α, which N13 uses in its linear
 robot's cruise speed down to 0.3. Both are rate-limited. The shield checks the resulting command against the LIDAR before it
 reaches the wheels.
 
-![Arena against simulation](media/arena_vs_simulation.gif)
+<p align="center"><img src="media/arena_vs_simulation.gif" alt="Arena against simulation"></p>
 
-*The same start poses, goals and priorities in the arena (left, OptiTrack) and in the simulator (right). V14 on board,
-20 Nov 2026.*
+<p align="center"><em>The same start poses, goals and priorities in the arena (left, OptiTrack) and in the simulator (right). V14 on board, 20 Nov 2026.</em></p>
 
 **Evaluation.** Every confirmatory simulation study was pre-registered in
 [`theory_sim/LAB_NOTEBOOK.md`](theory_sim/LAB_NOTEBOOK.md) before it ran. V14 and V15 hypotheses had to pass on two seed banks;
