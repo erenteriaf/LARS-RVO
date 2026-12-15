@@ -1,0 +1,176 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[english]{babel}
+\usepackage[a4paper,margin=1.8cm,top=1.7cm,bottom=1.8cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=black]{hyperref}
+\setlist{nosep,leftmargin=1.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\pend}{\textcolor{red!70!black}{\textbf{[decision pending]}}}
+\newcommand{\cam}[1]{\textcolor{blue!60!black}{#1}}
+
+\title{\vspace{-1.2cm}\textbf{V15: requirements and design of the final policy --- version 2 (audited)}\\[2pt]
+\large Priority with a learned effect, without hesitation or unnecessary detours}
+\author{Emiliano Rafael Renteria Flores --- \texttt{theory\_sim/v15/doc/requirements\_v15.tex}}
+\date{20 November 2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.8cm}
+
+\section*{Changes from v1}
+A four-part review (reward; sim2real; metrics and protocol; implementation) passed v1 \emph{conditional on its fixes}, all
+applied in \texttt{v15/} (lab notebook \#108). Changes are in \cam{blue}:
+\begin{enumerate}
+  \item v1's ``zero sum'' diagnosis was \textbf{wrong}: in the deployed stack priority \textbf{saves no time}; it redistributes
+        it at a loss (Sections~\ref{sec:diag},~\ref{sec:oraculo}).
+  \item Training uses \textbf{the on-board stack} (C1--C3, C5, unknown objects, arrival by believed pose, radius 0.18) and
+        \textbf{real-footprint contact}; v1's 0.46~m contact was violated by the 0.18 shield.
+  \item The right-of-way term cannot be farmed and its weight is \textbf{calibrated} by an oracle: at v1's value no
+        prioritized behaviour beats the nominal.
+\end{enumerate}
+
+\section{Corrected diagnosis}\label{sec:diag}
+\begin{enumerate}
+  \item \cam{\textbf{Negative sum.}} On the paired episodes of lab notebook \#65 the hand rule adds \textbf{+0.94~s per agent} [0.33, 1.57];
+        with 10:1 weights, $J_\sigma$ with/without rule is 1.005 [0.981, 1.032].
+  \item \cam{\textbf{Weak signal, little exploration.}} Ordering is worth $\approx0.6$ per conflict against a return deviation
+        $\approx15$ (SNR $\approx0.04$); stage-B action deviation 0.17, KL $3\cdot10^{-4}\to10^{-5}$; GAE horizon $\approx1.8$~s.
+  \item \cam{\textbf{Incentive, not channel.}} V14-M, with full control of $(v,\omega)$, was also null.
+  \item \cam{\textbf{Yielding costs both robots}} (Section~\ref{sec:oraculo}): the high-$\sigma$ robot \emph{also} arrives later
+        (29.2 $\to$ 30.0--32.8~s), since a yielding robot stays an obstacle longer.
+\end{enumerate}
+\textbf{Consequence:} for priority to have an effect (required since 13 Nov) the reward must pay for the \emph{order} itself, and
+efficiency is a \emph{bounded cost}, not a gain.
+
+\section{Requirements}\label{sec:req}
+\begin{description}[leftmargin=1.2em,style=nextline]
+  \item[RF1 --- Causal priority effect.] With $|\Delta\sigma|\ge0.5$ the higher $\sigma$ prevails more often than in the ablation
+        ($\sigma=0.5$) and with the hand rule. Variants \textbf{V15-learned} (no rule) and \textbf{V15-hand}
+        ($\alpha(\sigma)=0.5+0.5(0.5-\sigma)$); decision (author), 20 Nov.
+  \item[RF2 --- Legible.] Low $\sigma$ yields visibly; equal $\sigma$ breaks ties without blocking.
+  \item[RF3 --- No communication.] LIDAR, odometry, on-board pose, goal and own $\sigma$ only.
+  \item[RF4 --- Independent safety.] The shield gets neither $\alpha$ nor $\sigma$. \cam{Trained with the deployed layers and shield.}
+  \item[RF5 --- No hesitation.] \cam{On the \emph{decision} $\omega$ (before C2 and the shield) and the \emph{sent} $\omega$.}
+  \item[RF6 --- No detours.] \cam{Path/straight line and \emph{excess} rotation (total minus the initial turn to the goal).}
+  \item[RN1 --- Deployment.] 10~Hz on board; \cam{core p95 $<20$~ms, p99.9 $<60$~ms (now p95 9--14~ms, max 33--48~ms)}; NumPy export
+        (parity with torch $3\cdot10^{-8}$).
+  \item[RN2/RN3 --- Robustness, traceability.] Section~\ref{sec:sim2real}; Section~\ref{sec:proto}.
+\end{description}
+
+\section{Design (package \texttt{v15/})}\label{sec:mdp}
+
+\subsection{Train with the deployed stack \cam{(S2R-1, S2R-3)}}
+\begin{itemize}
+  \item \texttt{capas.py}, \textbf{shared by simulation and robot}: arrival by \emph{believed} pose ($d\le0.15$~m, still) + C3 (goal
+        occupied), C2 (no turn reversal within 3~s with a track $<1.6$~m), C1 ($v_{\min}=0.05$), C5 (escape after 2~s), unknown
+        objects as still robots. T\_INV = 0. \textbf{C4 removed.}
+  \item $R_{\text{robot}}=0.18$ in the frozen profile; $v_{\max}=0.20$.
+  \item \textbf{Contact on the oriented footprint} (CAD hull + 1~cm; front--front 0.13~m, side--side 0.24, rear--rear 0.47); walls
+        with the $R_B$ disc; proximity penalty only at $<4$~cm.
+  \item Arrival bonus only at \emph{true} goal distance $\le0.25$~m.
+\end{itemize}
+
+\subsection{Conflicts and right of way \cam{(REC-3, MET D1--D2)}}
+One definition (\texttt{conflictos.py}) on simulator poses or OptiTrack.
+\begin{itemize}
+  \item \textbf{Window} (one per pair and episode) opens at distance $<1.5$~m, both $>0.5$~m from goal, with intention
+        trajectories (straight at 0.185~m/s) meeting $0<t_{cpa}\le8$~s, $d_{cpa}\le0.8$~m; closes at $>2$~m, an arrival, or
+        distance $0.2$~m above its minimum for 5 ticks.
+  \item \textbf{Prevails}: larger progress $A_k=d_k(t_0)-d_k(t)$; difference $<0.1$~m is a tie (\emph{not} correct in RF1).
+  \item \textbf{Right of way} (learned only):
+        $\Psi_{ij}=-\lambda_c|\sigma_i-\sigma_j|\,\mathrm{clip}\!\big((A_{\text{low}}-A_{\text{high}})/0.3,0,1\big)$, paid as
+        $\Delta\Psi$ per tick to both. Per conflict $\Psi(t_{\text{close}})\le0$, so creating conflicts earns nothing.
+  \item \textbf{10:1 weights only in contested windows}, 1 elsewhere \cam{(REC-4: global 10:1 made driving slowly cheap for low
+        $\sigma$)}. Task term as in V14; $T^{\text{solo}}$ is a per-scene constant. $\lambda_c$: Section~\ref{sec:oraculo}.
+\end{itemize}
+
+\subsection{Action, observation and network}
+\begin{itemize}
+  \item \textbf{V15-$\alpha$}, $a=(a_\alpha,a_s)$: \cam{yield factor $s=\mathrm{clip}(1+0.7a_s,\,0.3,\,1/h(\alpha))$, $|\Delta s|\le0.1$
+        per tick}, scaling cruise speed with $h(\alpha)$. $a\equiv0$ gives \textbf{exactly} the nominal (bit for bit).
+  \item \textbf{V15-M}: \cam{$(c_v,c_\omega)$ tracks $(a_vV_{\max},a_\omega W_{\max})$ at 0.02~m/s and 0.06~rad/s per tick}; reversal
+        penalty $-0.5$ on the decision $\omega$.
+  \item \textbf{Observation 127} = V14's 113 ($\sigma$ at 112) + per-track $t^*$, $d^*$ and speed history by identifier + action state.
+        \textbf{Critic}: 37 + 5 for the window state.
+  \item \textbf{Shared stage A}. Stage B (same seed): learned = $\sigma$ branch with gate $(2\sigma_{ef}-1)$; hand = rule
+        $\alpha(\sigma)$ + residual branch \emph{without} $\sigma$, no right of way.
+  \item $\sigma_{ef}\to0.5$ only after 6~s blocked. Stage B: initial deviation 0.37, entropy 0.01 for the first 30~\%,
+        $\lambda_{GAE}=0.97$, $P(\sigma=0.5)=0.1$, 20~\% of episodes with equal $\sigma$.
+\end{itemize}
+
+\subsection{Scenes}
+50~\% GUI formations (\texttt{experimento.js}; 2--4 robots; 3.94~m arena; 0--3 boxes; dead robot with $p=0.3$), 50~\% V14 scenes
+($\approx72$~\% real conflicts). \cam{No curriculum} (50--100~\% more compute).
+
+\section{Sim2real randomization (from measurements)}\label{sec:sim2real}
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}lLL@{}}\toprule
+Aspect & Measured (arena 19/20 Nov) & V15 training \\\midrule
+Turn gain & r1--r3 0.95--1.06; r4 0.47 & 85~\% U[0.8, 1.25], 15~\% U[0.45, 0.8] ($<0.7$ out of contract) \\
+Dead zone & 0.03--0.05~m/s & $v$ U[0.02, 0.05]~m/s; turning in place U[0.10, 0.20]~rad/s \\
+Delay & 0.10--0.27~s & U[0.08, 0.30] (+2~\% tail) \\
+Turn inertia & 24--38$^\circ$ & plant (19/27/38$^\circ$ p5/p50/p95) \\
+Localization & map+ICP p95 5--19~cm; final 6--13~cm & map (95~\%): OU $\sigma$ U[0.015, 0.06] + bias $\le0.07$~m + jumps 0.1--0.3~m every $\sim$60~s; measured (5~\%) \\
+LIDAR & 6.5--7.7~Hz & 6.5--8~Hz \cam{(ray order fixed)} \\
+Cycle & 0.099--0.104~s & 0.10~s \cam{(v1's $\pm30$~\% had no basis)} \\
+Other robot & head only; still = structure & same + unknown objects (C\_desc) \\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Reward oracle and \texorpdfstring{$\lambda_c$}{lambda\_c}}\label{sec:oraculo}
+Scripted policies (simulator ground truth, 300 paired scenes):
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lccccc@{}}\toprule
+Policy & $P_{ok}$ & mean $T$ (s) & $J_\sigma$ & contacts & return ($\lambda_c=3$) \\\midrule
+P0 nominal & 0.40 & 28.9 & 28.8 & 0 & $-27.7$ \\
+P1 brake in conflict & 0.69 & 35.8 & 34.7 & 4 & $-36.8$ \\
+P2 slow if $\sigma<0.5$ & 0.63 & 37.2 & 33.9 & 0 & $-43.7$ \\
+P3 coordinated $\alpha$ & 0.51 & 29.7 & 29.5 & 0 & $-29.9$ \\
+P4 P3 + brake to 0.7 & 0.58 & 31.1 & 30.3 & 1 & $-29.7$ \\\bottomrule
+\end{tabular}
+\end{table}
+At $\lambda_c=3$ (v1) \textbf{no yielding policy beats the nominal}. $\Psi$ is linear in $\lambda_c$: P4$-$P0 $=-2.0$ [$-4.1$, 0.0]
+at 3; $+0.5$ [$-1.8$, 2.7] at 20; $+2.0$ [$-0.6$, 4.5] at 30; \textbf{$+4.2$ [1.2, 7.2] at 45}, always above P2.
+\textbf{$\lambda_c=45$} (approved 23 Nov); expected cost about +7~\% mean time (P4). Aggressiveness of high $\sigma$ is checked by
+the contact penalty ($-100$), the shield and the selection filter.
+
+\section{Metrics, criteria and protocol (to pre-register)}\label{sec:proto}
+\textbf{Calibration} (bank 140~M, 200 scenes per cell): $P_{ok}$ B1 0.38--0.44, B1h 0.45--0.52, V14-M 0.43--0.47; nominal
+hesitation $\approx$12--14/min (decision), $\approx$0.6--1.3/min (sent); footprint contacts 0--2~\%. v1's thresholds
+($P_{ok}\ge80$~\%, $\le2$/min, $J_\sigma\le0.95$) were unreachable; criteria are now relative to the references.
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}lLL@{}}\toprule
+Hypothesis & Simulation (banks 143~M and 144~M, both must pass; paired 97.5~\% CI) & Arena \\\midrule
+H-S (gate) & footprint contacts $\le1.5$~\%; vs B1h upper bound $\le+0.5$~pp & 0 contacts (footprint + OptiTrack) \\
+H-P1 learned & $P_{ok}-P_{ok}(\text{abl})$ lower bound $\ge+0.10$; $P_{ok}-P_{ok}(\text{B1h})$ lower bound $>0$ & $\hat P_{ok}\ge0.65$, lower bound $>0.5$ \\
+H-P2 hand & $P_{ok}-P_{ok}(\text{B1h})$ lower bound $\ge-0.05$ & descriptive \\
+RF5 & sent $\le$ B1h $+0.3$/min; decision vs B1h upper bound $\le+0.5$/min & descriptive \\
+Cost & mean $T$ / B1h upper bound $\le1.10$ (learned), $\le1.03$ (hand) & descriptive \\
+RF6 & medians $\le$ B1h $+0.05$ / $+0^\circ$ & descriptive \\
+Learned vs hand & two-sided, descriptive & descriptive \\\bottomrule
+\end{tabularx}
+\end{table}
+Paired arms: B1, B1h, V15, abl ($\sigma=0.5$), deployed V14-$\alpha$ and V14-M (obs[:113]). \textbf{Banks 140--149~M} (140
+development; 141 training; 142 validation; 143--144 confirmatory; 145 reserve). \textbf{Selection} (142~M, 1000 episodes): hard
+filters against B1h; learned $\to$ highest $P_{ok}$; hand $\to$ lowest $J_\sigma$ with $P_{ok}\ge P_{ok}(\text{B1h})-0.03$. If no
+seed passes, the model \textbf{fails}. \textbf{Arena}: $\sigma=\{1,1,0,0\}$ in a Latin square, randomized blocks; the run is the unit.
+
+\section{Compute and schedule}
+4\,500 agent-steps/s (A), 3\,900 (B). \textbf{Model $\alpha$} (3 seeds): A $3\times10$~M + B $2\times3\times10$~M + validation
+$\approx$\textbf{6.5~h}. \textbf{Model M}: A $3\times20$~M + B $2\times3\times10$~M $\approx$\textbf{8~h}. Both $\approx$14.5~h,
+CPU-bound. Physical comparison on Tuesday 24 Nov; $\alpha$ ready early Saturday, M Saturday afternoon; deployment package built
+during training; arena with V15 on Sunday or Monday \pend.
+
+\section*{Decision (author), 23 Nov 2026, and status}
+Launch the full V15 process with $\lambda_c=45$, model $\alpha$ first, then M. Pre-registration: lab notebook \#109; protocol frozen
+(\texttt{rl/results/v15/protocol.json}); training launched on 23 Nov.
+\end{document}
