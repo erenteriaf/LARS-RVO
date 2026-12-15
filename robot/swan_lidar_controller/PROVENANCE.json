@@ -1,7 +1,7 @@
 {
   "version": "1.0.2",
   "source": "lidar_arranque (development folder, not included)",
-  "authors": {"Fable": "secuencia de arranque robusto y driver ROS", "Astra": "supervisión, validación en robot3 y paquete portable"},
+  "authors": ["Emiliano Rafael Renteria Flores"],
   "verified_robot": "robot3",
   "driver_sha256": {
     "lidar_lib.py": "cf92c1788cfc3f3c0eae3315192b69db662077ed560b94afbf829764b7ff0ebc",

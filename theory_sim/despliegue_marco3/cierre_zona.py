@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""[2026-12-11 ~19:35, §133 operación, pedido del usuario: «si está en la zona, llegó»] Cierre de corrida por zona de llegada.
+"""[2026-12-11 ~19:35, §133 operación, pedido del autor: «si está en la zona, llegó»] Cierre de corrida por zona de llegada.
 
 Corre en la laptop junto a `serie133 correr`. Espera el `_lanzador.jsonl` nuevo de la corrida, lee las metas de su registro `arranque` y
 sigue las poses de OptiTrack (misma calibración que `estado`). Cuando TODOS los robots están a ≤ 0.25 m de su meta (LLEGA_PROT del

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # En el ROBOT (2026-12-10). swan-lidar.service (Restart=on-failure, 15 s) se rinde tras 3 fallos si arranca sin el LIDAR conectado
-# ("LIDAR/Hackerboard ausentes o ambiguos tras 30s" -> start-limit) y luego hace falta sudo para relanzarlo. Este drop-in quita el
+# ("LIDAR/placa de motores ausentes o ambiguos tras 30s" -> start-limit) y luego hace falta sudo para relanzarlo. Este drop-in quita el
 # límite: reintenta cada 15 s para siempre, así que al conectar el LIDAR arranca solo (su controller.py hace el arranque seguro: abre
 # el puerto una vez y espera). Mientras el LIDAR no está, el controlador sólo busca el dispositivo.
 #   sudo bash ~/lidar_reintento.sh          (deshacer: sudo rm -r /etc/systemd/system/swan-lidar.service.d/reintento.conf)

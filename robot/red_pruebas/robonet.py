@@ -16,7 +16,7 @@ Qué mide:
   reintentos, tiempo inactivo, tiempo conectado, y ping host->robot
   (latencia prom/máx, jitter, pérdida).
   En cada robot (SSH, solo lectura): si el LIDAR está enchufado (por su
-  CP2102 en /dev/serial/by-id; NO abre el puerto), si la Hackerboard está,
+  CP2102 en /dev/serial/by-id; NO abre el puerto), si la placa de motores está,
   contenedores docker (rosdev, slam), temperatura, carga, memoria y la señal
   WiFi vista desde el robot.  Con --ros: Hz de /scan dentro del contenedor.
 """
@@ -446,7 +446,7 @@ def imprimir(e):
                     dur(num(r.get("uptime_s")))), semaforo(t, 70, 85, False)),
             ])
         if filas:
-            print(tabla(filas, ["ROBOT", "SSH", "LIDAR", "Hackerboard", "contenedores", "/scan",
+            print(tabla(filas, ["ROBOT", "SSH", "LIDAR", "MCU", "contenedores", "/scan",
                                 "dBm robot", "sistema"]))
             print()
     for a in e["ausentes"]:

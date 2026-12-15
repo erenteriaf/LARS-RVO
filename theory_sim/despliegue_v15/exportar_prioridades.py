@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""[v15, 2026-11-27] Prioridad de cada robot a lo largo de cada corrida física (pedido del usuario: «anotar la prioridad que tenían los
+"""[v15, 2026-11-27] Prioridad de cada robot a lo largo de cada corrida física (pedido del autor: «anotar la prioridad que tenían los
 robots en cierto momento»). Por corrida escribe <ses>/<TAG>_prioridades.csv con una fila por tick a bordo (10 Hz):
   t_s (desde el primer ARMADO), robot, sigma (asignada), sigma_ef (efectiva: decae tras 6 s de bloqueo), estado, x_ot, y_ot, rumbo_ot
   (OptiTrack al mismo instante, alineado por UTC como analizar_arena_v15), x_bordo, y_bordo (pose creída), v, w (mando enviado).

@@ -40,7 +40,7 @@ ROBOTS = (1, 3, 4) if _SV in ('a', 'c3') else (1, 2, 3, 4)
 PUERTO = {1: 47811, 2: 47812, 3: 47813, 4: 47814}
 RSSH = str(RAIZ / 'despliegue_abordo' / 'rssh.sh')
 PY = str(RAIZ / '.venv-rl' / 'bin' / 'python')
-TOL_D, TOL_TH = 0.25, 35.0   # [20:50] más tolerancia: los robots se quedaban afinando junto a su punto (usuario)
+TOL_D, TOL_TH = 0.25, 35.0   # [20:50] más tolerancia: los robots se quedaban afinando junto a su punto (autor)
 ARGS = {'V15': ['--modo', 'alfa', '--variante', 'aprendida'], 'B1h': ['--modo', 'nominal', '--variante', 'mano']}
 PREFIJO = {'V15': 'v15x', 'B1h': 'b1hx'}
 
@@ -128,7 +128,7 @@ def nominal(far, obj, tag):
     plan = [dict(robot=r, meta=[obj[r][0], obj[r][1]], sigma=0.5) for r in far]
     ruta = SUP.SES / ('%s_plan.json' % tag)
     ruta.write_text(json.dumps(plan))
-    cmd = [PY, str(AQUI / 'lanzar_abordo_v15.py'), '--tag', tag, '--modo', 'alfa', '--variante', 'aprendida', '--plan', str(ruta),   # [20:15] traslados también con la política V15 (usuario: «no los nominales»)
+    cmd = [PY, str(AQUI / 'lanzar_abordo_v15.py'), '--tag', tag, '--modo', 'alfa', '--variante', 'aprendida', '--plan', str(ruta),   # [20:15] traslados también con la política V15 (autor: «no los nominales»)
            '--duracion', '35']
     try:
         out = subprocess.run(cmd, capture_output=True, text=True, timeout=200, cwd=str(RAIZ))

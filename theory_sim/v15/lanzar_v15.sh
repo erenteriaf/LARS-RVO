@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# [v15] Lanzador del ENTRENAMIENTO de V15 (NO se ejecuta hasta que el usuario lo indique).
+# [v15] Lanzador del ENTRENAMIENTO de V15 (NO se ejecuta hasta que el autor lo indique).
 # Uso (desde theory_sim):  bash v15/lanzar_v15.sh alfa        |  bash v15/lanzar_v15.sh alfa,mov
 # 1) pruebas (v15/tests) 2) congela rl/results/v15/protocol.json (sha256 de v15/*.py + perfil + cfg + semillas) si no existe
 # 3) orquestador desacoplado (setsid nohup): A común -> B aprendida -> B mano -> exportar -> validar -> seleccionar, por modelo.

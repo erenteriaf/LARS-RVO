@@ -1,4 +1,4 @@
-"""[v15, 2026-11-27] Serie física de V15 en la arena (pedido del usuario: «al igual que el otro día con V14 … varía geometría y
+"""[v15, 2026-11-27] Serie física de V15 en la arena (pedido del autor: «al igual que el otro día con V14 … varía geometría y
 posiciones iniciales»). Escenas generadas con LOS MISMOS generadores del entrenamiento (v15.mundo.generar_escena: formaciones de la GUI
 y familias de V14), N = 3 robots (r1, r3, r4; r2 deshabilitado) o N = 2 + el tercero como robot QUIETO (fuera del mapa: «desconocido»).
 Filtro físico: inicios, metas y quieto a ≥ 0.40 m de los puntos del mapa real (paredes + tablas de las esquinas), inicios separados
@@ -28,7 +28,7 @@ ESCENAS = [('S01', 'gui_intercambio', 3, False), ('S02', 'gui_frontal', 3, False
            ('S07', 'circulo', 3, True), ('S08', 'frontal', 2, False), ('S09', 'cruce', 2, False), ('S10', 'angulo', 2, False),
            ('S11', 'intercambio', 2, False)]
 SALIDA = AQUI / 'planes' / 'serie27'
-# [2026-11-27 ~19:15] r2 vuelve a estar disponible (pedido del usuario tras la primera corrida): serie «b» con 4 robots, N = 4 o N = 3 + el
+# [2026-11-27 ~19:15] r2 vuelve a estar disponible (pedido del autor tras la primera corrida): serie «b» con 4 robots, N = 4 o N = 3 + el
 # cuarto QUIETO; σ N = 4 → permutación de (1, 0.67, 0.33, 0). S01 (3 robots, V15) queda como corrida piloto.
 SERIES = {
     'a': dict(semilla=SEMILLA, robots=ROBOTS, escenas=ESCENAS, salida=SALIDA),
@@ -37,7 +37,7 @@ SERIES = {
                        ('T04', 'gui_rotacion', 4, False), ('T05', 'circulo', 4, False), ('T06', 'circulo', 4, True),
                        ('T07', 'gui_intercambio', 3, False), ('T08', 'gui_frontal', 3, False), ('T09', 'gui_rotacion', 3, False),
                        ('T10', 'circulo', 3, False)]),
-    # [2026-11-27 ~19:45] el usuario: «utiliza experimentos que obliguen la intersección … tenían tanto espacio que sólo fueron recto».
+    # [2026-11-27 ~19:45] el autor: «utiliza experimentos que obliguen la intersección … tenían tanto espacio que sólo fueron recto».
     # Series «c» (4 robots) y «c3» (3 robots, por si r2 no queda): sólo familias que cruzan el centro y FILTRO DE CONFLICTO forzado:
     # con trayectorias rectas a 0.185 m/s desde el arranque común, CADA robot móvil pasa a < 0.35 m (centros) de otro en el mismo instante.
     'c': dict(semilla=202611273, robots=(1, 2, 3, 4), salida=AQUI / 'planes' / 'serie27c', forzar=True,
@@ -50,7 +50,7 @@ SERIES = {
                         ('V04', 'gui_intercambio', 3, False), ('V05', 'gui_cruce', 3, False), ('V06', 'circulo', 3, True),
                         ('V07', 'frontal', 2, False), ('V08', 'intercambio', 2, False), ('V09', 'gui_intercambio', 2, False),
                         ('V10', 'cruce', 2, False)]),
-    # [2026-11-27 ~20:40] el usuario: «solo usamos v15». Serie «c2»: 11 escenas MÁS de cruce forzado (sólo V15; con U02–U10 suman 20 + U01)
+    # [2026-11-27 ~20:40] el autor: «solo usamos v15». Serie «c2»: 11 escenas MÁS de cruce forzado (sólo V15; con U02–U10 suman 20 + U01)
     'c2': dict(semilla=202611275, robots=(1, 2, 3, 4), salida=AQUI / 'planes' / 'serie27c2', forzar=True, solo=('V15',),
                escenas=[('W01', 'gui_cruce', 4, False), ('W02', 'circulo', 4, False), ('W03', 'gui_intercambio', 4, False),
                         ('W04', 'gui_cruce', 4, False), ('W05', 'circulo', 4, False), ('W06', 'gui_intercambio', 4, False),

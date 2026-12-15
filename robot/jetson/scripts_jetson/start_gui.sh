@@ -10,7 +10,7 @@ if ! docker ps --format '{{.Names}}' | grep -qx rosdev; then
 fi
 
 if [ ! -e /dev/diff_robot_mcu ]; then
-    echo "AVISO: /dev/diff_robot_mcu no existe -- la Hackerboard no esta conectada."
+    echo "AVISO: /dev/diff_robot_mcu no existe -- la placa de motores no esta conectada."
     echo "       La consola va a levantar igual, pero sin telemetria."
 fi
 
@@ -26,7 +26,7 @@ ros2 run micro_ros_agent micro_ros_agent serial --dev /dev/diff_robot_mcu -b 921
 "
 sleep 8
 if docker exec rosdev grep -q 'session established' /tmp/agent.log 2>/dev/null; then
-    echo "   sesion con la Hackerboard establecida"
+    echo "   sesion con la placa de motores establecida"
 else
     echo "   AVISO: sin sesion; revisa el cable y la alimentacion"
 fi

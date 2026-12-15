@@ -1,5 +1,5 @@
 """[V14] COPIA de despliegue_v12d/marcos.py (2026-11-14), sin cambios de código.
-Marcos y tiempos del controlador v12d (findings §AAAAAA-28; astra 0126 B3/B4/I4). Sin ROS.
+Marcos y tiempos del controlador v12d (findings §AAAAAA-28; auditoría 0126 B3/B4/I4). Sin ROS.
 
 - Transformaciones planas (x, y, yaw) desde cuaterniones VALIDADOS: norma ~1 e inclinación <= TILT_MAX (si no, ValueError).
 - Árbol estático: la cadena frame_del_scan -> ... -> base se compone por el ancestro común, sin sustituciones silenciosas.

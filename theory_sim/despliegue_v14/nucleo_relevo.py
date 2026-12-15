@@ -1,6 +1,6 @@
 """[V14] COPIA de despliegue_v12d/nucleo_relevo.py (2026-11-14): cambia el paquete importado (despliegue_v14) y, desde el
 2026-11-15 (revisión, menor del punto 6), `armar` debe declarar `version` == protocolo.VERSION (si no: FALLO enclavado).
-Núcleo del relevo v12d, SIN ROS (findings §AAAAAA-28; astra 0126 B1, B6, B7). Lo usan relevo_control_humble.py (ROS 2 Humble)
+Núcleo del relevo v12d, SIN ROS (findings §AAAAAA-28; auditoría 0126 B1, B6, B7). Lo usan relevo_control_humble.py (ROS 2 Humble)
 y relevo_falso.py (ensayo en seco), así el ensayo en seco ejercita el mismo transporte, validación y ALTO. Python 3.10, sólo
 biblioteca estándar.
 
@@ -12,7 +12,7 @@ Contrato de seguridad:
     Sólo ARMADO con un mando vigente publica no-cero. Volver a mover exige una sesión NUEVA (otra conexión) y otro 'armar'.
   - Vigencia del mando: now − t_env <= STALE, con t_env = monotónico del controlador al CREAR el mando (reloj común verificado
     al armar). Parsear un mando viejo no lo rejuvenece. Además cada mando trae 'obs' (recepción EN EL RELEVO del dato más viejo
-    que entró al plan): si now − obs > OBS_MAX se descarta al aceptarlo Y deja de publicarse al vencer (v3, astra 0128 I6).
+    que entró al plan): si now − obs > OBS_MAX se descarta al aceptarlo Y deja de publicarse al vencer (v3, auditoría 0128 I6).
   - Un propietario por sesión: un segundo cliente se rechaza; cada mensaje y desconexión comprueban su generación.
   - Validación ANTES de saturar; mando inválido -> FALLO enclavado y cero.
   - ACK de ALTO (al controlador o al puerto de ALTO) sólo DESPUÉS de publicar un cero con el estado ya enclavado.

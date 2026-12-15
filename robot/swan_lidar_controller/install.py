@@ -104,7 +104,7 @@ def preflight(args):
     all_devices = devices()
     mcu_path = Path(args.mcu).resolve()
     m = [d for d in all_devices if Path(d['dev']).resolve()==mcu_path]
-    if len(m)!=1: raise ValueError('No se identifica la Hackerboard: indique --mcu con su ruta estable')
+    if len(m)!=1: raise ValueError('No se identifica la placa de motores: indique --mcu con su ruta estable')
     serial = args.lidar_serial
     if serial is None:
         other = [d for d in all_devices if d['vendor']=='10c4' and d['product']=='ea60' and d['serial'] != m[0]['serial']]

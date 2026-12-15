@@ -120,7 +120,7 @@ def correr(brazo, sentido):
         tag = nuevos[-1][:-len('_lanzador.jsonl')]
         go = sup.SES / ('%s_go.json' % tag)
         print('barrera:', go.read_text() if go.exists() else 'sin registro de GO', flush=True)
-        if os.environ.get('SERIE_RAPIDA') == '1':       # [11-dic ~20:00, usuario: «reduce el tiempo entre corridas»]
+        if os.environ.get('SERIE_RAPIDA') == '1':       # [11-dic ~20:00, autor: «reduce el tiempo entre corridas»]
             subprocess.Popen(['nice', '-n', '10', PY, '-m', 'despliegue_marco3.analisis.analizar_fisico_m3', '--tags', tag],
                              cwd=RAIZ, stdout=open(sup.SES / ('%s_validez.out' % tag), 'w'), stderr=subprocess.STDOUT,
                              start_new_session=True)

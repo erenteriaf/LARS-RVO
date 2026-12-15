@@ -6,7 +6,7 @@
         python3 - robot2 /robot2/odom 60"' < grabar_robot.py > robot2.csv
 
 Columnas: t_pared (s, reloj del robot), tipo (odom|m2o), x, y, yaw, v, w
-  odom: pose odom->base_link de la Hackerboard; m2o: map->odom de slam_toolbox.
+  odom: pose odom->base_link de la placa de motores; m2o: map->odom de slam_toolbox.
   pose de SLAM en su mapa = m2o ⊕ odom.
 """
 import math

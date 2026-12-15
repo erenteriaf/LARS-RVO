@@ -1,4 +1,4 @@
-"""v12b_v3: geometría (v12b + arreglos C1 y C2 de astra, v12b/AUDITORIA_astra.md; v3: control NH sin la singularidad D1).
+"""v12b_v3: geometría (v12b + arreglos C1 y C2 de la auditoría de v12b; v3: control NH sin la singularidad D1).
 
 1. `u_vector_side`: la corrección mínima de RVO2 (copia de v12.orca_dd.u_vector) con COMPROMISO DE LADO. En el caso de proyección
    sobre una pata del VO, RVO2 elige la pata por el signo de det(rp, w). Aquí se conserva el lado previo `pref` (+1 izquierda,

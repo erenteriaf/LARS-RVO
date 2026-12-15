@@ -80,7 +80,7 @@ class PercepCfg:
     K_GIRO: float = 0.10          # [fase 2b] umbrales de «móvil» compensados por el giro propio: desplazamiento > D_MOV + K_GIRO·r·|Δθ|
                                   # (|Δθ| = giro propio de odometría desde el ancla, r = rango medio de la pista); un objeto quieto a
                                   # rango r parece moverse r·e·|Δθ| si la escala de giro de la odometría tiene error e (r1solo_212107)
-    K_GIRO_V: float = 0.03        # [fase 2b; 0.03 por decisión de Claude] V_MOV + K_GIRO_V·r·|ω_propia|
+    K_GIRO_V: float = 0.03        # [fase 2b; 0.03 por decisión de diseño] V_MOV + K_GIRO_V·r·|ω_propia|
     T_KEEP: float = 1.5
     Q_ACC: float = 1.0            # [sim + P1] ruido de proceso (m/s²): con 0.1 la velocidad estimada se retrasa y en el frontal
                                   # nominal hubo contacto en 10 de 20 semillas (0 de 20 con 1.0); P1 sigue pasando

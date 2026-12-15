@@ -1,4 +1,4 @@
-"""Detección del otro SWAN en un barrido LIDAR 2D (despliegue v12d; findings §AAAAAA-25/26/28; astra 0126 B8).
+"""Detección del otro SWAN en un barrido LIDAR 2D (despliegue v12d; findings §AAAAAA-25/26/28; auditoría 0126 B8).
 
 El LIDAR de un SWAN ve la CABEZA del otro (RPLIDAR, Ø72 mm) con pocos retornos (MEASUREMENT_LOG M12: 1–3 a ~0.9 m), pero puede ver
 más cuando está cerca o con otra rejilla. Criterio: un CÚMULO de retornos consecutivos (salto de rango < SALTO entre vecinos) que es

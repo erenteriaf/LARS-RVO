@@ -1,5 +1,5 @@
 [Unit]
-Description=Agente micro-ROS para la Hackerboard (serial 921600)
+Description=Agente micro-ROS para la placa de motores (serial 921600)
 After=docker.service network-online.target
 Requires=docker.service
 

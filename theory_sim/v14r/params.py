@@ -1,7 +1,7 @@
 """V13: parámetros del simulador, la percepción, N13 y E13 (v13/ESPEC_IMPLEMENTACION.md §1; v13/doc/modelo_v13.tex tabla 4).
 
 Clases de cada valor:
-  [esp]      fijado por la especificación (incluye las decisiones del usuario del 2026-11-12: V_MAX ∈ {0.20, 0.30}, W_MAX = 1.2)
+  [esp]      fijado por la especificación (incluye las decisiones del autor del 2026-11-12: V_MAX ∈ {0.20, 0.30}, W_MAX = 1.2)
   [11-nov]   medido en la prueba física del 2026-11-11 (findings §AAAAAA-37); una corrida, se usa como RANGO
   [cand]     candidato de desarrollo (decisión de implementación, se congela con el protocolo)
 Nada de esto es un protocolo congelado.
@@ -318,7 +318,7 @@ def sortear_robot(rng, estrato):
                        p_w_rango=(0.4, 0.7) if estrato == 'medido' else (0.4, 1.0), racha=(3.0, 8.0),
                        tasa_trans=_u(rng, 0.1, 0.3) if estrato == 'medido' else _u(rng, 0.0, 0.3))
     if estrato == 'medido':
-        # fase 1b paso 4: localización externa (decisión L1 del usuario: OptiTrack); los saltos quedan en el estrato «pose»
+        # fase 1b paso 4: localización externa (decisión L1 del autor: OptiTrack); los saltos quedan en el estrato «pose»
         R.loc = _loc_aleatoria(rng, 'externa')
     else:
         R.loc = _loc_aleatoria(rng, None)

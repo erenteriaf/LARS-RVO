@@ -36,7 +36,7 @@ def validate(c):
         if not re.fullmatch(r'[A-Za-z0-9_.-]+', c[key]):
             raise ValueError('serie USB inválida: ' + key)
     if c['lidar_serial'] == c['mcu_serial']:
-        raise ValueError('LIDAR y Hackerboard no pueden tener la misma serie')
+        raise ValueError('LIDAR y placa de motores no pueden tener la misma serie')
     if not re.fullmatch(r'[A-Za-z0-9_./:@+-]+', c['image']) or c['image'].startswith('-'):
         raise ValueError('referencia de imagen inválida')
     for key in ('laser_yaw', 'laser_z'):
@@ -76,7 +76,7 @@ def select_pair(found, lidar_serial, mcu_serial):
         return candidates[0]
     lidar, mcu = unique(lidar_serial), unique(mcu_serial)
     if lidar['dev'] == mcu['dev'] or lidar['usb'] == mcu['usb']:
-        raise ValueError('ABORTO: puerto del LIDAR coincide con Hackerboard')
+        raise ValueError('ABORTO: puerto del LIDAR coincide con la placa de motores')
     return lidar, mcu
 
 
@@ -179,7 +179,7 @@ def serve(c):
             try:
                 pair = select_pair(devices(), c['lidar_serial'], c['mcu_serial']); break
             except ValueError: time.sleep(1)
-        if pair is None: raise RuntimeError('LIDAR/Hackerboard ausentes o ambiguos tras 30s')
+        if pair is None: raise RuntimeError('LIDAR/placa de motores ausentes o ambiguos tras 30s')
         lidar, _ = pair
         for service in ('gpsd.service', 'gpsd.socket'):
             if run(['systemctl', 'is-active', service], check=False).stdout.strip() == 'active':

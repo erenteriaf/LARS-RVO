@@ -22,7 +22,7 @@ SES = RAIZ / 'despliegue_v14' / 'registros' / os.environ['SWAN_SESION']
 LOGS = Path(__file__).resolve().parent / 'logs'
 TOL = 0.25          # §132: radio de LLEGO, rumbo libre
 
-# §132, 19:55: r1 se apagó (batería) ⇒ el usuario sigue con r2, r3, r4. Con `export SERIE132_SIN_R1=1` (NO uses SWAN_ROBOTS: el congelado
+# §132, 19:55: r1 se apagó (batería) ⇒ el autor sigue con r2, r3, r4. Con `export SERIE132_SIN_R1=1` (NO uses SWAN_ROBOTS: el congelado
 # comparadores/corrida.py sólo acepta 1,2,3,4 o 1,3,4) se parchean EN MEMORIA comparadores.corrida.ROBOTS = (2,3,4) y plan_de → planes sin r1
 # de esta carpeta (mismas esquinas, metas y σ que los congelados de 4 robots). Ningún archivo congelado cambia.
 sys.path.insert(0, str(RAIZ))
@@ -83,7 +83,7 @@ def correr(brazo, sentido):
         print('Con SERIE132_SIN_R1=1 usa serie132/correr_hasta_llegar.py (aplica el plan sin r1 en el mismo proceso).')
         return 2
     if estado(sentido, brazo):
-        print('NO SE LANZA: hay robots fuera de %.2f m (posicionar o pedir al usuario que los acerque)' % TOL)
+        print('NO SE LANZA: hay robots fuera de %.2f m (posicionar o pedir al operador que los acerque)' % TOL)
         return 3
     LOGS.mkdir(exist_ok=True)
     log = LOGS / ('%s_%s.log' % (brazo.replace('|', '_'), sentido))

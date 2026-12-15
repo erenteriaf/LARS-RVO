@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""[2026-12-11 §133 operación, pedido del usuario] Control manual con teclado de UN robot, entre corridas. MUEVE MOTORES.
+"""[2026-12-11 §133 operación, pedido del autor] Control manual con teclado de UN robot, entre corridas. MUEVE MOTORES.
 Usa el mismo puente a bordo que posicionar_ot (vigilante 0.35 s, corte por LIDAR frontal < 0.25 m, sin reversa).
   .venv-rl/bin/python -m despliegue_marco3.teleop_teclado 3 [ida|regreso]
 Teclas: w avanzar · a/d girar en el sitio izq/der · q/e avanzar girando izq/der · espacio parar · +/- velocidad · x salir

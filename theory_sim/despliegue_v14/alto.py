@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """[V14] COPIA de despliegue_v12d/alto.py (2026-11-14): sólo cambia el paquete importado.
-ALTO de emergencia (findings §AAAAAA-28; astra 0126 B6): pide ALTO a cada relevo por su puerto de ALTO (control + 1000) y espera
+ALTO de emergencia (findings §AAAAAA-28; auditoría 0126 B6): pide ALTO a cada relevo por su puerto de ALTO (control + 1000) y espera
 su confirmación, que el relevo sólo manda DESPUÉS de publicar un cero con el ALTO ya enclavado. Informa qué robot confirmó.
 Una confirmación TCP/DDS no demuestra ruedas detenidas: mira el robot. Código de salida 0 sólo si TODOS confirmaron."""
 import argparse
@@ -41,7 +41,7 @@ def main(argv=None):
     todos = True
     res = {}
     hilos = [threading.Thread(target=lambda p=p: res.__setitem__(p, alto(p, a.motivo))) for p in a.puertos]
-    for h in hilos:                                      # pide ALTO a TODOS a la vez (astra 0128 I6): no espera el ACK del primero
+    for h in hilos:                                      # pide ALTO a TODOS a la vez (auditoría 0128 I6): no espera el ACK del primero
         h.start()
     for h in hilos:
         h.join()

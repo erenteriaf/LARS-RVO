@@ -15,7 +15,7 @@ final de su A) -> exportación .npz de cada semilla -> validación -> selección
 - Verifica el protocolo congelado antes de CADA bloque (desactivable sólo para la prueba de humo). No evalúa en 135–136 M.
 - Las bases de semillas son un parámetro (`semillas`); la prueba de humo usa 130 9xx xxx y no toca 131–134 M.
 
-Uso (lo lanza Claude tras congelar):
+Uso (se lanza tras congelar):
   .venv-rl/bin/python -m v13b.orquestador --pasos_A N --pasos_B M [--n_val 1000] [--modelos alfa,mov] [--base rl/results/v14]
 """
 import os

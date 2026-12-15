@@ -8,9 +8,9 @@ Cada robot corre a bordo relevo + controlador_v14 con --fuente-pose mapa (ICP co
 La laptop sólo:
   1. lee OptiTrack al arrancar y le da a cada robot su pose inicial (--pose-inicial), su meta y la orden de arrancar (todos a la vez);
   2. mantiene en cada robot un archivo de RESCATE con su pose de OptiTrack (~2 Hz) que el robot lee ÚNICAMENTE si lleva > 1 s sin
-     localizarse (decisión del usuario: OptiTrack sólo ayuda al inicio y cuando el robot se pierde; cada uso queda contado a bordo);
+     localizarse (decisión del autor: OptiTrack sólo ayuda al inicio y cuando el robot se pierde; cada uso queda contado a bordo);
   3. mide con OptiTrack y, como paro de emergencia, manda ALTO a todos si dos robots quedan a < --umbral m entre centros, si uno sale
-     de la geocerca, si OptiTrack se congela o si el usuario pulsa Ctrl-C.
+     de la geocerca, si OptiTrack se congela o si el operador pulsa Ctrl-C.
 La vigilancia usa sólo POSICIONES (no se cae si Motive marca inclinado un cuerpo).
 
 Uso (desde theory_sim):
@@ -107,7 +107,7 @@ def main():
                     help='C3: radio (m) alrededor de la meta en que una pista la «ocupa» (v14r: 0.5; 0.35 evita tomar la tabla de la esquina por robot)')
     ap.add_argument('--con-bloqueos', action='store_true',
                     help='vuelve a los bloqueos anteriores (FALLO por ticks lentos, datos > 0.5 s, T_INV 3 s, ALTO automático de la laptop). '
-                         'Por omisión (pedido del usuario 2026-11-19): SIN bloqueos; sólo Ctrl-C detiene a todos')
+                         'Por omisión (pedido del autor 2026-11-19): SIN bloqueos; sólo Ctrl-C detiene a todos')
     ap.add_argument('--registrar-barridos', action='store_true', help='guardar barridos crudos a bordo (más CPU y SD)')
     a = ap.parse_args()
     if (a.modo is None) == (a.metodo is None):
@@ -227,7 +227,7 @@ def main():
                 raise RuntimeError('plazo total excedido')
             time.sleep(0.05)
     except KeyboardInterrupt:
-        motivo = 'Ctrl-C del usuario'
+        motivo = 'Ctrl-C del operador'
     except Exception as e:                                     # noqa: BLE001
         motivo = str(e)
     finally:

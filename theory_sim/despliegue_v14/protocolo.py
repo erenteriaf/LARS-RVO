@@ -3,7 +3,7 @@ Protocolo TCP común del despliegue v12d (relevo <-> controlador <-> alto). Sól
 Humble (Python 3.10) y en theory_sim/.venv-rl.
 
 Líneas JSON ESTRICTAS (sin NaN/Infinity; un número que desborda a infinito, p. ej. 1e309, se rechaza). Los campos numéricos se
-validan como finitos ANTES de cualquier saturación (astra 0126 B1).
+validan como finitos ANTES de cualquier saturación (auditoría 0126 B1).
 
 Relevo -> controlador:
   hola{robot, version, ses, gen, vmax, wmax, stale, periodo, mono, topicos}   rechazo{motivo}   armado{ses}
@@ -23,7 +23,7 @@ VERSION = 'v14-despliegue-1'
 MAX_LINE_CTL = 4096          # bytes por línea hacia el relevo (armar, cmd, stop, alto)
 MAX_LINE_TEL = 1 << 17       # bytes por línea hacia el controlador (un barrido de hasta ~4096 elementos)
 ALTO_OFFSET = 1000           # puerto de ALTO = puerto de control + 1000
-VMAX_MAX = 0.30              # m/s: V14 admite hasta 0.30 (el usuario quiere llegar a 0.30); (0, VMAX_MAX]
+VMAX_MAX = 0.30              # m/s: V14 admite hasta 0.30 (el autor quiere llegar a 0.30); (0, VMAX_MAX]
 WMAX_MAX = 1.5               # rad/s: (0, WMAX_MAX]
 
 

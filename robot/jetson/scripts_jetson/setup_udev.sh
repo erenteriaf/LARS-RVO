@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Detecta los seriales del RPLIDAR y de la Hackerboard e instala las reglas udev.
+# Detecta los seriales del RPLIDAR y de la placa de motores e instala las reglas udev.
 # Ambos son CP210x (10c4:ea60), asi que hay que conectarlos DE UNO EN UNO.
 #
 # OBSOLETO -- NO USAR. Escribe /etc/udev/rules.d/99-diff-robot.rules (archivo
@@ -42,7 +42,7 @@ leer_uno() {
 
 echo "=== Deteccion de seriales ==="
 LIDAR_SERIAL=$(leer_uno "el RPLIDAR A1M8" | tail -1)
-MCU_SERIAL=$(leer_uno "la Hackerboard ESP32" | tail -1)
+MCU_SERIAL=$(leer_uno "la placa de motores ESP32" | tail -1)
 
 if [ "$LIDAR_SERIAL" = "$MCU_SERIAL" ]; then
     echo "ERROR: ambos reportan el mismo serial ($LIDAR_SERIAL)."

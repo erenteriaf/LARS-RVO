@@ -44,5 +44,5 @@ if __name__ == '__main__':
         k = int(np.argmax(e > 0.10)) if (e > 0.10).any() else None
         print(f"{tag} r{r}: error med {np.median(e):.3f} p95 {np.percentile(e,95):.3f} máx {e.max():.3f} m | final {e[-1]:.3f}"
               + (f" | > 10 cm desde t={Tb[k]-Tb[0]:.1f}s en real ({x[k]:.2f},{y[k]:.2f})" if k is not None else ""))
-        np.save(f"/tmp/claude-1000/-home-erenteria--claude-spares-spare-iuwD5J/ca607cdf-5ba9-4176-8361-a98580483ec8/scratchpad/err_{tag}_r{r}.npy",
+        np.save(f"/tmp/err_{tag}_r{r}.npy",
                 np.column_stack([Tb - Tb[0], x, y, Pb[:, 0], Pb[:, 1], Pb[:, 2], e]))

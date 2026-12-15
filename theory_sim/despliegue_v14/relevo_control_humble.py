@@ -5,7 +5,7 @@ Corre en un contenedor ros:humble-ros-base (nunca Jazzy contra los robots). Este
 validación, ALTO y perro guardián está en nucleo_relevo.py (la misma que usa el relevo falso del ensayo en seco).
 
 - Reenvía scan, odom, TF dinámico y estático CON sus sellos y frames originales, más el instante de recepción (monotónico y reloj
-  ROS del mismo momento) para que el controlador alinee tiempos (astra 0126 B3/B4). Los callbacks sólo encolan: el envío TCP es
+  ROS del mismo momento) para que el controlador alinee tiempos (auditoría 0126 B3/B4). Los callbacks sólo encolan: el envío TCP es
   de otro hilo y no puede bloquear el ejecutor (B7).
 - Publica /cmd_vel (QoS profundidad 1) desde un único timer de 20 Hz: no-cero SÓLO con sesión ARMADA y un mando vigente
   (edad desde su creación <= 0.25 s); ceros en cualquier otro caso (B1/B6/B7).

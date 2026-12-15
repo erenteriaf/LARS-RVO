@@ -209,7 +209,7 @@ class Episodio:
         self.w_hat = N * w / w.sum()
         self.robots = [PR.sortear_robot(rng, cfg.estrato) for _ in range(self.n_rob)]
         self.baja_vis = False
-        # fase 1b paso 2: V_MAX según la visibilidad (condición física declarada al usuario). En «mezcla», «medido» y «baja_vis» el
+        # fase 1b paso 2: V_MAX según la visibilidad (condición física declarada al autor). En «mezcla», «medido» y «baja_vis» el
         # episodio es de visibilidad baja con p = 0.25 (siempre en «baja_vis»): cada robot es «poco» con p = 0.5 (al menos uno) y
         # V_MAX = 0.13; si no, todos «visible» y V_MAX ∈ {0.20, 0.30}. En los demás estratos, todos «visible».
         if cfg.estrato in ('mezcla', 'medido', 'baja_vis'):

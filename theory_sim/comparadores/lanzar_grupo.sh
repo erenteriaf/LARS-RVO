@@ -7,7 +7,7 @@
 #       robot3:47813:1.5,0:0.5:17:0.1:0.03:0.942758,-0.068114,0.326447,-0.000015 \
 #       robot4:47814:-1.5,0:0.5:15:0.75:0.02 -- --rayos-invertidos
 # METODO: orca | avocado | bbpso | bbpso_voraz.  CONFIG: literal | reajustado (comparadores/configs.py, §AAAAAA-94).  σ sólo la usa bbpso (prioridad P_i del artículo del profesor).
-# SIN escudo, SIN supervisor, SIN geocerca ni paro por proximidad (métodos puros; decisión del usuario 2026-11-18).
+# SIN escudo, SIN supervisor, SIN geocerca ni paro por proximidad (métodos puros; decisión del autor 2026-11-18).
 # Detener: `touch ../despliegue_v14/ALTO` (para TODOS) o ../despliegue_v14/alto.sh PUERTO...; corte físico a la mano.
 # Requisitos: relevos corriendo (../despliegue_v14/relevo.sh robotN PUERTO --vmax V_MAX --wmax 1.2 ...), robots en sus inicios,
 # archivo ../despliegue_v14/ALTO borrado. Registros: registros/grupo_<metodo>_<config>_<fecha>/.

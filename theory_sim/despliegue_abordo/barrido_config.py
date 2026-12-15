@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""[2026-11-19] Barrido de configuraciones del Intercambio diagonal ×4 a bordo (pedido del usuario: probar modelos α y M y configuraciones hasta
+"""[2026-11-19] Barrido de configuraciones del Intercambio diagonal ×4 a bordo (pedido del autor: probar modelos α y M y configuraciones hasta
 encontrar la mejor). Corre una configuración tras otra alternando ida y regreso (cada corrida empieza donde terminó la anterior), comprueba con
 OptiTrack antes de cada corrida que los 4 robots estén en sus esquinas de inicio (< 0.40 m) y se detiene si alguno no llega o si algo falla.
 Tras cada corrida baja los registros de los robots y agrega una fila de métricas a comparacion/barrido.csv.

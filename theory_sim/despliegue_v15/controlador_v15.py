@@ -89,7 +89,7 @@ def parse_args(argv=None):
                     help='[mapa] puntos fijos de la arena en el marco de OptiTrack (arena_loc/mapa_icp.py)')
     ap.add_argument('--pose-inicial', help='[mapa] x,y,rumbo_grados al inicio (de OptiTrack, sólo para ubicarse)')
     ap.add_argument('--sin-bloqueos', action='store_true',
-                    help='[2026-11-19, pedido del usuario] sin FALLO por ticks lentos ni por saltos de odometría; datos viejos tolerados '
+                    help='[2026-11-19, pedido del autor] sin FALLO por ticks lentos ni por saltos de odometría; datos viejos tolerados '
                          'hasta 2 s (en vez de 0.3–0.5 s). Siguen: escudo E13 (parte del modelo), ALTO manual y llegada')
     ap.add_argument('--t-inv-nominal', type=float, default=None,
                     help='s; bloqueo de inversiones de giro DENTRO del nominal (perfil v14 = 3 s). 0 = sin bloqueo')

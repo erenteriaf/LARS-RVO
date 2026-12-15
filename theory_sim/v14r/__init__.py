@@ -1,4 +1,4 @@
-"""V14r: copia de v13b con los MARGENES de seguridad a la mitad (decisión del usuario, 2026-11-18, tras la arena del 17).
+"""V14r: copia de v13b con los MARGENES de seguridad a la mitad (decisión del autor, 2026-11-18, tras la arena del 17).
 
 Diferencias respecto de v13b (y NADA MÁS del comportamiento; R_B = 0.2301 m NO cambia):
   params.C0            0.05  -> 0.025   margen sobre el cuerpo en el escudo y en las restricciones duras del nominal

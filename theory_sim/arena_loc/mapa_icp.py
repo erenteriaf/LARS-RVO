@@ -4,7 +4,7 @@ Motivo (findings §AAAAAA-96/97): la arena real no es un rectángulo (cajas pega
 localizador de rectángulo (fuente_v14.FuenteArena) rechaza o desliza la pose en la mitad izquierda. Aquí el robot compara cada barrido con
 un mapa de puntos fijo (construido una vez con barridos quietos + pose de OptiTrack) y corrige su pose propagada por odometría.
 
-OptiTrack sólo AYUDA (decisión del usuario 2026-11-19): da la pose inicial (--pose-inicial) y una pose de rescate cuando el robot pierde la
+OptiTrack sólo AYUDA (decisión del autor 2026-11-19): da la pose inicial (--pose-inicial) y una pose de rescate cuando el robot pierde la
 localización (archivo escrito por la laptop; el robot SÓLO lo lee si lleva > T_RESCATE s sin corrección). Cada uso queda contado.
 
 Interfaz igual a FuenteArena (la usa controlador_v14 con --fuente-pose mapa): barrido(d, poses, tf), pose(ahora, odom), ultima_correccion.
@@ -188,7 +188,7 @@ class FuenteMapa:
                 info.update(ok=True, motivo='rumbo buscado (+%d°): %s' % (30 * mejor[1], info['motivo']), rms=res['rms'], n=res['n'],
                             frac=res['frac'], cond=res['cond'])
         if not aceptar and fuente == 'rescate':
-            # perdido y el ICP tampoco fija la pose desde la de rescate: se toma la de OptiTrack tal cual (decisión del usuario: OptiTrack
+            # perdido y el ICP tampoco fija la pose desde la de rescate: se toma la de OptiTrack tal cual (decisión del autor: OptiTrack
             # ayuda cuando el robot no se encuentra)
             res = dict(res, pose=pred)
             aceptar = True

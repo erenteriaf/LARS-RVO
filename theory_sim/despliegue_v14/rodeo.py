@@ -1,6 +1,6 @@
 """Salida de atascos (C4): submeta lateral cuando el robot no avanza hacia su meta. Sin E/S ni ROS: puro y probable con casos sintéticos.
 
-Versión de astra (rodeo.submeta, conservada abajo): submeta única tras INMOVILIDAD de 4 s. Versión 2026-11-18 (`Rodeo`):
+Versión original (rodeo.submeta, conservada abajo): submeta única tras INMOVILIDAD de 4 s. Versión 2026-11-18 (`Rodeo`):
   * no-progreso = la distancia a la meta no baja >= MEJORA (5 cm) en VENTANA (4 s) sin haber llegado (no sólo inmovilidad: también
     oscilar, dar vueltas o gatear sin acercarse);
   * primera acción: submeta lateral (a 0.4–0.6 m, 60° o 90° a cada lado del rumbo a la meta) hacia el lado MÁS LIBRE del último barrido
@@ -161,7 +161,7 @@ class Rodeo:
         return dict(intentos=self.intentos, agotado=self.agotado, submeta=self.sub, lado=self.lado)
 
 
-# ---------------------------------------------------------------- versión de astra (2026-11-17), conservada sin cambios
+# ---------------------------------------------------------------- versión original (2026-11-17), conservada sin cambios
 def submeta(pose, meta, scan, tf):
     x, y, yaw = pose
     objetivo = math.atan2(meta[1] - y, meta[0] - x)

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Endurece la base de comunicacion Jetson <-> Hackerboard. Correr con sudo.
+# Endurece la base de comunicacion Jetson <-> placa de motores. Correr con sudo.
 set -uo pipefail
 [ "$(id -u)" -eq 0 ] || { echo "corre esto con sudo"; exit 1; }
-echo "== 1/3 quitando a gpsd de encima del puerto de la Hackerboard =="
+echo "== 1/3 quitando a gpsd de encima del puerto de la placa de motores =="
 # /lib/udev/rules.d/60-gpsd.rules linea 44 casa 10c4:ea60 (el CP210x) y lanza
 # gpsdctl@, que le entrega el puerto a gpsd.
 #
@@ -22,7 +22,7 @@ systemctl disable --now gpsd.socket gpsd.service 2>/dev/null
 udevadm control --reload-rules && udevadm trigger --subsystem-match=tty
 udevadm settle                        # sin esto el ls de abajo corre antes de tiempo
 echo "   gpsd.socket: $(systemctl is-enabled gpsd.socket 2>/dev/null || echo deshabilitado)"
-ls -l /dev/diff_robot_mcu 2>/dev/null || echo "   AVISO: symlink ausente (Hackerboard desconectada?)"
+ls -l /dev/diff_robot_mcu 2>/dev/null || echo "   AVISO: symlink ausente (placa de motores desconectada?)"
 
 echo "== 2/3 reloj: fake-hwclock para el arranque en frio =="
 # El RTC de la Nano no tiene pila: tras un corte total arranca en 1970/1999 y

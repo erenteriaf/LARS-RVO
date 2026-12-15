@@ -26,7 +26,7 @@ MARGEN_CIERRE = 0.2
 N_CIERRE = 5
 M_PREV = 0.3
 M_EMPATE = 0.1
-LAMBDA_C = 45.0         # [v15] calibrado con el oráculo (oraculo.py, §AAAAAA-109): con 3 ninguna cesión gana al nominal; aprobado por el usuario 2026-11-23
+LAMBDA_C = 45.0         # [v15] calibrado con el oráculo (oraculo.py, §AAAAAA-109): con 3 ninguna cesión gana al nominal; aprobado por el autor 2026-11-23
 N_PRIV = 5
 
 

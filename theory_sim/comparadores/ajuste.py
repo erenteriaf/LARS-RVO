@@ -1,4 +1,4 @@
-"""Reajuste de los comparadores a la arena SWAN con el PROCEDIMIENTO DE AJUSTE de cada artículo (decisión del usuario 2026-11-18:
+"""Reajuste de los comparadores a la arena SWAN con el PROCEDIMIENTO DE AJUSTE de cada artículo (decisión del autor 2026-11-18:
 «Literal + reajustado»). Prerregistro: findings §AAAAAA-93. Simulación SWAN (sim_swan, métodos puros), banco de AJUSTE 130 970 000 + k,
 los MISMOS N_EP episodios pareados en cada evaluación, MISMO presupuesto (N_EVAL evaluaciones) y MISMO criterio para los tres:
 
