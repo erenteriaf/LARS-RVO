@@ -1,7 +1,8 @@
 # 1.0.2
 
-Excepción explícita --allow-shared-container para rosdev antiguo: comprueba que no tiene abierto el puerto LIDAR. Sin excepción rechaza /dev global como antes.
+Explicit --allow-shared-container exception for the old rosdev: checks that it does not hold the LIDAR port open. Without it,
+global /dev is still refused.
 
 # 1.0.1
 
-Verificación respeta odom_topic configurado (/odom en robot1). Driver sin cambios.
+Verification uses the configured odom_topic (/odom on robot1). Driver unchanged.

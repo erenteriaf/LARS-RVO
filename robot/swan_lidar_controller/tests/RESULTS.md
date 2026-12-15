@@ -1,14 +1,11 @@
-# Validación 17 noviembre2026
+# Validation, 17 Nov 2026
 
-- 17 pruebas unitarias: PASS (selección por serie incluso con tty invertidos, dispositivos ambiguos,
-  identidad MCU, namespace/geometría, acceso Docker sólo a LIDAR, udev específico, lectura de configuración
-  sin evaluar shell, integridad, rollback y estados previos, reintento/cancelación/error de salud).
-- Driver idéntico por SHA256 al desplegado/probado en robot3: PASS.
-- Imagen swan/slam:2.6.10, arm64, ejecución QEMU sin red ni dispositivos: Python3.6 y rclpy importan el driver.
-- Arranque del paquete sin /dev/rplidar: falla controladamente con código1 y estado ok=false.
-- El instalador portable NO se ha ejecutado en robots2/4. La envoltura nueva requiere su propia aceptación física.
-- Antecedente en robot3: 776 barridos/120s, 6.58Hz, mayor hueco0.167s; recuperación del proceso automática.
-  Medida WiFi tuvo un hueco2.7s ausente localmente. No confundir este antecedente con prueba física del paquete.
-- Causa física no demostrada;20 apagados/encendidos pendientes.
-- Suite completa repetida con Python3.6 de la imagen arm64:17/17 PASS.
-- Unidad systemd generada: validación de sintaxis PASS; scripts Bash: sintaxis PASS.
+- 17 unit tests: PASS (serial-based selection with swapped ttys, ambiguous devices, MCU identity, namespace/geometry,
+  LIDAR-only Docker access, specific udev rule, config read without shell evaluation, integrity, rollback, retry/cancel/health
+  error). Repeated with the arm64 image's Python 3.6: 17/17 PASS.
+- Driver SHA256-identical to the one tested on robot3: PASS.
+- Image swan/slam:2.6.10 under QEMU without network or devices: Python 3.6 and rclpy import the driver. Without /dev/rplidar the
+  package fails cleanly (exit 1, ok=false). systemd unit and Bash scripts: syntax PASS.
+- Not yet run on robot2/robot4; the wrapper needs its own physical acceptance.
+- Earlier on robot3 (not a test of this package): 776 scans/120 s, 6.58 Hz, largest gap 0.167 s, automatic process recovery; a
+  2.7 s gap over WiFi was absent locally. Physical cause not established; 20 power cycles pending.
