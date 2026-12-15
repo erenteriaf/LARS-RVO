@@ -1,86 +1,76 @@
-# Paquete de despliegue 3 — guía de operación (findings §133)
+# Deployment package 3: operating guide ([#133](../LAB_NOTEBOOK.md#s133))
 
-Autor: Emiliano Rafael Renteria Flores. Paquete preparado el 2026-12-11. Todo se probó fuera de línea, sin robots.
+Author: Emiliano Rafael Renteria Flores. Package prepared on 11 Dec 2026; everything tested offline, without robots.
 
-## Qué cambia respecto al paquete 2
+## Changes from package 2
 
-| | paquete 2 (§129–§132) | paquete 3 |
+| | package 2 ([#129](../LAB_NOTEBOOK.md#s129)–[#132](../LAB_NOTEBOOK.md#s132)) | package 3 |
 |---|---|---|
-| Marco de V15a | MN (escudo neutro EN + C5n) | **M15**: el marco con el que se entrenó |
-| Comparadores | X_A ajustados dentro de MN | **X_0 re-ajustados en M0** (sin escudo externo), mismo presupuesto y criterio que §130 |
-| MN | marco principal | referencia secundaria: ya hay 12 corridas (§132) |
-| Agenda del lazo | rejilla de 100 ms; un tick tarde salta al hueco siguiente (BBPSO_A a 200 ms) | se re-ancla: periodo = max(100 ms, duración del tick) |
-| Odometría sellada después del inicio del tick | pose descartada; el armado se retrasa (r3: 15 s) | se acepta si llega ≤ 50 ms tarde |
-| Motor que no responde | nadie lo detecta (r4 en BBPSO_A_MN_4) | aviso a 3 s y ALTO de ese robot a 8 s |
-| Arranque | cada robot arma cuando está listo (r3: 6 s tarde en 3 corridas) | **barrera GO**: todos esperan en LISTO y el lanzador da GO a la vez |
-| G4 | ciclos > 100 ms < 5 % | **G4′**: periodo p95 ≤ 130 ms y > 150 ms ≤ 5 % |
-| Análisis | salida ≤ 0.10 m/±20°, sin estratos, falla con V15a | salida ≤ 0.25 m con rumbo libre, estratos, M1 a 90 s, guardia OptiTrack, fallo de hardware |
+| V15a framework | MN (neutral EN shield + C5n) | **M15**, the framework it was trained in |
+| Comparators | X_A tuned inside MN | **X_0 retuned in M0** (no external shield), same budget and criterion as [#130](../LAB_NOTEBOOK.md#s130) |
+| MN | main framework | secondary reference (12 runs already, [#132](../LAB_NOTEBOOK.md#s132)) |
+| Loop schedule | 100 ms grid; a late tick skips to the next slot (BBPSO_A at 200 ms) | re-anchored: period = max(100 ms, tick duration) |
+| Odometry stamped after tick start | pose discarded, arming delayed (r3: 15 s) | accepted if ≤ 50 ms late |
+| Unresponsive motor | undetected (r4 in BBPSO_A_MN_4) | warning at 3 s, STOP of that robot at 8 s |
+| Start | each robot arms when ready (r3: 6 s late in 3 runs) | **GO barrier**: all wait in LISTO, the launcher sends GO at once |
+| G4 | cycles > 100 ms < 5 % | **G4′**: period p95 ≤ 130 ms and > 150 ms ≤ 5 % |
+| Analysis | start ≤ 0.10 m/±20°, no strata, fails with V15a | start ≤ 0.25 m with free heading, strata, M1 at 90 s, OptiTrack guard, hardware failure |
 
-Los arreglos de infraestructura no tocan el planificador ni las capas: con las mismas entradas, el mando es el mismo que en el
-paquete 2. Son iguales para todos los brazos.
+The infrastructure fixes do not touch the planner or the layers: with the same inputs the command equals package 2's. They are the same
+for every arm.
 
-## Brazos
+## Arms
 
 - `V15a|M15`
-- `ORCA_0|M0`, `AVOCADO_0|M0`, `BBPSO_0|M0`. Un X_0 sólo corre sin escudo si pasa la compuerta de seguridad **G-S**:
-  - contactos en 149 M ≤ 0.005;
-  - IC 97.5 % superior ≤ 0.01.
+- `ORCA_0|M0`, `AVOCADO_0|M0`, `BBPSO_0|M0`. An X_0 runs unshielded only if it passes safety gate **G-S** (contacts in 149 M ≤ 0.005,
+  upper 97.5 % CI ≤ 0.01). Otherwise that method runs as `X_A|MN` and is reported as needing the shield.
 
-  Si un X_0 no la pasa, ese método corre como `X_A|MN` y se reporta que necesita el escudo.
+## Before the day (laptop)
 
-## Antes del día (laptop)
-
-1. Simulación: `.venv-rl/bin/python -m despliegue_marco3.sim.ajuste_m0 todo --procesos 18` (≈ 3–4 h; reanuda).
-   - Hace el ajuste de 147 M, la etapa 2 y la evaluación en 149 M.
-   - Salidas en `despliegue_marco3/resultados/`.
-2. Generar la ruta a bordo: `.venv-rl/bin/python -m despliegue_marco3.abordo_m3 --generar`. Escribe `conf_abordo_m3.json` y `manifiesto_m3.json`.
-3. Compuerta **G-P3**: `.venv-rl/bin/python -m despliegue_marco3.paridad_m3`. Tiene que decir `COMPUERTA G-P3 … OK`.
-4. Pruebas sin robots:
-   - `.venv-rl/bin/python -m despliegue_marco3.pruebas.prueba_infra_m3` (I1, I2, I3 y la barrera);
+1. Simulation: `.venv-rl/bin/python -m despliegue_marco3.sim.ajuste_m0 todo --procesos 18` (≈ 3–4 h; resumes). Runs the 147 M tuning,
+   stage 2 and the 149 M evaluation; outputs in `despliegue_marco3/resultados/`.
+2. Generate the on-board path: `.venv-rl/bin/python -m despliegue_marco3.abordo_m3 --generar` (writes `conf_abordo_m3.json` and
+   `manifiesto_m3.json`).
+3. Gate **G-P3**: `.venv-rl/bin/python -m despliegue_marco3.paridad_m3` must print `COMPUERTA G-P3 … OK`.
+4. Robot-free tests:
+   - `.venv-rl/bin/python -m despliegue_marco3.pruebas.prueba_infra_m3` (I1, I2, I3 and the barrier);
    - `.venv-rl/bin/python -m despliegue_marco3.pruebas.humo_tcp_m3 ORCA_0 M0 --go-tras 4 /tmp/GO_humo`.
-5. Análisis de la simulación (primarias y G-S): ver §133.
+5. Simulation analysis (primaries and G-S): see [#133](../LAB_NOTEBOOK.md#s133).
 
-## El día (orden)
+## The day (in order)
 
-1. **Batería.** No hay telemetría de voltaje: cargar todos los robots antes y cambiar la batería cada ~1 h de serie. r1 murió a la mitad de §132.
-2. **OptiTrack.** En §132 la inclinación del cuerpo de r2 subió de 2° a 45° a lo largo de la sesión, y la de r3 y r4 de ~2° a 10–16°.
-   - El cuerpo de r1 apareció volteado (162–165°) en dos corridas.
-   - Por eso el contacto OptiTrack r1–r2 de ORCA_A_MN_1 no es creíble: las pistas LIDAR de r2 nunca bajaron de 0.52 m.
-   - Antes de la serie:
-     - revisar los marcadores (¿se despegan?);
-     - recrear los rigid bodies con el robot plano;
-     - mover cada robot por separado y confirmar su ID;
-     - comprobar inclinación < 10° en `estado`.
-   - El análisis marca «OT no confiable» si la inclinación mediana es > 20° o si |OT − ICP| mediana es > 0.15 m.
-3. **r4.** Avanza al 65–75 % de lo mandado y casi no gira mientras avanza (hardware). Decidir si entra.
-   - Si entra, el análisis lo estratifica.
-   - El vigía lo para si queda mandado sin moverse 8 s.
-4. Sincronizar cada robot: `bash despliegue_marco3/sincronizar_m3.sh rN`. Precompilar: `despliegue_marco/abordo_marco.sh precalentar V15a ORCA AVOCADO BBPSO` en cada robot.
-5. **G4′ por brazo** (20 s sin armar):
+1. **Battery.** No voltage telemetry: charge every robot beforehand and swap batteries every ~1 h of series. r1 died midway through #132.
+2. **OptiTrack.** In #132 r2's body tilt rose from 2° to 45° over the session, r3's and r4's from ~2° to 10–16°, and r1's body appeared
+   flipped (162–165°) in two runs; hence the r1–r2 OptiTrack contact in ORCA_A_MN_1 is not credible (r2's LIDAR tracks never went below
+   0.52 m). Before the series: check the markers (are they coming loose?), recreate the rigid bodies with the robot flat, move each robot
+   alone to confirm its ID, and check tilt < 10° in `estado`. The analysis flags "OT not reliable" if median tilt > 20° or median
+   |OT − ICP| > 0.15 m.
+3. **r4.** Moves at 65–75 % of the command and barely turns while moving (hardware). Decide whether it takes part; if so, the analysis
+   stratifies it, and the watchdog stops it if it stays commanded without moving for 8 s.
+4. Sync each robot: `bash despliegue_marco3/sincronizar_m3.sh rN`. Precompile on each robot:
+   `despliegue_marco/abordo_marco.sh precalentar V15a ORCA AVOCADO BBPSO`.
+5. **G4′ per arm** (20 s, unarmed):
    - `SWAN_SESION=… .venv-rl/bin/python -m despliegue_marco3.corrida_m3 --precalentar --brazo "BBPSO_0|M0"`;
-   - después `… -m despliegue_marco3.analisis.analizar_fisico_m3 --g4p mrcpre_BBPSO_0_M0_HHMMSS`.
-6. **Corridas.**
-   - Comando: `SWAN_SESION=… .venv-rl/bin/python -m despliegue_marco3.corrida_m3 --brazo "V15a|M15" --sentido ida [--posicionar]`.
-   - Siempre con `--hasta-llegar`.
-   - El lanzador espera `LISTO_GO` de todos y da GO. Si en 120 s falta uno, avisa y no da GO: detener con Ctrl-C y repetir.
-7. Plan propuesto (§133 B3):
-   - 4 brazos en bloques intercalados, alternando ida y regreso;
-   - ≥ 4 corridas por brazo (2 ida, 2 regreso);
-   - salida ≤ 0.25 m con rumbo libre;
-   - estrato r2–r4 si r1 no tiene batería.
-8. Análisis: `SWAN_SESION=… .venv-rl/bin/python -m despliegue_marco3.analisis.analizar_fisico_m3`. Salida en `resultados/fisico_m3/<sesión>/metricas.json`.
+   - then `… -m despliegue_marco3.analisis.analizar_fisico_m3 --g4p mrcpre_BBPSO_0_M0_HHMMSS`.
+6. **Runs:** `SWAN_SESION=… .venv-rl/bin/python -m despliegue_marco3.corrida_m3 --brazo "V15a|M15" --sentido ida [--posicionar]`,
+   always with `--hasta-llegar`. The launcher waits for `LISTO_GO` from every robot and sends GO; if one is missing after 120 s it warns
+   and does not send GO: stop with Ctrl-C and repeat.
+7. Proposed plan (#133 B3): 4 arms in interleaved blocks alternating out and back; ≥ 4 runs per arm (2 out, 2 back); start ≤ 0.25 m with
+   free heading; stratum r2–r4 if r1 has no battery.
+8. Analysis: `SWAN_SESION=… .venv-rl/bin/python -m despliegue_marco3.analisis.analizar_fisico_m3`. Output in
+   `resultados/fisico_m3/<sesión>/metricas.json`.
 
-## Archivos
+## Files
 
-| archivo | qué es |
+| file | what it is |
 |---|---|
-| `abordo_m3.py`, `abordo_m3.sh` | controlador a bordo (envuelve `post148/abordo_b12` → `controlador_marco`) |
-| `lanzar_m3.py`, `corrida_m3.py` | lanzador con barrera GO y ayudante del operador (importan los del paquete 2) |
-| `sincronizar_m3.sh` | copia el paquete 2 + X_A + paquete 3 al robot |
-| `sim/ajuste_m0.py` | ajuste en M0, etapa 2 y evaluación en 149 M (importa la BO de `post148/b12.py`) |
-| `paridad_m3.py` | compuerta G-P3 |
-| `analisis/analizar_fisico_m3.py` | análisis físico adaptado y G4′ |
-| `diagnostico/cadena_mando.py` | cuánto cambia el escudo el mando, tick a tick |
-| `pruebas/` | pruebas de infraestructura y humo TCP |
+| `abordo_m3.py`, `abordo_m3.sh` | on-board controller (wraps `post148/abordo_b12` → `controlador_marco`) |
+| `lanzar_m3.py`, `corrida_m3.py` | launcher with GO barrier and operator helper (import package 2's) |
+| `sincronizar_m3.sh` | copies package 2 + X_A + package 3 to the robot |
+| `sim/ajuste_m0.py` | M0 tuning, stage 2 and 149 M evaluation (imports the BO from `post148/b12.py`) |
+| `paridad_m3.py` | gate G-P3 |
+| `analisis/analizar_fisico_m3.py` | adapted physical analysis and G4′ |
+| `diagnostico/cadena_mando.py` | how much the shield changes the command, tick by tick |
+| `pruebas/` | infrastructure tests and TCP smoke test |
 
-Nada de `despliegue_marco/`, `post148/`, `comparadores/`, `v15/` ni `despliegue_v15/` se modificó.
+Nothing in `despliegue_marco/`, `post148/`, `comparadores/`, `v15/` or `despliegue_v15/` was modified.

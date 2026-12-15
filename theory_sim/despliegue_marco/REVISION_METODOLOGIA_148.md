@@ -1,201 +1,132 @@
-# Revisión de la metodología de comparación (paquete 2, estudio 148 M)
+# Review of the comparison methodology (package 2, study 148 M)
 
-Revisor: agente Opus en papel de miembro del comité de tesis, con las skills de asesoría de Shapiro y de feedback de Isaiah Andrews
-(2026-12-08). Sólo lectura: no modificó archivos y calculó únicamente sobre los JSON existentes.
+Read-only methodology cross-check (8 Dec 2026), computing only on existing JSON files.
+The author checked R1's central claim against `comparadores/resultados/ajuste.json` (bank 130.97 M, 80 episodes per evaluation): ORCA
+chosen 0.312 success with 0 contacts, highest-success 0.562 with 12.5 % contact episodes; AVOCADO chosen 0.362 (3.75 %), highest 0.537
+(8.7 %). The rest is unverified, and the reviewer marks R5's hypothesis as unverified.
 
-Verificado por Claude: la afirmación central de R1 sobre `comparadores/resultados/ajuste.json` (banco 130.97 M, 80 episodios por
-evaluación) es correcta. La configuración elegida de ORCA tuvo éxito 0.312 con 0 contactos; la de mayor éxito, 0.562 con 12.5 % de
-episodios con contacto. AVOCADO: elegida 0.362 (3.75 %), mayor éxito 0.537 (8.7 %). Lo demás está sin verificar; la hipótesis de R5 el
-revisor la marca él mismo como no verificada.
+## Overall assessment
 
-## Evaluación global
+The study is sound in what it controls: seed-paired episodes, an intersection-union rule fixed before 148 M, parity gates, and a B1 arm
+showing that the RL adds no success (the best design decision in the package). The M15 failure is reported honestly.
 
-El estudio está bien hecho en lo que controla. Tiene episodios pareados por semilla, una regla de decisión (intersección-unión) fijada
-antes de ver 148 M, compuertas de paridad y un brazo B1 que deja ver que el RL no aporta éxito, cosa que muchas tesis esconden. El fallo
-de M15 se informa con honestidad. Ese brazo B1 es la mejor decisión de diseño del paquete.
+**Verdict:** the comparison is **not yet fair in the sense a reviewer cares about**. The +35 pp measures N13, an NH-ORCA-family planner
+adapted to the platform during V13–V15, against comparators with their papers' parameters or retuned in another simulator under another
+criterion. In `ajuste.json`, ORCA with T ≈ 1.0–1.1 s reached 0.53–0.56 success versus 0.31 for the chosen configuration, discarded only
+by the 1000·contact penalty in an unshielded environment; in MN the shield handles contacts. For the thesis the result stands as "N13
+inside the common framework against these configurations". A paper first needs a platform-tuned comparator in the same framework,
+confirmed on bank 149 M (hours of work). The open question: how much of the +35 pp is platform adaptation (NH tracking T, body radius)
+and how much is N13's own.
 
-**Veredicto:** la comparación **no es justa todavía en el sentido que le importa a un revisor**. Lo que mide el +35 pp es esto: un
-planificador de la familia NH-ORCA (N13), adaptado a la plataforma durante V13–V15, contra NH-ORCA, DD-AVOCADO y BB-PSO con los
-parámetros de sus artículos o reajustados en otro simulador y con otro criterio.
+## Anchored comments
 
-La prueba más fuerte sale de los propios datos. En `ajuste.json`, ORCA con T ≈ 1.0–1.1 s llegaba a 0.53–0.56 de éxito, frente a 0.31 de
-la configuración elegida. Esas configuraciones se descartaron sólo por la penalización 1000·contacto en un entorno sin escudo, y en MN
-es justamente el escudo el que se ocupa de los contactos.
+★ = central.
 
-- **Para la tesis:** sirve si se redacta como «N13 dentro del marco común frente a estas configuraciones».
-- **Para un paper:** antes hace falta un comparador ajustado a la plataforma en el mismo marco (R1–R2), y conviene que sea un análisis
-  confirmatorio en el banco 149 M. Ese análisis cuesta horas, no semanas.
-
-El núcleo de casi todas las observaciones es una pregunta: ¿cuánto del +35 pp viene de adaptar a la plataforma (T del seguimiento NH,
-radio del cuerpo) y cuánto es propio de N13? Hoy nada en el estudio separa las dos cosas.
-
-## Comentarios anclados
-
-Severidad: ★ = central.
-
-| | Tema | Severidad | Corrección |
+| | Topic | Effect | Fix |
 |---|---|---|---|
-| R1 ★ | Comparadores no adaptados a la plataforma; N13 sí | Invalida la afirmación generalizada; no el resultado prerregistrado sobre estas configuraciones | B1 + reemplazo 1 |
-| R2 ★ | El reajuste _R no fue un ajuste justo en el marco evaluado | Debilita; invalida «Reajustar no cierra la brecha» | B2 |
-| R3 | MN es neutro de entradas, no de desarrollo | Aclarar | B3 |
-| R4 | Calibración de ε con planificador ciego | Aclarar (ya declarado) | — |
-| R5 | Fidelidad de ORCA/AVOCADO | Debilita «implementación fiel» | B6 |
-| R6 | Misma entrada | Aclarar: sí | una frase |
-| R7 | Contactos: dirección del sesgo y exposición | Aclarar | B4 |
-| R8 | El marco del titular se eligió tras ver los datos | Debilita levemente | reemplazos 1–2 |
-| R9 ★ | El promedio esconde la heterogeneidad por N | Debilita la cifra agregada | B4 |
-| R10 ★ | Atribución al RL | Cambiar el enmarque de la tesis | B4 + enmarque |
-| R11 | Validez externa | Delimitar | opcional |
-| R12 | Preparación de las corridas físicas | Debilita | precondiciones |
+| R1 ★ | Comparators not adapted to the platform; N13 is | Invalidates the general claim, not the pre-registered result | B1 |
+| R2 ★ | _R retune not fair in the evaluated framework | Invalidates "Retuning does not close the gap" | B2 |
+| R3 | MN is input-neutral, not development-neutral | Clarify | B3 |
+| R4 | ε calibrated with a blind planner | Already declared | — |
+| R5 | Fidelity of ORCA/AVOCADO | Weakens "faithful implementation" | B6 |
+| R6 | Same input | Yes | one sentence |
+| R7 | Contacts: bias and exposure | Clarify | B4 |
+| R8 | Headline framework chosen after the data | Weakens slightly | wording |
+| R9 ★ | Average hides heterogeneity by N | Weakens the aggregate | B4 |
+| R10 ★ | Attribution to the RL | Reframe the thesis | B4 |
+| R11 | External validity | Delimit | optional |
+| R12 | Physical-run readiness | Weakens | preconditions |
 
-**R1 — Los comparadores no están adaptados a la plataforma; N13 sí.**
-- N13 es NH-ORCA modificado: LP de RVO2 más control NH con T_NH 1.4 (`v15/nominal.py:1–13`, `v15/params.py:58`) y radio de protección
-  R_ROBOT 0.18 (`params.py:21`), elegidos por el éxito de V14.
-- Los comparadores usan T = 0.35 s y un radio de par de 2·R_B + 2·ε_max = 0.66 m (`avocado_dd.py:139–143`, `adaptador.py:129,137`).
-  §128 identifica justamente ese radio como el mecanismo del atasco.
-- En `ajuste.json`: ORCA con T = 1.13 tuvo 0.562 de éxito y 12.5 % de contactos; con T = 1.04, 0.525 y 10 %. La elegida (T = 0.37),
-  0.312 y 0 %. AVOCADO: 0.537 con T = 1.04, frente a 0.362 la elegida. BB-PSO heredó el T de ORCA (`ajuste.py:177`).
+**R1.** N13 uses T_NH 1.4 and R_ROBOT 0.18, tuned for V14; the comparators use T = 0.35 s and a 0.66 m pair radius
+(2·R_B + 2·ε_max), the jamming mechanism of [#128](../LAB_NOTEBOOK.md#s128). ORCA in `ajuste.json`: T = 1.13 → 0.562 (12.5 %
+contacts), T = 1.04 → 0.525 (10 %), chosen T = 0.37 → 0.312 (0 %). AVOCADO: 0.537 at T = 1.04 vs 0.362. BB-PSO inherited ORCA's T.
 
-**R2 — El reajuste _R no es justo en el marco evaluado.**
-- Se ajustó en `v14r` sin escudo (`sim_swan.py:4–9`), banco 130.97 M, 36 evaluaciones × 80 episodios (`ajuste.py:36–38`).
-- El criterio fue S = 1000·contacto + J (`ajuste.py:5`), no `exito_real`, y el radio quedó fuera del espacio de búsqueda.
-- BBPSO_R rinde peor que BBPSO literal (−17 pp en M15): firma de un ajuste que no se transfiere.
-- Propuesta: reajuste prerregistrado en MN sobre 147 M con el criterio primario (`exito_real` sujeto a contactos ≤ 0.5 pp), presupuesto
-  igual para los tres, radio y T dentro del espacio, y evaluación única en 149 M con la misma regla. Escalera escrita antes de correr:
-  V15a − ORCA_aj|MN ≥ +15 pp ⇒ la ventaja propia de N13 se sostiene; < +5 pp ⇒ la contribución es la adaptación a la plataforma. Ambas
-  lecturas sirven para la tesis.
+**R2.** _R was tuned in `v14r` without a shield (130.97 M, 36 × 80 episodes) on S = 1000·contact + J, radius not searched. BBPSO_R is
+17 pp worse than literal in M15. Proposal: pre-registered retune in MN on 147 M with the primary criterion, equal budget, radius and T
+searched, single evaluation on 149 M. Ladder: V15a − ORCA_aj|MN ≥ +15 pp ⇒ N13's own advantage holds; < +5 pp ⇒ it is platform
+adaptation.
 
-**R3 — Neutralidad de MN.** C1/C2 viajan con N13 en MN: el «método» es N13 + C1 + C2 y así debe llamarse. MN cuesta 4–6 pp a los
-comparadores frente a M0 y ≈ 0 a B1; un escudo que sólo frena rompe el supuesto de reciprocidad de ORCA. La comparación exploratoria con
-el mejor marco de cada comparador (+30 / +30 / +14 pp) es la mejor respuesta a esta objeción y merece aparecer en el paper, etiquetada
-como no prerregistrada y con la salvedad de que BBPSO|M0 tiene 19 % de contactos.
+**R3.** C1/C2 travel with N13 in MN, so the method is N13 + C1 + C2. MN costs the comparators 4–6 pp against M0 and B1 ≈ 0. The
+exploratory comparison against each comparator's best framework (+30 / +30 / +14 pp) answers this and belongs in the paper, labelled
+not pre-registered (BBPSO|M0 has 19 % contacts).
 
-**R4 — ε con planificador ciego.** No discriminó y la prueba dirigida da los mismos 2/40 contactos con todo ε. No hay sesgo visible;
-basta la declaración 3.
+**R4.** ε did not discriminate (2/40 contacts for every ε). Declaration 3 suffices.
 
-**R5 — Fidelidad.** El criterio A1 de validación contra los artículos falló (§91): ORCA llegó en el 0 % y AVOCADO en el 71 % en el
-círculo de 10 agentes del ejemplo público. Decir «reproduce la seguridad, no la vivacidad del ejemplo público». BB-PSO sí reproduce las
-tablas 5 y 6. Además, el α registrado de AVOCADO promedia también vecinos pasivos con α = 1 (`adaptador.py:151–152`,
-`avocado_dd.py:197–200,210`), así que «α media 0.91 = adaptación activa» no lo demuestra. Hipótesis no verificada: en el atasco las
-pistas quedan quietas, el adaptador las trata como pasivas y ORCA y AVOCADO resuelven el mismo LP.
+**R5.** Criterion A1 against the papers failed ([#91](../LAB_NOTEBOOK.md#s91)): on the public 10-agent circle ORCA arrived in 0 %,
+AVOCADO in 71 %. Write "reproduces the safety, not the liveness, of the public example"; BB-PSO does reproduce tables 5 and 6. AVOCADO's
+logged α includes passive neighbours at α = 1, so "mean α 0.91" does not prove adaptation. Unverified: in a jam both may solve the same LP.
 
-**R6 — Misma entrada.** Sí: todos ven la misma salida de percepción; ninguno usa tentativas. La observación de V15a añade σ propia, edad
-de localización e historia de pistas (`entorno.py:393–420`); es parte del método, no información privilegiada.
+**R6.** All see the same perception output; V15a's extra observation (own σ, localization age, track history) is part of the method.
 
-**R7 — Contactos.** El disco R_B frente a la estructura castiga a N13, que pasa más cerca de las paredes: sesgo en contra de V15a
-(conservador). La medida por episodio ignora la exposición: los comparadores pasan el 55 % del tiempo parados, así que la no
-inferioridad frente a ellos es una prueba débil de seguridad. La seguridad la aporta el marco (B1|M0 tiene 18.8 % de contactos). Añadir
-contactos por robot-minuto en movimiento y no escribir «sin más contactos» como afirmación de seguridad de N13.
+**R7.** The R_B disc penalizes N13, which passes closer to walls (conservative). Per-episode counts ignore exposure: comparators are stopped
+55 % of the time, so non-inferiority is weak safety evidence; safety comes from the framework (B1|M0: 18.8 % contacts). Report contacts per
+moving robot-minute.
 
-**R8 — Bifurcación.** Los dos marcos eran primarios; «es la comparación para el paper» se escribió tras ver que M15 fallaba. Lo que está
-bien: enmiendas 1–3 anteriores a 148 M; Holm, Bonferroni α/6 e intersección-unión bien implementados (`analizar_sim.py:174–193`);
-sensibilidades bien etiquetadas. Corregir: el titular informa los dos marcos; los p están en el piso del remuestreo (p_holm 0.0015):
-escribir «p < 0.002, límite de 4000 réplicas»; justificar en una línea el margen de 0.5 pp.
+**R8.** Both frameworks were primary; "the comparison reported" was written after M15 failed. Amendments and multiplicity handling
+are correct. Report both frameworks; write "p < 0.002, 4000-replicate limit" (p_holm 0.0015 is the floor); justify the 0.5 pp margin.
 
-**R9 — Heterogeneidad.** Δ`exito_real` pareado en MN por número de robots (calculado por el revisor):
+**R9.** Paired Δ real success in MN by number of robots (computed in this review):
 
 | | N = 2 | N = 3 | N = 4 | GUI ×4 |
 |---|---|---|---|---|
 | V15a − ORCA | +19 pp | +35 pp | +40 pp | +61 pp |
 | V15a − BBPSO | +7 pp [+4, +11] | +13 pp | +29 pp | +45 pp |
 
-El agregado depende de la mezcla de celdas (GUI ×4 pesa el 20 %). La mayoría de los fallos de los comparadores son atascos, no
-lentitud frente a T_max; una CDF de tiempos de llegada lo muestra sin correr nada.
+The aggregate depends on the cell mix (GUI ×4 weighs 20 %). Comparator failures are mostly jams, not slowness.
 
-**R10 — Atribución al RL.** V15a ≈ B1 en éxito (±2 pp). ΔP_ok es la medida con la que se entrenó (recompensa `derecho_paso`) y se
-condiciona a conflictos detectados a posteriori, con conteos que difieren un poco entre brazos (2947 frente a 2956). Llamarla «medida
-de entrenamiento» y añadir un P_ok definido de antemano (p. ej. quién pasa primero en el cruce geométrico predefinido de «extremos» y
-GUI ×4). Enmarque propuesto, en este orden: (1) el marco común de despliegue, que además es lo que hace segura a N13; (2) N13 como
-planificador recíproco adaptado a la plataforma; (3) la política RL como refinamiento de prioridades σ, desplegada a bordo, sin costo
-detectable. Pregunta de control: si un lector que ya usa NH-ORCA pregunta «¿qué me llevo?», ¿es N13 o la política? Esa respuesta debe
-ser el título.
+**R10.** V15a ≈ B1 in success (±2 pp). ΔP_ok is the training measure (reward `derecho_paso`), on conflicts detected after the fact (2947
+vs 2956 across arms); add a P_ok defined in advance. Framing, in order: (1) the common framework, which also makes N13 safe; (2) N13 as a
+platform-adapted reciprocal planner; (3) the RL policy as an on-board refinement of σ priorities at no detectable cost.
 
-**R11 — Validez externa.** N de 2 a 4, arena 4×4 m, v_max 0.20 y el generador de escenas con que se desarrolló N13 y se entrenó V15a: es
-la cancha de N13. Opcional: una familia externa (círculo con N = 6–8 en arena mayor). Si no, escribir el alcance en el resumen.
+**R11.** N = 2–4, 4×4 m, v_max 0.20 and the scene generator used to build N13: its home ground. State the scope in the abstract.
 
-**R12 — Corridas físicas.** `DIA_MARCO.md` no nombra un script de análisis congelado para las corridas `mrc_*`; «orden echado a la
-suerte» no dice con qué procedimiento; siguen pendientes r4 y G4. r4 no ejecuta el mando (0.09, ±1.05) y BB-PSO lo manda en el 53–80 %
-de sus ticks (§128): sin arreglarlo, BBPSO vuelve a ser una cota inferior.
+**R12.** No frozen analysis script or randomization procedure for the `mrc_*` runs; r4 and G4 pending. r4 does not execute (0.09, ±1.05),
+which BB-PSO sends in 53–80 % of ticks ([#128](../LAB_NOTEBOOK.md#s128)); unfixed, BBPSO is a lower bound.
 
-## Corridas físicas del paquete 2
+## Package 2 physical runs
 
-**Qué pueden mostrar 2–4 corridas:** que todos los planificadores corren a bordo con el mismo marco, y si el mecanismo predicho aparece
-en los robots reales. En la celda GUI ×4 de 148 M, la fracción de giro en el sitio es V15a|MN mediana 0.09 (p90 0.13), BBPSO|MN mediana
-0.41 (p10 0.27), ORCA|MN p10 0.42: las distribuciones no se solapan.
+2–4 runs can show that every planner runs on board in the same framework and whether the predicted mechanism appears (148 M GUI ×4
+in-place-turn fraction: V15a|MN median 0.09, p90 0.13; BBPSO|MN median 0.41, p10 0.27; ORCA|MN p10 0.42; no overlap). They cannot show
+success differences (the clean order V15a 2/2, BBPSO 0/2 has probability ≈ 0.27 given simulated 0.67 and 0.22) or safety (0 contacts in
+4 runs bounds the per-run rate at ≈ 53 %, 95 %).
 
-**Qué no pueden mostrar:** diferencias de éxito (con 0.67 y 0.22 simulados, el orden limpio V15a 2/2 y BBPSO 0/2 sale sólo con
-probabilidad ≈ 0.27) ni seguridad (0 contactos en 4 corridas deja una cota superior al 95 % de ≈ 53 % por corrida).
+**Design:** V15a|MN and BBPSO|MN, two runs each, ABBA order, opening arm drawn with a logged seed; robot↔corner assignment, σ plan, map and
+battery threshold held equal. **Preconditions:** r4 fixed; G4 measured (cycles > 100 ms < 5 % with BBPSO+EN); analysis script hashed;
+exact-scene predictions (B5) registered. **Metrics:** (M1) robots ≤ 0.25 m from goal per OptiTrack; (M2) fraction of ticks turning in
+place (|v| < 0.02, |ω| ≥ 0.2); (M3) footprint contacts, minimum clearance; (M4) arrival time; (M5) `cero_por_edad`, dt p95, cycles
+> 100 ms. Runs graded "consistent"/"discrepant" against B5 bands. Validity: robots arm within < 2 s, no "NO ARRANCA", `cero_por_edad`
+≤ 2 %, exit check without `--forzar`; one repeat at most for an invalid run; an operator STOP is a valid failure; all runs reported.
 
-**Diseño propuesto:** V15a|MN y BBPSO|MN, dos corridas cada uno, orden ABBA (bloque 1 «ida», bloque 2 «regreso»), el brazo que abre
-sorteado con una semilla anotada en findings antes de ir a la arena. Con sólo 2 corridas: una por brazo, mismo sentido, orden sorteado.
-Iguales: asignación robot↔esquina por sentido, plan de σ, mapa y umbral de batería.
+## Proposed cheap analyses
 
-**Precondiciones (si una falla, no se corre):** r4 arreglado; G4 medido (ciclos > 100 ms < 5 % con BBPSO+EN); script de análisis escrito
-y con su hash en findings; predicciones de la escena exacta (B5) registradas.
+New scripts in `despliegue_marco/post148/`. Reviewer's unmeasured estimate: tens of minutes at 600 episodes, hours for BB-PSO.
 
-**Texto propuesto para prerregistrar:**
-> Corridas físicas del paquete 2: V15a|MN y BBPSO|MN, intercambio diagonal ×4, plan congelado, 90 s, orden ABBA (semilla S). Son
-> demostración, no inferencia: la comparación de métodos viene sólo de la simulación de 148 M.
->
-> Métricas por robot y corrida, calculadas con `<script>` (hash H): (M1) robots a ≤ 0.25 m de su meta según OptiTrack al final; (M2)
-> fracción de ticks girando en el sitio (`enviado`: |v| < 0.02 y |ω| ≥ 0.2); (M3) contactos por huella y holgura mínima; (M4) tiempo de
-> llegada; (M5) `cero_por_edad`, dt p95 y ciclos > 100 ms.
->
-> Predicción de la simulación de la escena exacta (B5): bandas al 95 % de M1 y M2 por brazo. Cada corrida se califica «consistente» o
-> «discrepante» según M2 y M1.
->
-> Validez: los 4 robots arman a < 2 s entre sí, no aparece «NO ARRANCA», `cero_por_edad` ≤ 2 % en cada robot y el chequeo de salida pasa
-> sin `--forzar`. Una corrida inválida se repite como máximo una vez, con el mismo brazo y sentido, y se informa. Un ALTO del operador
-> por seguridad cuenta como corrida válida y fallida. Se informan todas las corridas; ninguna se repite para sustituir un fracaso.
-
-## Análisis baratos propuestos
-
-Scripts nuevos en `despliegue_marco/post148/` (no en el nivel superior de `despliegue_marco/`, ni en `rl/` ni en la raíz).
-
-| | Análisis | Banco y n | Resuelve |
+| | Analysis | Bank and n | Resolves |
 |---|---|---|---|
-| B1 ★ | ORCA y AVOCADO con las configuraciones de mayor éxito de `ajuste.json` (T ≈ 1.04–1.13) y una variante con el radio de N13 (R_B = 0.18 vía un objeto PR en el `AdaptadorComparador`, sin tocar congelados), en MN | elegir en 147 M; confirmar en 149 M, n = 600–2000 | R1 |
-| B2 | Reajuste prerregistrado en MN con el criterio primario | 147 M ajuste; 149 M evaluación única | R2 |
-| B3 | B1\|MN sin C1/C2 y ORCA\|MN sin C5n | 600 semillas pareadas | R3 |
-| B4 | Desde el JSON: tabla por N y familia, CDF de llegadas, contactos por robot-minuto, P_ok por episodio | `sim_148_primarios.json` | R7, R9, R10 |
-| B5 | Escena física exacta en el entorno v15 con `sustituir()`, V15a\|MN y BBPSO\|MN | ~200 semillas nuevas | predicciones físicas |
-| B6 | Trazas de α de AVOCADO sólo con vecinos recíprocos | ~20 episodios | R5 |
+| B1 ★ | ORCA, AVOCADO with the best `ajuste.json` configurations (T ≈ 1.04–1.13) and a variant with N13's radius (R_B = 0.18), in MN | choose on 147 M; confirm on 149 M, n = 600–2000 | R1 |
+| B2 | Pre-registered retune in MN, primary criterion | 147 M tune; 149 M evaluation | R2 |
+| B3 | B1\|MN without C1/C2; ORCA\|MN without C5n | 600 paired seeds | R3 |
+| B4 | By-N table, arrival CDF, contacts per robot-minute, per-episode P_ok | `sim_148_primarios.json` | R7, R9, R10 |
+| B5 | Exact physical scene, V15a\|MN and BBPSO\|MN | ~200 new seeds | physical predictions |
+| B6 | AVOCADO α with reciprocal neighbours only | ~20 episodes | R5 |
 
-Costo estimado por el revisor (no medido): decenas de minutos para ORCA, AVOCADO y B1 con 600 episodios; horas para BB-PSO.
+## Proposed replacement wording
 
-## Redacción de reemplazo propuesta
+**Main result:**
+> In simulation (4×4 m arena, 2–4 SWAN robots, 2000 paired episodes per arm), with perception, localization, arrival and a brake-only
+> shield common to all methods (framework MN, defined as neutral before the study), N13 with the learned policy completed 73 % of
+> episodes, against 38 % for NH-ORCA and DD-AVOCADO and 53 % for BB-PSO in their published configurations (+35, +35 and +21 pp; 97.5 %
+> CI far from 0), with no more contacts (non-inferiority at 0.5 pp). With 2 robots the gap is +19 pp against NH-ORCA and +7 pp against
+> BB-PSO.
 
-**1. Resultado principal:**
-> En simulación (arena de 4×4 m, 2–4 robots SWAN, 2000 episodios pareados por brazo), con percepción, localización, llegada y un escudo
-> de sólo frenado comunes a todos los métodos (marco MN, definido como neutro antes del estudio), N13 con la política aprendida completó
-> el 73 % de los episodios, frente al 38 % de NH-ORCA y DD-AVOCADO y el 53 % de BB-PSO en sus configuraciones publicadas (+35, +35 y
-> +21 pp; IC 97.5 % lejos de 0), sin más contactos (no inferioridad a 0.5 pp). La ventaja se concentra en escenas con 3–4 robots e
-> intercambios simétricos; con 2 robots es de +19 pp frente a NH-ORCA y de +7 pp frente a BB-PSO.
+**RL:**
+> The success advantage comes from the N13 planner, not from the learned policy: without it (B1) success is the same (Δ = 0.000, 97.5 %
+> CI [−0.021, +0.021]). The policy increases respect for the σ priority, its training measure (ΔP_ok +0.13 [0.10, 0.16]), and reduces
+> arrival time by ~1 s, at no detectable cost in success or contacts.
 
-Cuando esté B1: «Frente a NH-ORCA ajustado a la plataforma en el mismo marco, la diferencia es de X pp.»
+Also: M15 shows a larger advantage (+54 pp) but fails contact non-inferiority (upper bound 0.76 pp > 0.5 pp); the bounded retune does not
+establish well-tuned comparator performance; MN is neutral in inputs (criteria N1–N4), not in development, and costs the comparators
+4–6 pp; the physical runs demonstrate deployment and mechanism only.
 
-**2. M15:**
-> Con las capas de V15, diseñadas junto con N13, la ventaja en éxito es mayor (+54 pp), pero la regla prerregistrada no demuestra la no
-> inferioridad en contactos: el límite superior es 0.76 pp, mayor que 0.5 pp. Cuatro de los cinco contactos de V15a fueron del disco
-> circunscrito con la estructura; un análisis no prerregistrado indica que en esos cuatro casos la huella real no tocaba la estructura.
-
-**3. Reajuste:**
-> Un reajuste de presupuesto acotado (36 evaluaciones de 80 episodios), hecho en el simulador de V14 sin escudo y con un criterio
-> dominado por los contactos, no cierra la brecha. Ese reajuste no optimizó el éxito en el marco evaluado, así que no establece el
-> rendimiento de comparadores bien ajustados.
-
-**4. RL:**
-> La ventaja en éxito proviene del planificador N13, de la familia NH-ORCA y adaptado a la plataforma, no de la política aprendida: sin
-> ella (B1) el éxito es el mismo (Δ = 0.000, IC 97.5 % [−0.021, +0.021]). La política aumenta el respeto a la prioridad σ, que es la
-> medida con la que se entrenó (ΔP_ok +0.13 [0.10, 0.16]), y reduce el tiempo de llegada en ~1 s, sin costo detectable en éxito ni en
-> contactos.
-
-**5. Neutralidad y físico:**
-> MN es neutro respecto de entradas y parámetros (criterios N1–N4, fijados antes del estudio), no respecto del desarrollo: N13 y su
-> envoltura C1/C2 se desarrollaron con un escudo de sólo frenado en el lazo, y MN reduce el éxito de los comparadores en 4–6 pp frente
-> a correr sin capas.
->
-> Las corridas físicas son una demostración de despliegue y de mecanismo; no estiman diferencias de éxito.
-
-Recomendación final del revisor: leer `REPORTE_MARCO_148.md` de corrido, como un revisor externo; tras seis rondas de auditoría, el texto
-mezcla lo prerregistrado con lo descubierto después en más sitios de los marcados.
+Final recommendation: read [REPORTE_MARCO_148.md](REPORTE_MARCO_148.md) start to end as an outside reader; after six audit rounds it
+mixes pre-registered and post-hoc material in more places than are marked.

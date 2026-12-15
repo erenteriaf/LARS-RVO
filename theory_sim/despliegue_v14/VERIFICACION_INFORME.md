@@ -1,212 +1,131 @@
-# Verificación independiente del despliegue V14 (2026-11-15)
+# Read-only verification of the V14 deployment (15 Nov 2026)
 
-**Veredicto: LISTO CON CONDICIONES.** El núcleo (paridad exacta en nominal, alfa y mov), las vigilancias y el relevo funcionan
-fuera de línea. Antes de correr RL o pares hay que corregir 3 fallos pequeños (F1–F3) y añadir 2 comprobaciones a PF-1 (F4, F5).
-Para PF-1 y para `nominal` con un robot (a)–(c) basta con lo que hay, siempre que se siga el protocolo manual de ids y rumbo.
+**Verdict: READY WITH CONDITIONS.** The core (exact parity in nominal, alfa and mov), the watchdogs and the relay work offline.
+Before RL or paired runs, 3 small faults must be fixed (F1–F3) and 2 checks added to PF-1 (F4, F5). PF-1 and single-robot
+`nominal` runs (a)–(c) can proceed as is, provided the manual id and heading protocol is followed.
 
-Revisor: agente Opus en el papel de auditora (astra sin uso). Todo fue fuera de línea, en esta máquina. Sin robots, sin red, sin ROS ni
-Docker. No modifiqué ningún archivo del proyecto salvo este informe. Mis guiones de prueba y sus salidas están en el scratchpad de la
-sesión (`paridad_sin_escribir.py`, `repeticion_mov.py`, `humo_fallas.py`, `deskew.py`). No sobrescribí `resultados/paridad.json` ni
-`resultados/repeticion_*.json`: llamé a las funciones de los módulos sin pasar por su `main`.
+Read-only cross-check. Everything ran offline on the laptop, without robots, network, ROS or Docker. No project
+file was modified except this report; `resultados/paridad.json` and `resultados/repeticion_*.json` were not overwritten (module
+functions were called without their `main`).
 
-## Tabla de los 10 puntos
+## The 10 checks
 
-| # | Punto | Estado | Evidencia breve |
+| # | Check | Status | Evidence |
 |---|---|---|---|
-| 1 | Políticas correctas | **OK** (con F3) | Los dos `politica_seleccionada.npz` coinciden tensor a tensor con `politica_seed2.npz` (no con seed0 ni con seed1) y con el `actor` de `{alfa,mov}/B/seed2/chk.pt` (42 tensores, diferencia 0; it 328 y 353). Se eligió la semilla 2 en los dos casos (`estado.json`). alfa: modelo `alfa`, etapa B, d = 1. mov: modelo `mov`, etapa B, d = 2. sha256: alfa `e6f56ed1…`, mov `50f9ae79…`. `ControladorV14('mov', …, alfa.npz)` y `('alfa', …, mov.npz)` dan ValueError. El chk sólo normaliza retornos, no la observación, así que la inferencia NumPy sin normalizador es correcta. Falta: no hay política mov por defecto ni sha fijado (F3). |
-| 2 | Paridad | **OK** | Corrí de nuevo las 4 semillas × 5 configuraciones (nominal, alfa, alfa σ distintas, mov, mov σ distintas): 4052 ticks, diferencia de mando 0.0 y de observación 0.0, 37 s. La paridad NO cubre: la pose por rayo (`HistorialOdom`), T_BL = π, la extrapolación de OptiTrack, la llegada propia, las vigilancias, el lazo TCP ni la conversión de relojes. Las revisé leyendo el código y con humo e inyección de fallas (ver §2). Hay dos supuestos sin verificar: el orden temporal de los rayos (F5) y la validación de entradas no finitas (F1). |
-| 3 | Cadena por tick | **OK** | `nucleo_v14.py:272-353` sigue el orden percepción → N13 (preparar/resolver) → obs 113 → política → comprometer → ũ recortado → pendiente → Q → E13 → (0, ±Q_W1), igual que `entorno.step` y `_percibir_todo`. σ entra sólo por `obs[112]` y por `N13.sigma`, que da α(σ) = 0.5 + 0.5·(0.5 − σ) (comprobado: 0.65 / 0.5 / 0.35 para σ = 0.2 / 0.5 / 0.8). `ES.escudo` no recibe σ. El perfil se fija antes de importar v13b, y el núcleo rechaza `V13B_*` explícitas y `V13B_PERFIL=orig` (probado). La huella de v13b coincide con `protocol.json` (`distintos = []`). |
-| 4 | Seguridad | **OK con fallos** (F1, F6, F7) | Inyección de fallas por TCP local en modo mov: un corte de 1.5 s de OptiTrack, de LIDAR o de odometría deja de publicar no-cero a los 0.31 / 0.33 / 0.31 s. El ALTO por archivo funciona (humo `--alto`). El relevo es copia literal de v12d (diff: sólo paquete, nombre del nodo y VERSION/VMAX). Sólo se manda en ARMADO, y el relevo sólo publica no-cero en ARMADO, con mando de ≤ 0.25 s y obs ≤ 0.6 s. Recorte final y v ≥ 0. Llegada enclavada. Hay un camino a mando no nulo con datos inválidos: un rumbo NaN se convierte en (0, −1.2) sin parar (F1). No se detecta un salto de odometría (F6). `pkill -INT` no llega a los controladores lanzados por `lanzar_par_ot.sh` (F7, mitigado por el archivo ALTO). |
-| 5 | Marcos y unidades | **OK / NO VERIFICABLE** (F5) | El rumbo de OptiTrack es Z-up, con la misma fórmula en `enlace.py:303`, `diag_v13/load.py:18` y `natnet_cliente.rumbo_plano`. Los desfases +121.75 / −118.41° (`d012.pkl`) vienen de la dirección de avance, como en el controlador. **Ids confirmados con los datos**: la rapidez OT del cuerpo 15 correlaciona 0.982 con la odometría de robot1 (0.363 con la de robot2), y el cuerpo 14 correlaciona 0.973 con robot2. El docstring de `Observer_GUI/optitrack/natnet_cliente.py:5` está mal. T_BL sale de la TF estática (tolerancia de 5°). Metros, radianes y grados en la CLI se convierten bien. Sin verificar: el signo de ω del firmware y el orden temporal de los rayos del LaserScan (F5). |
-| 6 | Tópicos y arranque | **OK** | El relevo usa por defecto `/robotN/{scan,odom,tf,tf_static,cmd_vel}`. robot1 lleva `--odom-topic /odom --cmd-topic /cmd_vel`, igual que en v12d (README v12d:77,83). Los `.sh` concuerdan con el README. El relevo v14 con `vmax` 0.31 se rechaza. Un cliente v14 contra un relevo v12d da FALLO en el saludo («versión del relevo 'v12d-despliegue-3b' ≠ …»). El rechazo es sólo del lado del controlador: el relevo v14 ARMA a cualquier cliente que no declare versión (probado). Es aceptable porque el controlador de v12d también comprueba la versión (`controlador_v12d.py:375`). |
-| 7 | Argumentos | **OK con fallos menores** (F8) | `--help` funciona sin importar numba. Se rechazan: `--v_max` 0.31, 0 y nan; `--sigma` 1.2 y nan; `--wmax` ≠ 1.2; mov sin `--politica`; nominal con `--politica`; meta no finita o mal formada; `--desfase-reloj` nan; robot3 sin `--cuerpo-ot`. Se aceptan y no deberían: `--desfase-rumbo nan` (F1), `--meta 1e9,0` (F8) y un robot desconocido con `--cuerpo-ot` pero sin `--puerto-ot` (falla después, con TypeError). `--modo mov --politica alfa.npz` pasa el parseo pero el núcleo lo rechaza al construirse (antes de conectar). |
-| 8 | Repetición fuera de línea (mov) | **OK** | `repeticion.correr` con la política mov, σ 0.5/0.5 y 0.2/0.8, ventanas de 130 s y completa: 0 excepciones, 0 mandos fuera de [0, 0.20] × [−1.2, 1.2], cómputo por tick ≤ 7.7 ms (el único de 311 ms es la compilación de `precalentar`). \|μ\| máx 1.13; saturado en el 0–1.5 % de los ticks. A tener en cuenta: el ω propuesto por mov está saturado a 1.2 rad/s la mitad del tiempo (mediana \|w_prop\| 1.0–1.2) y el escudo interviene en el 14–43 % de los ticks (robot2 completa: 0.41–0.43). |
-| 9 | Protocolo de arena | **FALLO (documentación)** (F2, F3, F4, F9) | Sí tiene PF-1 antes de RL, la comprobación de ids, 0.20 primero, el empujón de 10 cm y criterios de aborto. Le falta: el paso de V14-M (el modelo «aprendido» que se despliega); pasar `--desfase-rumbo` y `--cuerpo-ot` por robot en `lanzar_par_ot.sh`; comprobar el signo de ω y el orden de los rayos a 1.2 rad/s en PF-1; asignar quién pulsa cada ALTO y quién tiene el corte físico; el plan si PF-1 falla a 0.20 (bajar a 0.13, que también está entrenada); y reiniciar los relevos al pasar de `--vmax 0.30` (PF-1) a 0.20. |
-| 10 | Riesgos abiertos | ver §4 | |
+| 1 | Correct policies | **OK** (F3) | Both `politica_seleccionada.npz` match `politica_seed2.npz` and the `actor` of `{alfa,mov}/B/seed2/chk.pt` tensor by tensor (42 tensors, difference 0). sha256: alfa `e6f56ed1…`, mov `50f9ae79…`. Mismatched mode/policy raises ValueError. The checkpoint normalizes returns only, so NumPy inference without a normalizer is correct. |
+| 2 | Parity | **OK** | 4 seeds × 5 configurations, 4052 ticks, command and observation difference 0.0. Parity does NOT cover per-ray pose, T_BL = π, OptiTrack extrapolation, arrival, watchdogs, the TCP loop or clock conversion; these were reviewed separately (Section 2). |
+| 3 | Per-tick chain | **OK** | `nucleo_v14.py:272-353` follows perception → N13 → obs 113 → policy → commit → clipped ũ → slope → Q → E13, as `entorno.step`. σ enters only through `obs[112]` and `N13.sigma` (α(σ) = 0.5 + 0.5·(0.5 − σ): 0.65 / 0.5 / 0.35 for σ = 0.2 / 0.5 / 0.8). The core rejects explicit `V13B_*` and `V13B_PERFIL=orig`. |
+| 4 | Safety | **OK with faults** (F1, F6, F7) | A 1.5 s cut of OptiTrack, LIDAR or odometry stops non-zero output after 0.31 / 0.33 / 0.31 s. The STOP file (`ALTO`) works. The relay is a literal copy of v12d and publishes non-zero only when ARMED, with command ≤ 0.25 s and obs ≤ 0.6 s old. Faults: a NaN heading yields (0, −1.2) without stopping (F1); odometry jumps are not detected (F6); `pkill -INT` does not reach controllers launched by `lanzar_par_ot.sh` (F7). |
+| 5 | Frames and units | **OK / NOT VERIFIABLE** (F5) | OptiTrack heading is Z-up with the same formula everywhere. Heading offsets +121.75 / −118.41° (`d012.pkl`). **Ids confirmed from data:** body 15 speed correlates 0.982 with robot1 odometry (0.363 with robot2), body 14 0.973 with robot2. T_BL from the static TF (5° tolerance). Not verified: sign of ω on the robot and LaserScan ray time order (F5). |
+| 6 | Topics and start-up | **OK** | Relay defaults to `/robotN/{scan,odom,tf,tf_static,cmd_vel}`; robot1 uses `--odom-topic /odom --cmd-topic /cmd_vel`. A v14 relay with `vmax` 0.31 is rejected; a v14 client against a v12d relay fails at handshake. The v14 relay arms any client that declares no version; acceptable because the controllers check it. |
+| 7 | Arguments | **OK, minor faults** (F8) | Rejected: `--v_max` 0.31, 0, nan; `--sigma` 1.2, nan; `--wmax` ≠ 1.2; mov without `--politica`; malformed goals; robot3 without `--cuerpo-ot`. Wrongly accepted: `--desfase-rumbo nan` (F1), `--meta 1e9,0` (F8), unknown robot with `--cuerpo-ot` but no `--puerto-ot` (later TypeError). |
+| 8 | Offline replay (mov) | **OK** | 0 exceptions, 0 commands outside [0, 0.20] × [−1.2, 1.2], compute ≤ 7.7 ms per tick. Note: mov's proposed ω is saturated at 1.2 rad/s half of the time, and the shield intervenes in 14–43 % of ticks. |
+| 9 | Arena protocol | **FAIL (documentation)** (F2, F3, F4, F9) | Has PF-1 before RL, id check, 0.20 first, the 10 cm push and abort criteria. Missing: the V14-M step, per-robot `--desfase-rumbo`/`--cuerpo-ot` in `lanzar_par_ot.sh`, ω sign and ray order checks at 1.2 rad/s, ALTO roles, a plan if PF-1 fails at 0.20, and relay restart between `--vmax 0.30` and 0.20. |
+| 10 | Open risks | see Section 4 | |
 
-## 1. Fallos con archivo:línea y corrección propuesta
+## 1. Faults and proposed fixes
 
-### Bloqueantes para la parte RL y para los pares, (d)–(f). Son cambios pequeños.
+### Blocking for RL and paired runs (d)–(f); small changes
 
-**F1. Una pose de OptiTrack con rumbo no finito produce un mando NO NULO sin ninguna parada.**
-- `enlace.py:302-304`: `ReceptorOT` valida sólo `pos` y no el cuaternión (ni finitud, ni norma, ni inclinación).
-- `controlador_v14.py:98-101`: acepta `--desfase-rumbo nan` (probado: el parseo lo deja pasar).
-- `nucleo_v14.py:284-291` y `368`: la única comprobación de finitud es sobre la SALIDA del escudo, y el NaN se pierde por el camino
-  (`max(0.0, nan)` = 0.0, recortes, cuantización).
-- Probado con el núcleo, pose `(0, 0, nan)` y meta a 2 m: manda **(0.0, −1.2)** en todos los ticks, con `motivos = []`. Es decir, giro
-  en el sitio a la ω máxima, para siempre.
-- Corrección:
-  - (a) En `ReceptorOT._bucle`, considerar inválido el cuadro si el cuaternión no es finito, si |‖q‖ − 1| > 0.05 o si la inclinación es
-    > 10°. Se puede reutilizar `marcos.planar` con una tolerancia de inclinación propia. Esto además detecta un Motive en Y-up.
-  - (b) En `parse_args`, exigir que `--desfase-rumbo` sea finito y esté en [−180, 180].
-  - (c) En `ControladorV14.paso`, antes del paso 4: si `bel`, `od` o `tw` no son finitos, tratarlo como `sin_pose`/`no_finito` (mando
-    cero y motivo registrado). El paso 10 debería comprobar también la finitud de las entradas, no sólo la de `ve`/`we`.
+**F1. A non-finite OptiTrack heading produces a NON-ZERO command without any stop.** `enlace.py:302-304` validates only
+position, not the quaternion; `controlador_v14.py:98-101` accepts `--desfase-rumbo nan`; `nucleo_v14.py:284-291` and `368`
+check finiteness only on the shield OUTPUT, and the NaN is lost on the way (`max(0.0, nan)` = 0.0). With pose `(0, 0, nan)` the
+core sends **(0.0, −1.2)** every tick with `motivos = []`: turning in place at maximum ω indefinitely. Fix: (a) in
+`ReceptorOT._bucle`, reject frames with a non-finite quaternion, |‖q‖ − 1| > 0.05 or tilt > 10° (this also catches Motive in
+Y-up); (b) require a finite `--desfase-rumbo` in [−180, 180]; (c) in `ControladorV14.paso`, treat non-finite `bel`, `od` or `tw`
+as `sin_pose`/`no_finito`.
 
-**F2. `lanzar_par_ot.sh` no puede dar valores por robot.**
-- `lanzar_par_ot.sh:24-28`: los argumentos extra (`"$@"`) van a LOS DOS controladores.
-- Si el día de la prueba hay que recalibrar el desfase de rumbo (README §5: «si se recrearon los cuerpos… recalibrar»), o cambiar un
-  id, no hay forma de pasarlo por robot: los pares usarán los valores fijos de `controlador_v14.py:39-41`.
-- Si alguien pasa `-- --cuerpo-ot 15`, **los dos controladores seguirán el mismo cuerpo**: robot2 creería estar donde está robot1.
-- Corrección:
-  - Variables `CUERPO_R1`/`CUERPO_R2` y `RUMBO_R1`/`RUMBO_R2` (obligatorias o con los valores por defecto impresos), que se pasen como
-    `--cuerpo-ot`/`--desfase-rumbo` a cada robot.
-  - Rechazar `CUERPO_R1 == CUERPO_R2`.
-  - Rechazar `--cuerpo-ot` y `--desfase-rumbo` dentro de `"$@"`.
+**F2. `lanzar_par_ot.sh` cannot pass per-robot values.** Extra arguments (`"$@"`, lines 24-28) go to BOTH controllers, so a
+recalibrated heading offset or id cannot be set per robot, and `-- --cuerpo-ot 15` makes **both controllers follow the same
+body**. Fix: variables `CUERPO_R1`/`CUERPO_R2` and `RUMBO_R1`/`RUMBO_R2` passed as `--cuerpo-ot`/`--desfase-rumbo`; reject
+`CUERPO_R1 == CUERPO_R2` and those flags inside `"$@"`.
 
-**F3. V14-M no está integrado en el paquete ni en el protocolo.**
-- `README.md:24-25` dice «`mov` … necesita `--politica` del modelo mov cuando exista». El modelo existe y es el «aprendido» que se va a
-  desplegar.
-- `controlador_v14.py:38` sólo define `POLITICA_ALFA`, y en `91-92` mov exige `--politica`.
-- El protocolo (e) sólo tiene `alfa`; no hay un paso (f) para mov.
-- Ninguna política se compara con un sha esperado: sólo se registra.
-- Corrección:
-  - Añadir `POLITICA_MOV = RAIZ/'rl/results/v14/mov/politica_seleccionada.npz'` como valor por defecto de mov.
-  - Añadir `SHA_ESPERADO = {'alfa': 'e6f56ed1525daf9b3397a45d2cfcc5d9c7d31ac5bb1302e884c3383d612d017d',
-    'mov': '50f9ae790c20f1058fd6cd9f132306290719a7623fa92e72d6cc97902b91f3a8'}` y negarse a arrancar si no coincide (salvo con una
-    bandera explícita).
-  - Añadir al README el paso (f) mov con el mismo esquema que (e): σ iguales y distintas, orden alternado nominal/alfa/mov. Hasta que
-    esté, el comando que funciona es `./lanzar_par_ot.sh mov 0.20 X2,Y2 X1,Y1 0.5 0.5 -- --politica ../rl/results/v14/mov/politica_seleccionada.npz`
-    (la ruta es relativa a `despliegue_v14/`).
+**F3. V14-M is not integrated in the package or the protocol.** `controlador_v14.py:38` defines only `POLITICA_ALFA`, mov
+requires `--politica`, the protocol has no mov step, and no policy is compared with an expected sha. Fix: add
+`POLITICA_MOV = RAIZ/'rl/results/v14/mov/politica_seleccionada.npz'`; add
+`SHA_ESPERADO = {'alfa': 'e6f56ed1525daf9b3397a45d2cfcc5d9c7d31ac5bb1302e884c3383d612d017d',
+'mov': '50f9ae790c20f1058fd6cd9f132306290719a7623fa92e72d6cc97902b91f3a8'}` and refuse to start on mismatch; add step (f) mov to
+the README. Until then the working command (relative to `despliegue_v14/`) is
+`./lanzar_par_ot.sh mov 0.20 X2,Y2 X1,Y1 0.5 0.5 -- --politica ../rl/results/v14/mov/politica_seleccionada.npz`.
 
-### Condiciones (antes de (d)/(e)/(f); se resuelven con datos de PF-1 o con cambios pequeños)
+### Conditions before (d)/(e)/(f)
 
-**F4. El signo de ω no se verifica explícitamente.**
-- `analizar_frenado.py:52` multiplica la ω de odometría por `copysign(1, ref)`. Si el robot gira al revés, el análisis da `t10 = None` y
-  `sobrepaso ≈ −2`, pero no dice «SIGNO INVERTIDO». El giro tras el corte se reporta en valor absoluto (`:79`, `:110-111`).
-- Corrección: reportar `signo_odom_ok = sign(mean ω_odom durante el mando) == sign(ref)` y `signo_ot_ok` con Δrumbo de OptiTrack
-  (desenrollado). Exigir los dos en el criterio de PF-1.
+**F4. The sign of ω is not checked explicitly.** `analizar_frenado.py:52` multiplies odometry ω by `copysign(1, ref)`; a robot
+turning the wrong way gives `t10 = None` and overshoot ≈ −2 but no "SIGN INVERTED". Fix: report `signo_odom_ok` and `signo_ot_ok`
+and require both in PF-1.
 
-**F5. El orden temporal de los rayos está supuesto, no verificado.**
-- `nucleo_v14.py:152-154` (`t_s + i·ti`) supone que el índice del rayo crece con el tiempo y que el sello es el del primer rayo.
-- En los drivers de RPLIDAR (rplidar_ros / sllidar_ros2) los rangos se reordenan por ángulo y se invierten (`M_PI − ángulo`), y el sello
-  es el inicio de `grabScanDataHq`. El orden real puede ser el inverso.
-- Si el orden está invertido, la desrotación DUPLICA la distorsión en vez de quitarla: ±ω·T ≈ ±0.17 rad en los extremos a 1.2 rad/s,
-  unos 17 cm a 1 m. La simulación entrenó con un residuo de sólo N(0, 0.02·|ω|) (`v13b/mundo.py:312`).
-- Lo probé con `par_ot_213317`: barridos girando contra un barrido parado de ≤ 6 s antes. El resultado no es concluyente porque v12d
-  giraba a ≤ 0.4 rad/s. «Adelante» gana 66/146 y 96/190 barridos frente a 56/146 y 54/190 «invertida». Las diferencias son de mm.
-- Corrección:
-  - En PF-1 giro a 1.2 rad/s (con estructura a 1–2 m), repetir esta comparación con el registro de `prueba_frenado` (guarda los
-    barridos crudos y la odometría). Elegir el orden con menor distancia al barrido parado.
-  - Si gana «invertida», añadir en `poses_rayos` un parámetro de orden (`t_s + (n−1−i)·ti`).
-  - Mi guion `deskew.py` sirve tal cual cambiando la fuente de datos.
+**F5. Ray time order is assumed, not verified.** `nucleo_v14.py:152-154` (`t_s + i·ti`) assumes ray index grows with time from
+the stamp. RPLIDAR drivers reorder and invert by angle, so the real order may be reversed, in which case de-skewing DOUBLES the
+distortion: ±ω·T ≈ ±0.17 rad at the ends at 1.2 rad/s, about 17 cm at 1 m (training used a residual of N(0, 0.02·|ω|),
+`v13b/mundo.py:312`). A test on `par_ot_213317` was inconclusive because v12d turned at ≤ 0.4 rad/s ("forward" won 66/146 and
+96/190 scans against 56/146 and 54/190 "reversed", mm differences). Fix: repeat with `prueba_frenado` logs from the PF-1 turn at
+1.2 rad/s; if "reversed" wins, add an order parameter (`t_s + (n−1−i)·ti`) in `poses_rayos`.
 
-**F6. Un salto o reinicio de la odometría no se detecta.**
-- `controlador_v14.py:184-191` y `nucleo_v14.py:115-123` aceptan cualquier pose con sello creciente.
-- Si el agente micro-ROS o el firmware se reinician (odometría vuelve a 0), la memoria de estructura y las pistas (en el marco de
-  odometría) quedan desplazadas. El escudo podría no ver obstáculos reales o frenar ante fantasmas. La pose para la meta (OptiTrack) no
-  se entera.
-- Corrección: en `_odom`, si ‖Δp‖ > |v|·Δt + 0.05 m o |Δθ| > |ω|·Δt + 5° respecto de la muestra anterior → `enclavar('FALLO',
-  'salto de odometría')`.
+**F6. Odometry jumps or resets are not detected** (`controlador_v14.py:184-191`, `nucleo_v14.py:115-123`). If the micro-ROS
+agent or the motor board restarts, structure memory and tracks in the odometry frame are displaced. Fix: in `_odom`, if
+‖Δp‖ > |v|·Δt + 0.05 m or |Δθ| > |ω|·Δt + 5°, `enclavar('FALLO', 'salto de odometría')`.
 
-**F7. `alto.sh` no llega por SIGINT a los controladores de `lanzar_par_ot.sh`.**
-- Los procesos lanzados en segundo plano por un shell no interactivo (`lanzar_par_ot.sh:26`) heredan SIGINT ignorado. Comprobado:
-  `signal.getsignal(SIGINT) == SIG_IGN` en un subshell idéntico. Python no instala su KeyboardInterrupt, así que `pkill -INT`
-  (`alto.sh:11`) no hace nada.
-- Hoy no es grave: `alto.sh:8` crea el archivo ALTO antes, el controlador lo lee en cada tick (≤ 0.1 s) y además el relevo se enclava
-  por su puerto de ALTO. Tampoco existe el «Enter en la terminal» (README:54) en ese modo.
-- Corrección: en `controlador_v14.main`, instalar `signal.signal(signal.SIGINT, on_term)` explícitamente (como SIGTERM), o usar
-  `pkill -TERM` en `alto.sh`. Documentar en el README que con `lanzar_par_ot.sh` los ALTO son el archivo y `alto.sh`.
+**F7. `alto.sh` does not reach paired controllers by SIGINT.** Background processes of a non-interactive shell inherit SIGINT
+ignored (`SIG_IGN` confirmed), so `pkill -INT` (`alto.sh:11`) does nothing. Mitigated today because `alto.sh:8` writes the ALTO
+file first, read every tick (≤ 0.1 s), and the relay latches on its ALTO port. Fix: install `signal.signal(signal.SIGINT,
+on_term)` in `controlador_v14.main` or use `pkill -TERM`.
 
-**F8. No hay geocerca ni límites para la meta.**
-- `controlador_v14.py:76-82` acepta cualquier meta finita. Una errata como `12,0` en vez de `1.2,0` hace que el robot vaya derecho a la
-  pared y dependa sólo del escudo.
-- Corrección: exigir |x|, |y| ≤ límite de la arena (p. ej. 2.0 m, configurable) para `--meta`. En el núcleo, ALTO si la pose de
-  OptiTrack sale del rectángulo de la arena menos 0.3 m.
+**F8. No geofence or goal bounds.** `controlador_v14.py:76-82` accepts any finite goal; a typo such as `12,0` for `1.2,0` sends
+the robot into the wall, protected only by the shield. Fix: require |x|, |y| ≤ arena limit (e.g. 2.0 m) and ALTO if the
+OptiTrack pose leaves the arena rectangle minus 0.3 m.
 
-**F9. Al README le faltan pasos operativos.**
-- Quién pulsa cada ALTO: una persona con `alto.sh` listo, una por robot con el corte físico o `robot_gui /api/stop`, y una que vigila
-  la línea de estado.
-- Reiniciar los relevos al cambiar `--vmax` entre PF-1 (0.30) y (c) (0.20). Si no se hace, el saludo da FALLO, lo cual es seguro pero
-  confuso.
-- Qué hacer si PF-1 falla a 0.20: v_max 0.13, que también está entrenada (`V_MAX_BAJA`) y la acepta el controlador.
-- Recalibrar el desfase de rumbo con PF-1 recta CADA día y compararlo con +121.75 / −118.41°. Si difiere > 5°, pasar el valor nuevo
-  (requiere F2).
-- Comprobar en la salida de `ot_difusor.py` que z ≈ constante (~0.14 m), como señal de que Motive sigue en Z-up.
+**F9. Missing operational steps in the README:** who presses each ALTO (one person with `alto.sh`, one per robot on the physical
+cut-off or `robot_gui /api/stop`, one watching the status line); restart relays when changing `--vmax` between PF-1 (0.30) and
+(c) (0.20); fall back to v_max 0.13 (`V_MAX_BAJA`, also trained) if PF-1 fails at 0.20; recalibrate the heading offset daily
+against +121.75 / −118.41° (needs F2); check z ≈ 0.14 m in `ot_difusor.py` output (Motive still Z-up).
 
-### Menores (no bloquean)
+### Minor
 
-- `prueba_frenado.py:56,98`: el «frente» usa `--laser-yaw` fijo y no la TF. Si el robot 3 (casa) tuviera el LIDAR sin girar, el corte
-  por LIDAR miraría hacia atrás. El recorrido está acotado por `--t-mando` (≤ 0.75 m desde ≥ 1.65 m libres), así que el riesgo es bajo.
-  Corrección: leer la TF estática como `controlador_v14._laser` y abortar si difiere > 5°.
-- `controlador_v14.py:145-146`: si v13b difiere del protocolo congelado, sólo AVISA. Debería negarse a armar.
-- `controlador_v14.py:280-281`: durante NO_LISTO, `--solo-observar` y el segundo de armado, la GRU y el estado de N13 (t_b,
-  encuentros) avanzan con `u_env = 0` y `u_N ≠ 0`, una combinación poco frecuente en entrenamiento. Es probablemente inocuo, pero se
-  puede hacer `ctl.pol.reiniciar()` al pasar a ARMADO. La paridad no lo cubre porque empieza en t = 0.
-- `controlador_v14.py:102`: para un robot sin puerto OT por defecto, si sólo se da `--cuerpo-ot` se cae con TypeError en `ReceptorOT`.
-  Corrección: exigir `--puerto-ot`.
-- `nucleo_relevo.py:365-388`: el relevo no comprueba la versión del cliente (cualquier script que hable el protocolo puede armar).
-  Mitigado porque los controladores sí la comprueban. Si se toca el relevo, añadir `version` a `armar`.
-- La geometría del barrido real tiene n = 360 y `da` = 2π/359, así que el último rayo repite ±π. Sim: 2π/360. El error angular llega a
-  ~0.5° a media vuelta. Es despreciable, sólo lo anoto.
-- `Observer_GUI/optitrack/natnet_cliente.py:5`: el docstring («swan01 id 14, swan02 id 15») contradice los datos. Los datos dicen
-  robot1 = 15 y robot2 = 14, con correlación 0.98 frente a 0.36. Corregir el docstring cuando se pueda (está fuera del paquete).
-- Ejecutar `prueba_paridad`/`repeticion` como dice el README SOBRESCRIBE `resultados/*.json`. Es inofensivo, pero conviene saberlo si
-  esos archivos están citados en findings.
+- `prueba_frenado.py:56,98` uses a fixed `--laser-yaw` instead of the TF; low risk, but should read the static TF.
+- `controlador_v14.py:145-146` only WARNS if v13b differs from the frozen protocol; it should refuse to arm.
+- `controlador_v14.py:280-281`: before ARMED, the GRU and N13 state advance with `u_env = 0` and `u_N ≠ 0`; probably harmless,
+  but `ctl.pol.reiniciar()` on arming would remove it.
+- `nucleo_relevo.py:365-388`: the relay does not check the client version (mitigated by the controllers).
+- The real scan has n = 360 with `da` = 2π/359 (sim 2π/360): ~0.5° error at half turn, negligible.
+- `Observer_GUI/optitrack/natnet_cliente.py:5`: the docstring ("swan01 id 14, swan02 id 15") contradicts the data (robot1 = 15,
+  robot2 = 14).
+- Running `prueba_paridad`/`repeticion` as in the README overwrites `resultados/*.json`.
 
-## 2. Lo que la paridad no cubre, revisado aparte
+## 2. What parity does not cover, reviewed separately
 
-- **Pose por rayo** (`HistorialOdom.poses_en`): interpola x, y y θ desenrollado entre muestras con hueco ≤ 0.15 s y extrapola en arco
-  fuera de ellas. Es correcta. El rumbo envuelto de la odometría ROS no rompe N13 (usa cos/sin de Δθ y `DIR = orig`) ni la percepción
-  (`wrap` en `_giro`). El supuesto de orden temporal está en F5.
-- **OptiTrack**: el sello es el monotónico de la laptop al recibir el cuadro (`ot_difusor.py:363`), el mismo reloj que el del
-  controlador. No se descuenta la latencia de Motive (decenas de ms). La extrapolación con el twist de odometría está acotada por la
-  vigilancia de 0.3 s. Los cuadros `valido = False` no actualizan, así que la pose caduca y el robot se para. No se valida el cuaternión
-  (F1). En d012 hay un desfase de −0.06 s entre la rapidez OT y la odometría: es pequeño y no importa para el control.
-- **Llegada**: d ≤ 0.15 m con la pose creída y |v_odom| < 0.02, enclavada. Arrancar ya en la meta impide armar. Tras LLEGO se manda
-  un cero, el relevo publica ceros a los 0.25 s y `cerrar` manda `stop` con ACK.
-- **Vigilancias**: probadas con TCP local (§1, punto 4). En la repetición real, la edad del LIDAR por sello es de p50 0.29–0.30 s, p95
-  0.36–0.37 s y máx 0.56–0.80 s frente al umbral de 0.5 s: hubo 1–4 pausas en 130 s (14–46 en la corrida completa). Coincide con la
-  latencia simulada (0.25–0.40 s), pero el margen es de sólo ~0.2 s. Un `--desfase-reloj` mal medido que envejezca los datos 0.2 s
-  produciría «PARADO frecuente».
-- **Relojes**: t_adq = rel − (ros − (sec − desfase)). Odometría y barrido se desplazan igual con un error del desfase, así que la
-  alineación relativa por rayo se mantiene. Lo que se desplaza es la edad absoluta. La latencia < −0.05 s da FALLO.
+- **Per-ray pose** (`HistorialOdom.poses_en`) interpolates across gaps ≤ 0.15 s and extrapolates on an arc; correct.
+- **OptiTrack** is stamped with the laptop's monotonic clock on receipt (`ot_difusor.py:363`), the controller's clock; Motive
+  latency (tens of ms) is not subtracted. Extrapolation is bounded by the 0.3 s watchdog; invalid frames let the pose expire.
+- **Arrival:** d ≤ 0.15 m with |v_odom| < 0.02, latched; then zero command and `stop` with ACK.
+- **Watchdogs:** in the replay, LIDAR age by stamp is p50 0.29–0.30 s, p95 0.36–0.37 s, max 0.56–0.80 s against a 0.5 s threshold
+  (1–4 pauses in 130 s). The margin is only ~0.2 s; a mis-measured `--desfase-reloj` would cause frequent stops.
+- **Clocks:** an offset error shifts odometry and scan equally, so per-ray alignment holds; only absolute age shifts.
 
-## 3. Pruebas ejecutadas (todas fuera de línea; 1 proceso cada una, ≤ 1 min)
+## 3. Tests run (offline)
 
-| prueba | resultado |
-|---|---|
-| `controlador_v14.py --help` y 20 casos de `parse_args` | ver punto 7 |
-| políticas frente a seed0/1/2 y `chk.pt` | idénticas a la semilla 2 (diferencia 0) |
-| paridad (4 semillas × 5 configuraciones, sin escribir `resultados/`) | 4052 ticks, diferencia 0.0 / 0.0 |
-| repetición `par_ot_213317` en modo mov (8 corridas) | 0 excepciones, 0 mandos fuera de límites, máx 7.7 ms |
-| humo TCP nominal / `--alto --modo alfa` / `--frenado recta` / `--frenado giro` | HUMO OK ×2; frenado: desfase recuperado 121.74° (verdadero 121.75°) |
-| humo TCP mov con cortes de OT, LIDAR y odometría de 1.5 s | parada a 0.31 / 0.33 / 0.31 s; |w| máx 0.78; tick máx 10 ms |
-| relevo v12d ↔ cliente v14; relevo v14 con vmax 0.31; relevo v14 con cliente sin versión | rechazo / rechazo / ARMA (ver punto 6) |
-| `V13B_T_NH=0.7` y `V13B_PERFIL=orig` al importar `nucleo_v14` | RuntimeError (correcto) |
-| núcleo con rumbo NaN y con meta 1e9 | (0, −1.2) sin parada (F1); avanza a 0.185 m/s sin límite (F8) |
-| SIGINT en un proceso lanzado como en `lanzar_par_ot.sh` | SIG_IGN (F7) |
-| correlación cuerpo ↔ odometría en `par_ot_213317` | 15 = robot1 (0.982), 14 = robot2 (0.973) |
-| orden de los rayos (adelante / invertida / mitad) con datos reales | no concluyente a ≤ 0.4 rad/s (F5) |
+Besides the results in the table above: TCP smoke tests (nominal, `--alto --modo alfa`, `--frenado recta`, `--frenado giro`)
+passed and the braking test recovered a heading offset of 121.74° (true 121.75°); in the TCP mov test with sensor cuts the longest
+tick was 10 ms.
 
-## 4. Riesgos abiertos, por gravedad
+## 4. Open risks, by severity
 
-1. **Cuerpo o rumbo equivocados en OptiTrack** (ids cambiados, cuerpo recreado, desfase viejo). No hay ninguna comprobación automática
-   de que el rumbo de OptiTrack concuerde con el giro de la odometría o con la dirección de avance. Sólo existe la prueba manual del
-   empujón de 10 cm. Con F2 sin corregir, no se puede pasar un desfase nuevo en pares. Propuesta: tras los primeros 0.3 m o 30° desde
-   el armado, comparar el Δrumbo de OptiTrack con el Δθ de odometría y la dirección del desplazamiento de OptiTrack con el rumbo creído.
-   Si difieren > 20°, FALLO.
-2. **ω a 1.2 rad/s sin medir en el robot** (respuesta, sobrepaso, signo y orden de los rayos; F4, F5). V14-M propone |ω| = 1.2 la
-   mitad del tiempo, y v12d nunca pasó de 0.4 rad/s. Si la desrotación está invertida, la percepción a esa ω queda fuera de lo
-   entrenado: fantasmas móviles, frenazos del escudo o, peor, estructura mal colocada.
-3. **Comportamiento de V14-M**: en validación tiene 10.4 inversiones/min frente a 1.6 del nominal y J_σ/B1 0.68. Es exactamente la
-   «oscilación» que el usuario pidió reducir. En el robot real puede verse como un zigzag brusco. No es un fallo del despliegue, pero
-   hay que decidirlo antes de la sesión.
-4. **Reinicio de la odometría a mitad de una corrida** (F6): la memoria de estructura queda corrupta sin que se note.
-5. **Entradas no finitas** (F1): giro en el sitio a 1.2 rad/s sin parada. La probabilidad es baja; la corrección es trivial.
-6. **Margen de la vigilancia del LIDAR** (edad mediana 0.3 s frente a 0.5 s): pausas frecuentes si el desfase de reloj se mide mal.
-   Medirlo cada día.
-7. **Fantasmas estáticos** (~2.5 pistas por tick en robot1 en la repetición): rodeos y frenazos innecesarios. Es conocido y el escudo
-   lo trata de forma conservadora.
-8. **Operación del ALTO**: no hay responsables asignados. `pkill -INT` es ineficaz en modo par (F7), mitigado por el archivo ALTO.
-9. **Perro guardián del firmware**: la documentación dice 500 ms (`diff_robot_custom_fw/FLASHING.md:229-232`). No verifiqué que la
-   versión cargada en robot1 y robot2 lo tenga. Si el relevo muriera de golpe, es la última barrera junto con el corte físico.
+1. **Wrong OptiTrack body or heading offset.** No automatic check compares OptiTrack heading with odometry rotation or direction
+   of motion; only the manual 10 cm push. Proposal: after 0.3 m or 30° from arming, FAIL if they differ by > 20°.
+2. **ω at 1.2 rad/s never measured on the robot** (F4, F5). V14-M proposes |ω| = 1.2 half of the time; v12d never exceeded
+   0.4 rad/s.
+3. **V14-M behaviour:** 10.4 reversals/min in validation against 1.6 for nominal, J_σ/B1 0.68; the oscillation the author asked
+   to reduce. A decision (author) is needed before the session.
+4. Odometry reset mid-run (F6).
+5. Non-finite inputs (F1): low probability, trivial fix.
+6. LIDAR watchdog margin: measure the clock offset daily.
+7. Static phantoms (~2.5 tracks per tick on robot1).
+8. No ALTO roles (F7).
+9. **The motor board's 500 ms command watchdog (not verified here)** is the last barrier, with the physical cut-off, if the relay
+   dies.
 
-## 5. No verificable sin hardware
+## 5. Not verifiable without hardware
 
-- El signo de ω y la respuesta a 0.6 y 1.2 rad/s; la distancia de frenado frente a v·0.55 (PF-1).
-- El orden temporal real de los rayos y la convención del sello del driver del RPLIDAR a ω alta (F5).
-- El perro guardián de 500 ms del firmware cargado; que haya un único publicador de `/cmd_vel` (README paso 4).
-- Que Motive siga en Z-up con los cuerpos 15/14 y que los desfases de rumbo sigan vigentes ese día.
-- El desfase de reloj de cada robot ese día; el transporte DDS con `PEERS` en la red de la Orin; que el relevo Humble arranque en el
-  contenedor (no ejecuté Docker).
-- La detección del otro robot según la distancia en la arena (PF-2) y la tasa real de fantasmas con los robots en movimiento.
+Sign of ω and response at 0.6 and 1.2 rad/s; braking distance against v·0.55 (PF-1); real ray order (F5); the motor board's
+watchdog and a single `/cmd_vel` publisher; Motive Z-up with bodies 15/14 and current heading offsets; each robot's clock offset;
+DDS transport with `PEERS`; the Humble relay in its container; detection of the other robot by distance (PF-2) and the real
+phantom rate with moving robots.

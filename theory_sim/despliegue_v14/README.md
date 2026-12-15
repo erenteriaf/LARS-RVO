@@ -20,7 +20,7 @@ Motive ──NatNet──> ot_difusor ──UDP──> controller (initial pose,
 | `prueba_frenado.py`, `analizar_frenado.py`, `orden_rayos.py`, `tf_laser.sh` | robot characterization: braking, heading lag, LIDAR ray order, laser TF |
 | `prueba_paridad.py`, `resultados/paridad*.json` | the core reproduces the simulation tick by tick |
 | `manifiesto_v14r.json`, `manifiesto_v14s.json` | sha256 of the simulation package; the controller does not start if they differ |
-| `VERIFICACION_INFORME.md` | independent review of 15 Nov and the changes it led to |
+| `VERIFICACION_INFORME.md` | read-only cross-check of 15 Nov and the changes it led to |
 
 The core picks the package with `V14_PAQUETE` (`v13b`, `v14r` or `v14s`) and the policy with `--modo nominal|alfa|mov`. Since
 19 Nov the controller runs inside each Jetson (`despliegue_abordo/abordo.sh`); only `ot_difusor.py` stays on the laptop, to
