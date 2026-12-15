@@ -12,7 +12,7 @@ object runs in simulation (`ep.n13[i]`) and on board (`controlador_comparador.py
 | core | RVO2 LP, α = ½ | RVO2 LP with a per-neighbour opinion, α = 1 − q | candidate velocities outside RVO/VO and BB-PSO optimization of the paper's cost |
 | priority σ | not used | not used | P_i = σ |
 | nonholonomy | from the paper | from the paper | not covered by the paper: NH-ORCA wrapper (D8) |
-| validation | — | matches `src/Agent.cpp` of AVOCADO ([§117](../LAB_NOTEBOOK.md#s117)) | reproduces the paper's tables, 10/10 |
+| validation | — | matches `src/Agent.cpp` of AVOCADO ([#117](../LAB_NOTEBOOK.md#s117)) | reproduces the paper's tables, 10/10 |
 
 Each method's deviations from its paper are declared in the code (`metodos/bbpso.py`, D1–D8) and in
 `PROTOCOLO_ADENDA_20261126.md`. Shared by all three: neighbours are confirmed LIDAR tracks, walls by 10° sector, pose from map
@@ -23,7 +23,7 @@ and ICP, arrival at d ≤ 0.15 m.
 | name | origin | used in |
 |---|---|---|
 | `literal` | each paper's parameters | arena 27 Nov, original methods |
-| `reajustado` | lowest cost in the SWAN simulation (`ajuste.py`) | simulation, [§94](../LAB_NOTEBOOK.md#s94) |
+| `reajustado` | lowest cost in the SWAN simulation (`ajuste.py`) | simulation, [#94](../LAB_NOTEBOOK.md#s94) |
 | X_A | joint tuning in the neutral frame MN, bank 147 M | `despliegue_marco/post148/conf_abordo_b12.json`; final physical series |
 | X_0 | joint tuning without shield (M0), same budget | `despliegue_marco3/conf_abordo_m3.json`; simulation only |
 
@@ -31,7 +31,7 @@ and ICP, arrival at d ≤ 0.15 m.
 
 ## Results
 
-- Simulation with literal parameters: all three fall far below N13 ([§92](../LAB_NOTEBOOK.md#s92)–[§94](../LAB_NOTEBOOK.md#s94)),
+- Simulation with literal parameters: all three fall far below N13 ([#92](../LAB_NOTEBOOK.md#s92)–[#94](../LAB_NOTEBOOK.md#s94)),
   mostly because of platform constants that do not fit the SWAN.
 - Arena, 27 Nov, original methods: BB-PSO 4/8 arrivals, DD-AVOCADO 2/7, NH-ORCA 0/4, no contacts. NH-ORCA and DD-AVOCADO
   stall turning in place; with perfect perception in simulation the same happens, so it is a property of the method with its

@@ -10,7 +10,7 @@ Simulation, training and deployment. This folder is the root of the Python impor
 | `v13b/` | V14 environment: SWAN plant, LIDAR perception, N13 planner, E13 shield, MAPPO | V14 training |
 | `v14r/` | `v13b` with half safety margins; same policies, not retrained | simulation of the comparators |
 | `v14s/` | `v14r` with a configurable robot radius (0.18 m in the arena) | deployed on board, 19–20 Nov |
-| `v15/` | final model: deployment layers in the loop, contact by real footprint, learned priority, measured randomization | deployed; requirements in `v15/doc/requisitos_v15.pdf` |
+| `v15/` | final model: deployment layers in the loop, contact by real footprint, learned priority, measured randomization | deployed; model in [`MODEL.md`](MODEL.md), requirements in `v15/doc/requirements_v15.pdf` |
 | `v15c/` | V15 confirmatory study, kept outside `v15/` so its hash does not change | |
 
 `v12/`, `v12b_v3/`, `v12c/`, `despliegue_v12d/`, `v13/` and `analisis_arena/` are not earlier models: they hold only the
@@ -72,7 +72,7 @@ analyses cannot be rerun from the repository because the raw logs are not includ
 | N13 | nominal planner: ORCA constraints on LIDAR tracks, RVO2 LP, nonholonomic conversion |
 | E13 | safety shield of V14/V15 |
 | B1, B1h | N13 without RL; B1h adds the hand rule α(σ) |
-| P_ok | fraction of conflicts in which the higher-σ robot passes first |
+| P_ok | fraction of conflicts (priorities differing by ≥ 0.5) in which the higher-σ robot makes ≥ 0.1 m more progress; ties count as incorrect |
 | M1 | robot within 0.25 m of its goal at the end of the run |
 | M15, MN, M0 | execution frames: V15 layers; neutral shield, the same for every method; no shield |
 | X_A, X_0 | comparator tuned in MN; comparator tuned in M0 |
@@ -80,16 +80,16 @@ analyses cannot be rerun from the repository because the raw logs are not includ
 
 ## Lab notebook
 
-[`LAB_NOTEBOOK.md`](LAB_NOTEBOOK.md) records every study in order: pre-registration, execution and result. Reports cite its
-entries by number.
+[`LAB_NOTEBOOK.md`](LAB_NOTEBOOK.md) records every study in order: pre-registration, execution and result. It starts at entry
+#62; earlier entries cover models before V14 and are not included. Reports cite entries by number (#NN).
 
 | entries | topic |
 |---|---|
-| [§62](LAB_NOTEBOOK.md#s62)–[§73](LAB_NOTEBOOK.md#s73) | V14: pre-registration, training and confirmatory study |
-| [§74](LAB_NOTEBOOK.md#s74)–[§75](LAB_NOTEBOOK.md#s75) | localization from the arena walls |
-| [§76](LAB_NOTEBOOK.md#s76)–[§106](LAB_NOTEBOOK.md#s106) | physical robots, on-board deployment and V14 in the arena |
-| [§89](LAB_NOTEBOOK.md#s89)–[§94](LAB_NOTEBOOK.md#s94), [§110](LAB_NOTEBOOK.md#s110)–[§120](LAB_NOTEBOOK.md#s120) | comparators: fidelity, retuning and audit |
-| [§107](LAB_NOTEBOOK.md#s107)–[§109](LAB_NOTEBOOK.md#s109), [§114](LAB_NOTEBOOK.md#s114), [§121](LAB_NOTEBOOK.md#s121) | V15: requirements, pre-registration and results |
-| [§122](LAB_NOTEBOOK.md#s122)–[§128](LAB_NOTEBOOK.md#s128) | arena, 27 Nov: V15 and the original comparators |
-| [§129](LAB_NOTEBOOK.md#s129)–[§132](LAB_NOTEBOOK.md#s132) | package 2 and tuned comparators |
-| [§133](LAB_NOTEBOOK.md#s133) | package 3 and the final physical series |
+| [#62](LAB_NOTEBOOK.md#s62)–[#73](LAB_NOTEBOOK.md#s73) | V14: pre-registration, training and confirmatory study |
+| [#74](LAB_NOTEBOOK.md#s74)–[#75](LAB_NOTEBOOK.md#s75) | localization from the arena walls |
+| [#76](LAB_NOTEBOOK.md#s76)–[#106](LAB_NOTEBOOK.md#s106) | physical robots, on-board deployment and V14 in the arena |
+| [#89](LAB_NOTEBOOK.md#s89)–[#94](LAB_NOTEBOOK.md#s94), [#110](LAB_NOTEBOOK.md#s110)–[#120](LAB_NOTEBOOK.md#s120) | comparators: fidelity, retuning and audit |
+| [#107](LAB_NOTEBOOK.md#s107)–[#109](LAB_NOTEBOOK.md#s109), [#114](LAB_NOTEBOOK.md#s114), [#121](LAB_NOTEBOOK.md#s121) | V15: requirements, pre-registration and results |
+| [#122](LAB_NOTEBOOK.md#s122)–[#128](LAB_NOTEBOOK.md#s128) | arena, 27 Nov: V15 and the original comparators |
+| [#129](LAB_NOTEBOOK.md#s129)–[#132](LAB_NOTEBOOK.md#s132) | package 2 and tuned comparators |
+| [#133](LAB_NOTEBOOK.md#s133) | package 3 and the final physical series |
