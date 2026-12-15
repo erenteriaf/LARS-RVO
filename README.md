@@ -141,6 +141,8 @@ results are descriptive.
 
 ## Results
 
+The final comparison, with per-robot arena measures and how each method failed, is summarized in [`RESULTS.md`](RESULTS.md).
+
 | study | result | source |
 |---|---|---|
 | V14, simulation (banks 137 M and 138 M) | V14-M lowers the priority-weighted time cost J_σ to 0.64 of the nominal planner with no more contacts. V14-α misses the required reduction (0.97 > 0.95). In neither does priority order the arrivals | [#73](theory_sim/LAB_NOTEBOOK.md#s73) |
@@ -149,7 +151,7 @@ results are descriptive.
 | V15 in the arena, 27 Nov | 5 valid runs, every robot arrives, 0 contacts. P_ok 0.43, below the physical criterion of 0.65 | [#126](theory_sim/LAB_NOTEBOOK.md#s126) |
 | Comparison in simulation (149 M), each method in its native frame | V15 beats NH-ORCA, DD-AVOCADO and BB-PSO + RVO in success by 3.5, 5.0 and 3.4 pp. The advantage is concentrated in the symmetric four-robot swap | [#133](theory_sim/LAB_NOTEBOOK.md#s133) |
 | Attribution: V15 against N13 without the policy, same layers | 148 M, V15's frame (pre-registered secondary): success −0.2 pp [−2.1, +1.6], P_ok +13.1 pp [+10.4, +15.8], about 1 s faster. 149 M, neutral frame (replication): success −0.4 pp [−2.5, +1.6], P_ok +10.8 pp | [#129](theory_sim/LAB_NOTEBOOK.md#s129), [`REPORTE_B12_149.md`](theory_sim/despliegue_marco/REPORTE_B12_149.md) |
-| Final physical series, 11 Dec | Comparators run tuned and behind the neutral shield; without it they fail the safety gate. Robots ending within 0.25 m of their goal (valid runs): V15 19/20, NH-ORCA 23/24, DD-AVOCADO 15/16, BB-PSO 18/20; within 90 s: 19/20, 15/24, 15/16, 16/20. Median arrival 38.5, 67.8, 41.4 and 46.5 s. 0 contacts in valid runs; one further V15 run, excluded by the validity script for a clock artefact, ended in an r2–r4 contact with 2/4 arrivals. A platform setting changed on all robots from run 7, r4 ran with a lower speed limit from run 12r, and BB-PSO missed the timing gate on r1 | [#133](theory_sim/LAB_NOTEBOOK.md#s133), [`metricas.json`](theory_sim/despliegue_marco3/resultados/fisico_m3/sesion_20261211/metricas.json) | [`metricas.json`](theory_sim/despliegue_marco3/resultados/fisico_m3/sesion_20261211/metricas.json) |
+| Final physical series, 11 Dec | Comparators run tuned and behind the neutral shield; without it they fail the safety gate. Robots ending within 0.25 m of their goal (valid runs): V15 19/20, NH-ORCA 23/24, DD-AVOCADO 15/16, BB-PSO 18/20; within 90 s: 19/20, 15/24, 15/16, 16/20. Median arrival 38.5, 67.8, 41.4 and 46.5 s. 0 contacts in valid runs; one further V15 run, excluded by the validity script for a clock artefact, ended in an r2–r4 contact with 2/4 arrivals. A platform setting changed on all robots from run 7, r4 ran with a lower speed limit from run 12r, and BB-PSO missed the timing gate on r1 | [#133](theory_sim/LAB_NOTEBOOK.md#s133), [`metricas.json`](theory_sim/despliegue_marco3/resultados/fisico_m3/sesion_20261211/metricas.json) |
 
 P_ok is the fraction of conflicts between robots whose priorities differ by at least 0.5 in which the higher-priority robot
 makes at least 0.1 m more progress; ties count as incorrect. Against N13 without the policy, V15 leaves success unchanged and

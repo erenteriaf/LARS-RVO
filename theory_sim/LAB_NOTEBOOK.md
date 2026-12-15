@@ -1231,6 +1231,9 @@ Prediction for the physical series: V15a|M15 ~8–10 pp above each X_A|MN, with 
 - Run 8 `mrc_AVOCADO_A_MN_2` (arming spread 3.52 s > 3 s, M1 4/4) **taken as valid by decision (author)**. Two attempts without GO (r4 without odometry; no robot moved) are start failures, not runs. Run 12 `mrc_ORCA_A_MN_3`: r4 lost odometry ⇒ hardware failure, repeated. The author extended the series beyond 16 runs with rotating blocks.
 - Run 19 `mrc_AVOCADO_A_MN_7`: r3's on-board ICP pose was wrong ((−1.15, −1.06) believed, (1.39, 1.18) actual) and r3 reported arrival; kept as valid by decision (author). OT orientation of r2/r3 became unusable (tilt ~90°), so OT is used for position only and automatic fine positioning was disabled.
 - Run 22 `mrc_V15a_M15_7`: r2 blocked ~2 min beside the west wall, goal 0.66 m behind (β ≈ 126°), the V15a policy output u_N = (0, 0) persistently: policy deadlock, not hardware; r2 did not arrive (method result).
+  *Re-analysis of the on-board log (15 Dec):* u_N was (0, 0) only in the last 30 s. In the 142 s before the stop, N13 asked to
+  advance in 39 % of ticks and to turn at ±1.2 rad/s in 38 %; the minimum-speed rule zeroed the advance 411 times and the
+  anti-reversal rule zeroed the turn 367 times, so only 3 % of sent commands moved r2 forward (see [`RESULTS.md`](../RESULTS.md)).
 - **Series closed** by decision (author) after run 22.
 
 ### Final physical result (descriptive, small n, no confirmatory test)

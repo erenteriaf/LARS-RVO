@@ -1,0 +1,2229 @@
+{
+ "nota": "EXPLORATORIO, no prerregistrado (findings \u00a7133). Remuestreo y permutaci\u00f3n por corrida.",
+ "conjuntos": {
+  "principal": {
+   "brazos": {
+    "V15a|M15": {
+     "corridas": 6,
+     "robots": 24,
+     "llegan": 0.875,
+     "llegan_90": 0.8333333333333334,
+     "exito_real": 0.6666666666666666,
+     "contactos": 1,
+     "T_restr": 43.60743333333334,
+     "T_llegada_med": 36.5,
+     "makespan_med": 42.2499499999999,
+     "recorrido_recta_med": 1.2214173411828764,
+     "inv_sis_min": 1.2549788072801962,
+     "inv_dec_min": 15.785524355281673,
+     "frac_parado": 0.29062985636029876,
+     "giro_sitio": 0.09296251993620415,
+     "escudo": 0.28132903290543937,
+     "tick_p95_ms": 56.76,
+     "pista_lidar_min": 0.179,
+     "centros_min": 0.1972019532002663
+    },
+    "ORCA_A|MN": {
+     "corridas": 6,
+     "robots": 24,
+     "llegan": 0.9583333333333334,
+     "llegan_90": 0.625,
+     "exito_real": 0.5,
+     "contactos": 0,
+     "T_restr": 64.09065416666678,
+     "T_llegada_med": 68.09180000000015,
+     "makespan_med": 92.60010000000011,
+     "recorrido_recta_med": 1.3446641885605082,
+     "inv_sis_min": 13.003219119591348,
+     "inv_dec_min": 17.195262424588844,
+     "frac_parado": 0.39169475757786043,
+     "giro_sitio": 0.21206787687450673,
+     "escudo": 0.3924854034350751,
+     "tick_p95_ms": 57.662,
+     "pista_lidar_min": 0.28,
+     "centros_min": 0.2713930740789086
+    },
+    "AVOCADO_A|MN": {
+     "corridas": 5,
+     "robots": 20,
+     "llegan": 0.95,
+     "llegan_90": 0.95,
+     "exito_real": 0.8,
+     "contactos": 0,
+     "T_restr": 52.72277000000014,
+     "T_llegada_med": 44.947400000000016,
+     "makespan_med": 53.05254999999988,
+     "recorrido_recta_med": 1.3918901664434387,
+     "inv_sis_min": 8.940300444925679,
+     "inv_dec_min": 10.74185012717253,
+     "frac_parado": 0.30660630985244264,
+     "giro_sitio": 0.11885356023287058,
+     "escudo": 0.30954697257065633,
+     "tick_p95_ms": 57.563499999999976,
+     "pista_lidar_min": 0.423,
+     "centros_min": 0.39550115375811484
+    },
+    "BBPSO_A|MN": {
+     "corridas": 5,
+     "robots": 20,
+     "llegan": 0.9,
+     "llegan_90": 0.8,
+     "exito_real": 0.2,
+     "contactos": 0,
+     "T_restr": 56.051910000000035,
+     "T_llegada_med": 47.449250000000006,
+     "makespan_med": 127.06709999999975,
+     "recorrido_recta_med": 1.8388369944060299,
+     "inv_sis_min": 27.347880916835702,
+     "inv_dec_min": 36.675263624533684,
+     "frac_parado": 0.1994570495359566,
+     "giro_sitio": 0.15054085377631832,
+     "escudo": 0.09153612836817669,
+     "tick_p95_ms": 131.30174999999997,
+     "pista_lidar_min": 0.039,
+     "centros_min": 0.2500832467359619
+    }
+   },
+   "por_robot": {
+    "V15a|M15": {
+     "1": 32.1870166666666,
+     "2": 48.753266666666754,
+     "3": 47.70608333333333,
+     "4": 45.78336666666666
+    },
+    "ORCA_A|MN": {
+     "1": 60.758083333333616,
+     "2": 57.91671666666665,
+     "3": 62.78665000000009,
+     "4": 74.90116666666677
+    },
+    "AVOCADO_A|MN": {
+     "1": 49.04144000000051,
+     "2": 47.64258000000009,
+     "3": 57.46313999999993,
+     "4": 56.743920000000024
+    },
+    "BBPSO_A|MN": {
+     "1": 39.724400000000244,
+     "2": 40.387579999999936,
+     "3": 78.78885999999993,
+     "4": 65.30680000000001
+    }
+   },
+   "contrastes": {
+    "V15a|M15 \u2212 ORCA_A|MN": {
+     "T_restr": {
+      "d": -20.48322083333344,
+      "ic95": [
+       -41.6858147916667,
+       1.7525629166664765
+      ],
+      "p_perm": 0.11454427278636069
+     },
+     "llegan_90": {
+      "d": 0.20833333333333337,
+      "ic95": [
+       -0.20833333333333337,
+       0.625
+      ],
+      "p_perm": 0.4742262886855657
+     },
+     "inv_sis_min": {
+      "d": -11.748240312311152,
+      "ic95": [
+       -14.687153647132508,
+       -8.414011992914217
+      ],
+      "p_perm": 0.0023498825058747065
+     },
+     "recorrido_recta_med": {
+      "d": -0.12324684737763181,
+      "ic95": [
+       -0.7031580386928127,
+       0.09271741850108528
+      ],
+      "p_perm": 0.4889255537223139
+     }
+    },
+    "V15a|M15 \u2212 AVOCADO_A|MN": {
+     "T_restr": {
+      "d": -9.1153366666668,
+      "ic95": [
+       -25.371486687500045,
+       9.074443437499761
+      ],
+      "p_perm": 0.37743112844357785
+     },
+     "llegan_90": {
+      "d": -0.11666666666666659,
+      "ic95": [
+       -0.375,
+       0.09999999999999998
+      ],
+      "p_perm": 0.7259637018149092
+     },
+     "inv_sis_min": {
+      "d": -7.685321637645483,
+      "ic95": [
+       -8.89171992539166,
+       -6.445742098294215
+      ],
+      "p_perm": 0.0018999050047497626
+     },
+     "recorrido_recta_med": {
+      "d": -0.1704728252605623,
+      "ic95": [
+       -0.4794065303917405,
+       0.03315929414084673
+      ],
+      "p_perm": 0.31573421328933554
+     }
+    },
+    "V15a|M15 \u2212 BBPSO_A|MN": {
+     "T_restr": {
+      "d": -12.444476666666695,
+      "ic95": [
+       -25.828918645833447,
+       2.93161593750009
+      ],
+      "p_perm": 0.1990400479976001
+     },
+     "llegan_90": {
+      "d": 0.033333333333333326,
+      "ic95": [
+       -0.22499999999999998,
+       0.25
+      ],
+      "p_perm": 1.0
+     },
+     "inv_sis_min": {
+      "d": -26.092902109555506,
+      "ic95": [
+       -32.89086002097141,
+       -19.78687641350909
+      ],
+      "p_perm": 0.0027498625068746564
+     },
+     "recorrido_recta_med": {
+      "d": -0.6174196532231535,
+      "ic95": [
+       -0.9045756319589198,
+       -0.29944315018477763
+      ],
+      "p_perm": 0.01784910754462277
+     }
+    }
+   }
+  },
+  "script": {
+   "brazos": {
+    "V15a|M15": {
+     "corridas": 5,
+     "robots": 20,
+     "llegan": 0.95,
+     "llegan_90": 0.95,
+     "exito_real": 0.8,
+     "contactos": 0,
+     "T_restr": 37.086770000000016,
+     "T_llegada_med": 36.5,
+     "makespan_med": 42.2499499999999,
+     "recorrido_recta_med": 1.1918007495155702,
+     "inv_sis_min": 1.243157634271283,
+     "inv_dec_min": 15.548375801641146,
+     "frac_parado": 0.22868498933648956,
+     "giro_sitio": 0.09296251993620415,
+     "escudo": 0.22201685966878965,
+     "tick_p95_ms": 58.80024999999999,
+     "pista_lidar_min": 0.254,
+     "centros_min": 0.38583946619935083
+    },
+    "ORCA_A|MN": {
+     "corridas": 6,
+     "robots": 24,
+     "llegan": 0.9583333333333334,
+     "llegan_90": 0.625,
+     "exito_real": 0.5,
+     "contactos": 0,
+     "T_restr": 64.09065416666678,
+     "T_llegada_med": 68.09180000000015,
+     "makespan_med": 92.60010000000011,
+     "recorrido_recta_med": 1.3446641885605082,
+     "inv_sis_min": 13.003219119591348,
+     "inv_dec_min": 17.195262424588844,
+     "frac_parado": 0.39169475757786043,
+     "giro_sitio": 0.21206787687450673,
+     "escudo": 0.3924854034350751,
+     "tick_p95_ms": 57.662,
+     "pista_lidar_min": 0.28,
+     "centros_min": 0.2713930740789086
+    },
+    "AVOCADO_A|MN": {
+     "corridas": 4,
+     "robots": 16,
+     "llegan": 0.9375,
+     "llegan_90": 0.9375,
+     "exito_real": 0.75,
+     "contactos": 0,
+     "T_restr": 52.88648750000017,
+     "T_llegada_med": 44.400000000000546,
+     "makespan_med": 44.947400000000016,
+     "recorrido_recta_med": 1.335566524243921,
+     "inv_sis_min": 8.842352840109207,
+     "inv_dec_min": 10.140776721036893,
+     "frac_parado": 0.3158854877375537,
+     "giro_sitio": 0.11885356023287058,
+     "escudo": 0.31102021561936377,
+     "tick_p95_ms": 57.563499999999976,
+     "pista_lidar_min": 0.423,
+     "centros_min": 0.39550115375811484
+    },
+    "BBPSO_A|MN": {
+     "corridas": 5,
+     "robots": 20,
+     "llegan": 0.9,
+     "llegan_90": 0.8,
+     "exito_real": 0.2,
+     "contactos": 0,
+     "T_restr": 56.051910000000035,
+     "T_llegada_med": 47.449250000000006,
+     "makespan_med": 127.06709999999975,
+     "recorrido_recta_med": 1.8388369944060299,
+     "inv_sis_min": 27.347880916835702,
+     "inv_dec_min": 36.675263624533684,
+     "frac_parado": 0.1994570495359566,
+     "giro_sitio": 0.15054085377631832,
+     "escudo": 0.09153612836817669,
+     "tick_p95_ms": 131.30174999999997,
+     "pista_lidar_min": 0.039,
+     "centros_min": 0.2500832467359619
+    }
+   },
+   "por_robot": {
+    "V15a|M15": {
+     "1": 31.65581999999995,
+     "2": 40.50392000000011,
+     "3": 39.247299999999996,
+     "4": 36.94003999999999
+    },
+    "ORCA_A|MN": {
+     "1": 60.758083333333616,
+     "2": 57.91671666666665,
+     "3": 62.78665000000009,
+     "4": 74.90116666666677
+    },
+    "AVOCADO_A|MN": {
+     "1": 48.52332500000057,
+     "2": 46.50322500000016,
+     "3": 56.539499999999975,
+     "4": 59.97989999999999
+    },
+    "BBPSO_A|MN": {
+     "1": 39.724400000000244,
+     "2": 40.387579999999936,
+     "3": 78.78885999999993,
+     "4": 65.30680000000001
+    }
+   },
+   "contrastes": {
+    "V15a|M15 \u2212 ORCA_A|MN": {
+     "T_restr": {
+      "d": -27.003884166666765,
+      "ic95": [
+       -46.24336472916671,
+       -7.594362187500061
+      ],
+      "p_perm": 0.0487975601219939
+     },
+     "llegan_90": {
+      "d": 0.32499999999999996,
+      "ic95": [
+       -0.016666666666666607,
+       0.7083333333333333
+      ],
+      "p_perm": 0.29983500824958753
+     },
+     "inv_sis_min": {
+      "d": -11.760061485320065,
+      "ic95": [
+       -14.775882870335161,
+       -8.442052124911811
+      ],
+      "p_perm": 0.0038498075096245186
+     },
+     "recorrido_recta_med": {
+      "d": -0.15286343904493793,
+      "ic95": [
+       -0.7652409527119983,
+       0.06610823935318266
+      ],
+      "p_perm": 0.34913254337283134
+     }
+    },
+    "V15a|M15 \u2212 AVOCADO_A|MN": {
+     "T_restr": {
+      "d": -15.799717500000156,
+      "ic95": [
+       -31.549500000000066,
+       -0.12527500000015285
+      ],
+      "p_perm": 0.11424428778561072
+     },
+     "llegan_90": {
+      "d": 0.012499999999999956,
+      "ic95": [
+       -0.09999999999999998,
+       0.13749999999999996
+      ],
+      "p_perm": 1.0
+     },
+     "inv_sis_min": {
+      "d": -7.599195205837924,
+      "ic95": [
+       -9.062728847044877,
+       -6.097422706388491
+      ],
+      "p_perm": 0.008949552522373882
+     },
+     "recorrido_recta_med": {
+      "d": -0.14376577472835073,
+      "ic95": [
+       -0.5551280794304974,
+       0.02808975206832076
+      ],
+      "p_perm": 0.21153942302884857
+     }
+    },
+    "V15a|M15 \u2212 BBPSO_A|MN": {
+     "T_restr": {
+      "d": -18.96514000000002,
+      "ic95": [
+       -28.542610499999856,
+       -8.809510000000124
+      ],
+      "p_perm": 0.02304884755762212
+     },
+     "llegan_90": {
+      "d": 0.1499999999999999,
+      "ic95": [
+       0.0,
+       0.25
+      ],
+      "p_perm": 0.20613969301534923
+     },
+     "inv_sis_min": {
+      "d": -26.104723282564418,
+      "ic95": [
+       -32.944477141553705,
+       -19.898979218698866
+      ],
+      "p_perm": 0.008199590020498975
+     },
+     "recorrido_recta_med": {
+      "d": -0.6470362448904596,
+      "ic95": [
+       -0.9135407342124682,
+       -0.32960394255947856
+      ],
+      "p_perm": 0.007799610019499025
+     }
+    }
+   }
+  }
+ },
+ "corridas": [
+  {
+   "tag": "mrc_AVOCADO_A_MN_1",
+   "brazo": "AVOCADO_A|MN",
+   "sentido": "ida",
+   "valida_script": true,
+   "decision": false,
+   "M1": 4,
+   "M1_90": 4,
+   "contacto": false,
+   "centros_min": 0.44572484655446354,
+   "huella_min": 0.17950215255526583,
+   "exito_real": true,
+   "makespan": 105.0,
+   "robots": {
+    "1": {
+     "T": 58.94350000000031,
+     "T_restr": 58.94350000000031,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.122519616819701,
+     "d_recta": 3.0732369807745057,
+     "inv_sis_min": 11.216211163868806,
+     "inv_dec_min": 15.294833405275645,
+     "frac_parado": 0.5178268251273345,
+     "giro_sitio": 0.1867572156196944,
+     "escudo": 0.6400679117147708,
+     "tick_p95_ms": 62.393999999999934,
+     "pista_lidar_min": 0.452
+    },
+    "2": {
+     "T": 84.60159999999996,
+     "T_restr": 84.60159999999996,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.8263306850062826,
+     "d_recta": 3.1420909168895794,
+     "inv_sis_min": 8.520538640051026,
+     "inv_dec_min": 7.100448866709188,
+     "frac_parado": 0.26832151300236406,
+     "giro_sitio": 0.18439716312056736,
+     "escudo": 0.1099290780141844,
+     "tick_p95_ms": 52.23999999999999,
+     "pista_lidar_min": 0.441
+    },
+    "3": {
+     "T": 51.19990000000007,
+     "T_restr": 51.19990000000007,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.700823871574617,
+     "d_recta": 3.0500726319220663,
+     "inv_sis_min": 7.04502357147474,
+     "inv_dec_min": 5.87085297622895,
+     "frac_parado": 0.212890625,
+     "giro_sitio": 0.10546875,
+     "escudo": 0.154296875,
+     "tick_p95_ms": 62.486,
+     "pista_lidar_min": 0.506
+    },
+    "4": {
+     "T": 105.0,
+     "T_restr": 90.0,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.8797964587923133,
+     "d_recta": 3.2417423293654912,
+     "inv_sis_min": 2.287893231649188,
+     "inv_dec_min": 3.4318398474737815,
+     "frac_parado": 0.41714285714285715,
+     "giro_sitio": 0.08761904761904762,
+     "escudo": 0.1657142857142857,
+     "tick_p95_ms": 44.505,
+     "pista_lidar_min": 0.482
+    }
+   }
+  },
+  {
+   "tag": "mrc_AVOCADO_A_MN_2",
+   "brazo": "AVOCADO_A|MN",
+   "sentido": "regreso",
+   "valida_script": false,
+   "decision": true,
+   "M1": 4,
+   "M1_90": 4,
+   "contacto": false,
+   "centros_min": 0.4726314324724923,
+   "huella_min": 0.2212455051328551,
+   "exito_real": true,
+   "makespan": 61.15769999999975,
+   "robots": {
+    "1": {
+     "T": 51.113900000000285,
+     "T_restr": 51.113900000000285,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.4641306028946999,
+     "d_recta": 2.9480272810813677,
+     "inv_sis_min": 11.76147724154151,
+     "inv_dec_min": 18.818363586466415,
+     "frac_parado": 0.27788649706457924,
+     "giro_sitio": 0.12915851272015655,
+     "escudo": 0.2759295499021526,
+     "tick_p95_ms": 62.82949999999998,
+     "pista_lidar_min": 0.514
+    },
+    "2": {
+     "T": 52.19999999999982,
+     "T_restr": 52.19999999999982,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.4736353180499013,
+     "d_recta": 3.052016598906369,
+     "inv_sis_min": 6.909788867562453,
+     "inv_dec_min": 9.213051823416604,
+     "frac_parado": 0.2950191570881226,
+     "giro_sitio": 0.11685823754789272,
+     "escudo": 0.342911877394636,
+     "tick_p95_ms": 54.24599999999998,
+     "pista_lidar_min": 0.51
+    },
+    "3": {
+     "T": 61.15769999999975,
+     "T_restr": 61.15769999999975,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.5838707128914467,
+     "d_recta": 3.221589751970291,
+     "inv_sis_min": 11.792124498629928,
+     "inv_dec_min": 17.68818674794489,
+     "frac_parado": 0.33060556464811786,
+     "giro_sitio": 0.14238952536824878,
+     "escudo": 0.42225859247135844,
+     "tick_p95_ms": 61.827999999999996,
+     "pista_lidar_min": 0.473
+    },
+    "4": {
+     "T": 43.80000000000018,
+     "T_restr": 43.80000000000018,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.8497024628883034,
+     "d_recta": 3.013002356454439,
+     "inv_sis_min": 6.864972849032379,
+     "inv_dec_min": 6.864972849032379,
+     "frac_parado": 0.17444717444717445,
+     "giro_sitio": 0.08447488584474885,
+     "escudo": 0.1735159817351598,
+     "tick_p95_ms": 47.26499999999998,
+     "pista_lidar_min": 0.502
+    }
+   }
+  },
+  {
+   "tag": "mrc_AVOCADO_A_MN_5",
+   "brazo": "AVOCADO_A|MN",
+   "sentido": "ida",
+   "valida_script": true,
+   "decision": false,
+   "M1": 4,
+   "M1_90": 4,
+   "contacto": false,
+   "centros_min": 0.4575305472610544,
+   "huella_min": 0.1873102722146968,
+   "exito_real": true,
+   "makespan": 44.947400000000016,
+   "robots": {
+    "1": {
+     "T": 44.947400000000016,
+     "T_restr": 44.947400000000016,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.2173996633588484,
+     "d_recta": 3.085645729827065,
+     "inv_sis_min": 10.702937733429774,
+     "inv_dec_min": 13.378672166787219,
+     "frac_parado": 0.34075723830734966,
+     "giro_sitio": 0.09799554565701558,
+     "escudo": 0.44766146993318484,
+     "tick_p95_ms": 67.51199999999999,
+     "pista_lidar_min": 0.563
+    },
+    "2": {
+     "T": 44.400000000000546,
+     "T_restr": 44.400000000000546,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.3890876567278476,
+     "d_recta": 3.13201523783011,
+     "inv_sis_min": 13.544018058690689,
+     "inv_dec_min": 13.544018058690689,
+     "frac_parado": 0.1891891891891892,
+     "giro_sitio": 0.13288288288288289,
+     "escudo": 0.12387387387387387,
+     "tick_p95_ms": 56.097999999999956,
+     "pista_lidar_min": 0.557
+    },
+    "3": {
+     "T": 43.699499999999716,
+     "T_restr": 43.699499999999716,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.1063183377145118,
+     "d_recta": 3.0390558681932784,
+     "inv_sis_min": 6.88082863525644,
+     "inv_dec_min": 13.76165727051288,
+     "frac_parado": 0.41876430205949655,
+     "giro_sitio": 0.13272311212814644,
+     "escudo": 0.4279176201372998,
+     "tick_p95_ms": 59.79799999999997,
+     "pista_lidar_min": 0.45
+    },
+    "4": {
+     "T": 43.109699999999975,
+     "T_restr": 43.109699999999975,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.335566524243921,
+     "d_recta": 3.0165428059286676,
+     "inv_sis_min": 9.766238114837014,
+     "inv_dec_min": 4.1855306206444345,
+     "frac_parado": 0.3062645011600928,
+     "giro_sitio": 0.1531322505800464,
+     "escudo": 0.33178654292343385,
+     "tick_p95_ms": 49.497,
+     "pista_lidar_min": 0.475
+    }
+   }
+  },
+  {
+   "tag": "mrc_AVOCADO_A_MN_6",
+   "brazo": "AVOCADO_A|MN",
+   "sentido": "regreso",
+   "valida_script": true,
+   "decision": false,
+   "M1": 4,
+   "M1_90": 4,
+   "contacto": false,
+   "centros_min": 0.4769400815867754,
+   "huella_min": 0.23784536497991843,
+   "exito_real": true,
+   "makespan": 41.258600000000115,
+   "robots": {
+    "1": {
+     "T": 32.69710000000123,
+     "T_restr": 32.69710000000123,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.036004014450483,
+     "d_recta": 2.969789798958842,
+     "inv_sis_min": 7.362640733809505,
+     "inv_dec_min": 20.247262017976137,
+     "frac_parado": 0.3241590214067278,
+     "giro_sitio": 0.10703363914373089,
+     "escudo": 0.43425076452599387,
+     "tick_p95_ms": 59.02899999999999,
+     "pista_lidar_min": 0.649
+    },
+    "2": {
+     "T": 31.09990000000016,
+     "T_restr": 31.09990000000016,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.0787579437485713,
+     "d_recta": 2.9882699961683516,
+     "inv_sis_min": 7.7419604579370125,
+     "inv_dec_min": 15.483920915874025,
+     "frac_parado": 0.2572347266881029,
+     "giro_sitio": 0.09003215434083602,
+     "escudo": 0.3504823151125402,
+     "tick_p95_ms": 53.56999999999999,
+     "pista_lidar_min": 0.624
+    },
+    "3": {
+     "T": 41.258600000000115,
+     "T_restr": 41.258600000000115,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.4026812057899147,
+     "d_recta": 3.014456383827771,
+     "inv_sis_min": 7.288895367907074,
+     "inv_dec_min": 10.204453515069904,
+     "frac_parado": 0.21359223300970873,
+     "giro_sitio": 0.0703883495145631,
+     "escudo": 0.24271844660194175,
+     "tick_p95_ms": 66.71399999999998,
+     "pista_lidar_min": 0.423
+    },
+    "4": {
+     "T": 38.5,
+     "T_restr": 38.5,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.2521116897536846,
+     "d_recta": 3.0486233286518036,
+     "inv_sis_min": 9.375000000000034,
+     "inv_dec_min": 3.125000000000011,
+     "frac_parado": 0.18701298701298702,
+     "giro_sitio": 0.11948051948051948,
+     "escudo": 0.15064935064935064,
+     "tick_p95_ms": 47.2425,
+     "pista_lidar_min": 0.47
+    }
+   }
+  },
+  {
+   "tag": "mrc_AVOCADO_A_MN_7",
+   "brazo": "AVOCADO_A|MN",
+   "sentido": "ida",
+   "valida_script": true,
+   "decision": false,
+   "M1": 3,
+   "M1_90": 3,
+   "contacto": false,
+   "centros_min": 0.39550115375811484,
+   "huella_min": 0.1639750897930561,
+   "exito_real": false,
+   "makespan": null,
+   "robots": {
+    "1": {
+     "T": 57.505300000000716,
+     "T_restr": 57.505300000000716,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.3918901664434387,
+     "d_recta": 3.0478142988049646,
+     "inv_sis_min": 6.270771932024826,
+     "inv_dec_min": 7.3159005873622975,
+     "frac_parado": 0.4539130434782609,
+     "giro_sitio": 0.1426086956521739,
+     "escudo": 0.4782608695652174,
+     "tick_p95_ms": 61.61,
+     "pista_lidar_min": 0.48
+    },
+    "2": {
+     "T": 25.911399999999958,
+     "T_restr": 25.911399999999958,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.0442228478081674,
+     "d_recta": 3.116831431117185,
+     "inv_sis_min": 11.622771333596965,
+     "inv_dec_min": 11.622771333596965,
+     "frac_parado": 0.2084942084942085,
+     "giro_sitio": 0.04633204633204633,
+     "escudo": 0.23552123552123552,
+     "tick_p95_ms": 52.9225,
+     "pista_lidar_min": 0.435
+    },
+    "3": {
+     "T": null,
+     "T_restr": 90.0,
+     "llega": false,
+     "llega_90": false,
+     "recorrido_recta": null,
+     "d_recta": 2.9743034966189983,
+     "inv_sis_min": 14.814814814814813,
+     "inv_dec_min": 8.888888888888888,
+     "frac_parado": 0.35714285714285715,
+     "giro_sitio": 0.11822660098522167,
+     "escudo": 0.41379310344827586,
+     "tick_p95_ms": 64.857,
+     "pista_lidar_min": 0.559
+    },
+    "4": {
+     "T": 68.30989999999997,
+     "T_restr": 68.30989999999997,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.7011523037431122,
+     "d_recta": 2.9880244460178034,
+     "inv_sis_min": 7.037101652399425,
+     "inv_dec_min": 8.79637706549928,
+     "frac_parado": 0.38146167557932265,
+     "giro_sitio": 0.19326500732064422,
+     "escudo": 0.26939970717423134,
+     "tick_p95_ms": 47.28900000000001,
+     "pista_lidar_min": 0.431
+    }
+   }
+  },
+  {
+   "tag": "mrc_BBPSO_A_MN_1",
+   "brazo": "BBPSO_A|MN",
+   "sentido": "regreso",
+   "valida_script": true,
+   "decision": false,
+   "M1": 3,
+   "M1_90": 3,
+   "contacto": false,
+   "centros_min": 0.512287778072052,
+   "huella_min": 0.15548176762824392,
+   "exito_real": false,
+   "makespan": null,
+   "robots": {
+    "1": {
+     "T": 31.085000000000036,
+     "T_restr": 31.085000000000036,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.281483334391509,
+     "d_recta": 3.0219328715244487,
+     "inv_sis_min": 25.17355227869065,
+     "inv_dec_min": 27.10997937705147,
+     "frac_parado": 0.08304498269896193,
+     "giro_sitio": 0.11072664359861592,
+     "escudo": 0.04498269896193772,
+     "tick_p95_ms": 139.81550000000004,
+     "pista_lidar_min": 0.557
+    },
+    "2": {
+     "T": 50.75189999999998,
+     "T_restr": 50.75189999999998,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.73883228137016,
+     "d_recta": 3.0554845278613345,
+     "inv_sis_min": 24.875032574447435,
+     "inv_dec_min": 36.72028618132716,
+     "frac_parado": 0.08924949290060852,
+     "giro_sitio": 0.2799188640973631,
+     "escudo": 0.0,
+     "tick_p95_ms": 120.21049999999997,
+     "pista_lidar_min": 0.759
+    },
+    "3": {
+     "T": 77.58649999999989,
+     "T_restr": 77.58649999999989,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 2.348479754692509,
+     "d_recta": 3.0814765178401085,
+     "inv_sis_min": 31.747465687571392,
+     "inv_dec_min": 37.16776470740065,
+     "frac_parado": 0.2731034482758621,
+     "giro_sitio": 0.2620689655172414,
+     "escudo": 0.20413793103448277,
+     "tick_p95_ms": 140.0275,
+     "pista_lidar_min": 0.039
+    },
+    "4": {
+     "T": null,
+     "T_restr": 90.0,
+     "llega": false,
+     "llega_90": false,
+     "recorrido_recta": null,
+     "d_recta": 3.1542886678298805,
+     "inv_sis_min": 4.085586446396447,
+     "inv_dec_min": 13.311104228581971,
+     "frac_parado": 0.3170189098998888,
+     "giro_sitio": 0.325027808676307,
+     "escudo": 0.061401557285873196,
+     "tick_p95_ms": 106.21100000000001,
+     "pista_lidar_min": 0.494
+    }
+   }
+  },
+  {
+   "tag": "mrc_BBPSO_A_MN_2",
+   "brazo": "BBPSO_A|MN",
+   "sentido": "ida",
+   "valida_script": true,
+   "decision": false,
+   "M1": 4,
+   "M1_90": 3,
+   "contacto": false,
+   "centros_min": 0.4616163438061959,
+   "huella_min": 0.19030470355545803,
+   "exito_real": false,
+   "makespan": 127.06709999999975,
+   "robots": {
+    "1": {
+     "T": 59.94589999999971,
+     "T_restr": 59.94589999999971,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 2.0097035774883283,
+     "d_recta": 3.1523905754205015,
+     "inv_sis_min": 15.038624199819806,
+     "inv_dec_min": 27.069523559675652,
+     "frac_parado": 0.20499108734402852,
+     "giro_sitio": 0.1657754010695187,
+     "escudo": 0.1354723707664884,
+     "tick_p95_ms": 143.57949999999985,
+     "pista_lidar_min": 0.393
+    },
+    "2": {
+     "T": 42.07290000000012,
+     "T_restr": 42.07290000000012,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.199088829799355,
+     "d_recta": 3.123040688175548,
+     "inv_sis_min": 18.583375026802965,
+     "inv_dec_min": 30.019298120220174,
+     "frac_parado": 0.3,
+     "giro_sitio": 0.12682926829268293,
+     "escudo": 0.22195121951219512,
+     "tick_p95_ms": 117.745,
+     "pista_lidar_min": 0.479
+    },
+    "3": {
+     "T": 66.66179999999986,
+     "T_restr": 66.66179999999986,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 2.637909585999629,
+     "d_recta": 3.0221932118909938,
+     "inv_sis_min": 28.845373772944868,
+     "inv_dec_min": 36.056717216181084,
+     "frac_parado": 0.15483870967741936,
+     "giro_sitio": 0.14838709677419354,
+     "escudo": 0.08387096774193549,
+     "tick_p95_ms": 141.19,
+     "pista_lidar_min": 0.489
+    },
+    "4": {
+     "T": 127.06709999999975,
+     "T_restr": 90.0,
+     "llega": true,
+     "llega_90": false,
+     "recorrido_recta": 2.606673672319379,
+     "d_recta": 3.1534525666323256,
+     "inv_sis_min": 9.451274740680642,
+     "inv_dec_min": 17.957422007293218,
+     "frac_parado": 0.23365231259968103,
+     "giro_sitio": 0.16028708133971292,
+     "escudo": 0.1339712918660287,
+     "tick_p95_ms": 107.66199999999999,
+     "pista_lidar_min": 0.496
+    }
+   }
+  },
+  {
+   "tag": "mrc_BBPSO_A_MN_3",
+   "brazo": "BBPSO_A|MN",
+   "sentido": "regreso",
+   "valida_script": true,
+   "decision": false,
+   "M1": 3,
+   "M1_90": 3,
+   "contacto": false,
+   "centros_min": 0.2500832467359619,
+   "huella_min": 6.344056276671426e-06,
+   "exito_real": false,
+   "makespan": null,
+   "robots": {
+    "1": {
+     "T": 36.88270000000011,
+     "T_restr": 36.88270000000011,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.5705866060500455,
+     "d_recta": 3.0389529529099333,
+     "inv_sis_min": 37.51865737581507,
+     "inv_dec_min": 44.043641267261165,
+     "frac_parado": 0.11419753086419752,
+     "giro_sitio": 0.10185185185185185,
+     "escudo": 0.033950617283950615,
+     "tick_p95_ms": 158.32600000000002,
+     "pista_lidar_min": 0.611
+    },
+    "2": {
+     "T": 34.573199999999815,
+     "T_restr": 34.573199999999815,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.260166475698554,
+     "d_recta": 2.9742381948996623,
+     "inv_sis_min": 41.82241158480888,
+     "inv_dec_min": 48.79281351561036,
+     "frac_parado": 0.2275449101796407,
+     "giro_sitio": 0.15269461077844312,
+     "escudo": 0.12275449101796407,
+     "tick_p95_ms": 121.32100000000001,
+     "pista_lidar_min": 0.256
+    },
+    "3": {
+     "T": null,
+     "T_restr": 90.0,
+     "llega": false,
+     "llega_90": false,
+     "recorrido_recta": null,
+     "d_recta": 3.0126902429556215,
+     "inv_sis_min": 42.59383551035162,
+     "inv_dec_min": 52.9196138158914,
+     "frac_parado": 0.23809523809523808,
+     "giro_sitio": 0.14761904761904762,
+     "escudo": 0.07380952380952381,
+     "tick_p95_ms": 153.43,
+     "pista_lidar_min": 0.629
+    },
+    "4": {
+     "T": 36.24539999999996,
+     "T_restr": 36.24539999999996,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 2.3283885485092246,
+     "d_recta": 3.044767487017687,
+     "inv_sis_min": 36.540803897685784,
+     "inv_dec_min": 36.540803897685784,
+     "frac_parado": 0.2132132132132132,
+     "giro_sitio": 0.1871508379888268,
+     "escudo": 0.08379888268156424,
+     "tick_p95_ms": 105.09299999999999,
+     "pista_lidar_min": 0.217
+    }
+   }
+  },
+  {
+   "tag": "mrc_BBPSO_A_MN_4",
+   "brazo": "BBPSO_A|MN",
+   "sentido": "ida",
+   "valida_script": true,
+   "decision": false,
+   "M1": 4,
+   "M1_90": 4,
+   "contacto": false,
+   "centros_min": 0.5117723803030014,
+   "huella_min": 0.22144435511412539,
+   "exito_real": true,
+   "makespan": 69.69599999999991,
+   "robots": {
+    "1": {
+     "T": 44.146600000000035,
+     "T_restr": 44.146600000000035,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.6008490504896484,
+     "d_recta": 2.9920329827727503,
+     "inv_sis_min": 31.33045456403015,
+     "inv_dec_min": 42.22800397760585,
+     "frac_parado": 0.265,
+     "giro_sitio": 0.115,
+     "escudo": 0.165,
+     "tick_p95_ms": 154.57999999999998,
+     "pista_lidar_min": 0.547
+    },
+    "2": {
+     "T": 30.726200000000063,
+     "T_restr": 30.726200000000063,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.184760489632535,
+     "d_recta": 2.96863018242421,
+     "inv_sis_min": 33.304708698079864,
+     "inv_dec_min": 43.100211256338646,
+     "frac_parado": 0.21,
+     "giro_sitio": 0.13,
+     "escudo": 0.14,
+     "tick_p95_ms": 117.73,
+     "pista_lidar_min": 0.569
+    },
+    "3": {
+     "T": 69.69599999999991,
+     "T_restr": 69.69599999999991,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 2.043257721824172,
+     "d_recta": 2.994606620242465,
+     "inv_sis_min": 36.23886589606308,
+     "inv_dec_min": 67.30075094983144,
+     "frac_parado": 0.3343701399688958,
+     "giro_sitio": 0.27216174183514774,
+     "escudo": 0.14618973561430793,
+     "tick_p95_ms": 143.93150000000003,
+     "pista_lidar_min": 0.508
+    },
+    "4": {
+     "T": 53.38830000000007,
+     "T_restr": 53.38830000000007,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.9388417074418998,
+     "d_recta": 3.2200746885747855,
+     "inv_sis_min": 21.393063768219317,
+     "inv_dec_min": 25.896866666791805,
+     "frac_parado": 0.03795066413662239,
+     "giro_sitio": 0.07969639468690702,
+     "escudo": 0.0018975332068311196,
+     "tick_p95_ms": 109.03649999999999,
+     "pista_lidar_min": 0.548
+    }
+   }
+  },
+  {
+   "tag": "mrc_BBPSO_A_MN_5",
+   "brazo": "BBPSO_A|MN",
+   "sentido": "regreso",
+   "valida_script": true,
+   "decision": false,
+   "M1": 4,
+   "M1_90": 3,
+   "contacto": false,
+   "centros_min": 0.5270738661070192,
+   "huella_min": 0.2023007161213264,
+   "exito_real": false,
+   "makespan": 152.10980000000018,
+   "robots": {
+    "1": {
+     "T": 26.561800000001313,
+     "T_restr": 26.561800000001313,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.104508272774131,
+     "d_recta": 2.9650417872266153,
+     "inv_sis_min": 29.522641595130047,
+     "inv_dec_min": 34.06458645591928,
+     "frac_parado": 0.08823529411764706,
+     "giro_sitio": 0.1134453781512605,
+     "escudo": 0.025210084033613446,
+     "tick_p95_ms": 157.241,
+     "pista_lidar_min": 0.683
+    },
+    "2": {
+     "T": 43.8136999999997,
+     "T_restr": 43.8136999999997,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.5707951231062547,
+     "d_recta": 3.001759057619382,
+     "inv_sis_min": 31.56905043498931,
+     "inv_dec_min": 39.80445489629087,
+     "frac_parado": 0.17966903073286053,
+     "giro_sitio": 0.2364066193853428,
+     "escudo": 0.026004728132387706,
+     "tick_p95_ms": 123.8005,
+     "pista_lidar_min": 0.537
+    },
+    "3": {
+     "T": 152.10980000000018,
+     "T_restr": 90.0,
+     "llega": true,
+     "llega_90": false,
+     "recorrido_recta": 4.318962204573556,
+     "d_recta": 3.0241563335912383,
+     "inv_sis_min": 24.08352640732339,
+     "inv_dec_min": 43.82412182316224,
+     "frac_parado": 0.3465346534653465,
+     "giro_sitio": 0.3465346534653465,
+     "escudo": 0.07284299858557285,
+     "tick_p95_ms": 138.80299999999997,
+     "pista_lidar_min": 0.152
+    },
+    "4": {
+     "T": 56.900300000000016,
+     "T_restr": 56.900300000000016,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 2.070595599473805,
+     "d_recta": 3.00999256477487,
+     "inv_sis_min": 23.239313876863374,
+     "inv_dec_min": 29.577308570553388,
+     "frac_parado": 0.0784313725490196,
+     "giro_sitio": 0.0677361853832442,
+     "escudo": 0.053475935828877004,
+     "tick_p95_ms": 107.77299999999998,
+     "pista_lidar_min": 0.568
+    }
+   }
+  },
+  {
+   "tag": "mrc_ORCA_A_MN_1",
+   "brazo": "ORCA_A|MN",
+   "sentido": "regreso",
+   "valida_script": true,
+   "decision": false,
+   "M1": 4,
+   "M1_90": 4,
+   "contacto": false,
+   "centros_min": 0.38622285433283204,
+   "huella_min": 0.10297182528929882,
+   "exito_real": true,
+   "makespan": 92.60010000000011,
+   "robots": {
+    "1": {
+     "T": 68.09180000000015,
+     "T_restr": 68.09180000000015,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.2551018238869125,
+     "d_recta": 3.003651810713086,
+     "inv_sis_min": 15.001522213283376,
+     "inv_dec_min": 21.17861959522359,
+     "frac_parado": 0.5117647058823529,
+     "giro_sitio": 0.2411764705882353,
+     "escudo": 0.513235294117647,
+     "tick_p95_ms": 63.96,
+     "pista_lidar_min": 0.47
+    },
+    "2": {
+     "T": 70.00040000000013,
+     "T_restr": 70.00040000000013,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.5394792560224886,
+     "d_recta": 2.9632284083411458,
+     "inv_sis_min": 20.600858369098685,
+     "inv_dec_min": 18.884120171673793,
+     "frac_parado": 0.38,
+     "giro_sitio": 0.21142857142857144,
+     "escudo": 0.4014285714285714,
+     "tick_p95_ms": 49.61,
+     "pista_lidar_min": 0.398
+    },
+    "3": {
+     "T": 68.19799999999987,
+     "T_restr": 68.19799999999987,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.3446641885605082,
+     "d_recta": 3.118652080627142,
+     "inv_sis_min": 19.383857651998085,
+     "inv_dec_min": 24.670364284361195,
+     "frac_parado": 0.45894428152492667,
+     "giro_sitio": 0.22580645161290322,
+     "escudo": 0.4633431085043988,
+     "tick_p95_ms": 61.073,
+     "pista_lidar_min": 0.459
+    },
+    "4": {
+     "T": 92.60010000000011,
+     "T_restr": 90.0,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.617377933466978,
+     "d_recta": 3.3422116779162865,
+     "inv_sis_min": 9.08108108108108,
+     "inv_dec_min": 7.783783783783783,
+     "frac_parado": 0.3369330453563715,
+     "giro_sitio": 0.17602591792656588,
+     "escudo": 0.19546436285097193,
+     "tick_p95_ms": 42.846999999999994,
+     "pista_lidar_min": 0.347
+    }
+   }
+  },
+  {
+   "tag": "mrc_ORCA_A_MN_2",
+   "brazo": "ORCA_A|MN",
+   "sentido": "ida",
+   "valida_script": true,
+   "decision": false,
+   "M1": 3,
+   "M1_90": 3,
+   "contacto": false,
+   "centros_min": 0.409509312833054,
+   "huella_min": 0.05295679818137934,
+   "exito_real": false,
+   "makespan": null,
+   "robots": {
+    "1": {
+     "T": 39.40930000000026,
+     "T_restr": 39.40930000000026,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.086937498711787,
+     "d_recta": 3.081924004578958,
+     "inv_sis_min": 12.21212460437783,
+     "inv_dec_min": 15.26515575547229,
+     "frac_parado": 0.38071065989847713,
+     "giro_sitio": 0.116751269035533,
+     "escudo": 0.39593908629441626,
+     "tick_p95_ms": 66.50799999999988,
+     "pista_lidar_min": 0.464
+    },
+    "2": {
+     "T": 39.09990000000016,
+     "T_restr": 39.09990000000016,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.153504303478692,
+     "d_recta": 3.119321280342889,
+     "inv_sis_min": 12.307723865958694,
+     "inv_dec_min": 21.538516765427715,
+     "frac_parado": 0.24552429667519182,
+     "giro_sitio": 0.08695652173913043,
+     "escudo": 0.29923273657289,
+     "tick_p95_ms": 52.48799999999997,
+     "pista_lidar_min": 0.507
+    },
+    "3": {
+     "T": 47.49990000000071,
+     "T_restr": 47.49990000000071,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.311898435032334,
+     "d_recta": 3.13559658278931,
+     "inv_sis_min": 22.784665919835835,
+     "inv_dec_min": 27.847925013132684,
+     "frac_parado": 0.27789473684210525,
+     "giro_sitio": 0.12,
+     "escudo": 0.4336842105263158,
+     "tick_p95_ms": 58.075,
+     "pista_lidar_min": 0.387
+    },
+    "4": {
+     "T": null,
+     "T_restr": 90.0,
+     "llega": false,
+     "llega_90": false,
+     "recorrido_recta": null,
+     "d_recta": 3.0006468585956596,
+     "inv_sis_min": 15.45667447306798,
+     "inv_dec_min": 19.672131147541066,
+     "frac_parado": 0.3483709273182957,
+     "giro_sitio": 0.23130841121495327,
+     "escudo": 0.3598130841121495,
+     "tick_p95_ms": 46.373999999999995,
+     "pista_lidar_min": 0.393
+    }
+   }
+  },
+  {
+   "tag": "mrc_ORCA_A_MN_4",
+   "brazo": "ORCA_A|MN",
+   "sentido": "regreso",
+   "valida_script": true,
+   "decision": false,
+   "M1": 4,
+   "M1_90": 0,
+   "contacto": false,
+   "centros_min": 0.4036655765420182,
+   "huella_min": 0.1458495846827999,
+   "exito_real": false,
+   "makespan": 133.53369999999995,
+   "robots": {
+    "1": {
+     "T": 133.53369999999995,
+     "T_restr": 90.0,
+     "llega": true,
+     "llega_90": false,
+     "recorrido_recta": 1.92906724307447,
+     "d_recta": 2.996221687392307,
+     "inv_sis_min": 13.489835409019326,
+     "inv_dec_min": 16.18780249082319,
+     "frac_parado": 0.5310861423220974,
+     "giro_sitio": 0.3318352059925094,
+     "escudo": 0.4891385767790262,
+     "tick_p95_ms": 63.22,
+     "pista_lidar_min": 0.419
+    },
+    "2": {
+     "T": 130.60000000000036,
+     "T_restr": 90.0,
+     "llega": true,
+     "llega_90": false,
+     "recorrido_recta": 2.204129709843726,
+     "d_recta": 3.1685030692741956,
+     "inv_sis_min": 8.275862068965518,
+     "inv_dec_min": 22.06896551724138,
+     "frac_parado": 0.4571209800918836,
+     "giro_sitio": 0.2993874425727412,
+     "escudo": 0.39127105666156203,
+     "tick_p95_ms": 54.05200000000001,
+     "pista_lidar_min": 0.452
+    },
+    "3": {
+     "T": 130.42129999999997,
+     "T_restr": 90.0,
+     "llega": true,
+     "llega_90": false,
+     "recorrido_recta": 1.8772563966556979,
+     "d_recta": 3.145559729205599,
+     "inv_sis_min": 23.480392721078257,
+     "inv_dec_min": 39.13398786846376,
+     "frac_parado": 0.5674846625766872,
+     "giro_sitio": 0.25996932515337423,
+     "escudo": 0.5414110429447853,
+     "tick_p95_ms": 61.83,
+     "pista_lidar_min": 0.365
+    },
+    "4": {
+     "T": 130.10000000000014,
+     "T_restr": 90.0,
+     "llega": true,
+     "llega_90": false,
+     "recorrido_recta": 1.894958788208383,
+     "d_recta": 3.0927232288066127,
+     "inv_sis_min": 11.538452662728703,
+     "inv_dec_min": 20.76921479291167,
+     "frac_parado": 0.5157571099154497,
+     "giro_sitio": 0.30207532667179093,
+     "escudo": 0.4181398923904689,
+     "tick_p95_ms": 47.28,
+     "pista_lidar_min": 0.443
+    }
+   }
+  },
+  {
+   "tag": "mrc_ORCA_A_MN_5",
+   "brazo": "ORCA_A|MN",
+   "sentido": "ida",
+   "valida_script": true,
+   "decision": false,
+   "M1": 4,
+   "M1_90": 0,
+   "contacto": false,
+   "centros_min": 0.2713930740789086,
+   "huella_min": 0.056027780910218206,
+   "exito_real": false,
+   "makespan": 116.40020000000004,
+   "robots": {
+    "1": {
+     "T": 107.24159999999938,
+     "T_restr": 90.0,
+     "llega": true,
+     "llega_90": false,
+     "recorrido_recta": 1.4377903520785436,
+     "d_recta": 3.011230228660705,
+     "inv_sis_min": 15.680198615849175,
+     "inv_dec_min": 14.560184429002806,
+     "frac_parado": 0.6026119402985075,
+     "giro_sitio": 0.29197761194029853,
+     "escudo": 0.6007462686567164,
+     "tick_p95_ms": 64.08999999999999,
+     "pista_lidar_min": 0.452
+    },
+    "2": {
+     "T": 108.40000000000055,
+     "T_restr": 90.0,
+     "llega": true,
+     "llega_90": false,
+     "recorrido_recta": 2.0499437716315136,
+     "d_recta": 2.98795551841054,
+     "inv_sis_min": 14.404432132963965,
+     "inv_dec_min": 19.944598337950104,
+     "frac_parado": 0.5,
+     "giro_sitio": 0.3044280442804428,
+     "escudo": 0.42988929889298894,
+     "tick_p95_ms": 56.796,
+     "pista_lidar_min": 0.317
+    },
+    "3": {
+     "T": 113.60230000000047,
+     "T_restr": 90.0,
+     "llega": true,
+     "llega_90": false,
+     "recorrido_recta": 2.0238010118983327,
+     "d_recta": 2.979205974752334,
+     "inv_sis_min": 22.202349748681677,
+     "inv_dec_min": 30.66038774817946,
+     "frac_parado": 0.5492957746478874,
+     "giro_sitio": 0.26848591549295775,
+     "escudo": 0.5466549295774648,
+     "tick_p95_ms": 61.91,
+     "pista_lidar_min": 0.372
+    },
+    "4": {
+     "T": 116.40020000000004,
+     "T_restr": 90.0,
+     "llega": true,
+     "llega_90": false,
+     "recorrido_recta": 1.852407178313637,
+     "d_recta": 3.0620573639303363,
+     "inv_sis_min": 14.44539982803096,
+     "inv_dec_min": 21.66809974204644,
+     "frac_parado": 0.4845360824742268,
+     "giro_sitio": 0.313573883161512,
+     "escudo": 0.5309278350515464,
+     "tick_p95_ms": 47.88999999999999,
+     "pista_lidar_min": 0.28
+    }
+   }
+  },
+  {
+   "tag": "mrc_ORCA_A_MN_6",
+   "brazo": "ORCA_A|MN",
+   "sentido": "regreso",
+   "valida_script": true,
+   "decision": false,
+   "M1": 4,
+   "M1_90": 4,
+   "contacto": false,
+   "centros_min": 0.3680390437942692,
+   "huella_min": 0.14096989715816258,
+   "exito_real": true,
+   "makespan": 46.707000000000335,
+   "robots": {
+    "1": {
+     "T": 36.201100000000224,
+     "T_restr": 36.201100000000224,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.1118807178825643,
+     "d_recta": 2.917452404067631,
+     "inv_sis_min": 13.295772775242877,
+     "inv_dec_min": 13.295772775242877,
+     "frac_parado": 0.3342541436464088,
+     "giro_sitio": 0.212707182320442,
+     "escudo": 0.34806629834254144,
+     "tick_p95_ms": 66.17199999999998,
+     "pista_lidar_min": 0.551
+    },
+    "2": {
+     "T": 35.099999999999454,
+     "T_restr": 35.099999999999454,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.0479138892829611,
+     "d_recta": 3.2164829503667516,
+     "inv_sis_min": 8.571404081702797,
+     "inv_dec_min": 5.142842449021678,
+     "frac_parado": 0.33618233618233617,
+     "giro_sitio": 0.07692307692307693,
+     "escudo": 0.358974358974359,
+     "tick_p95_ms": 53.7915,
+     "pista_lidar_min": 0.52
+    },
+    "3": {
+     "T": 45.97519999999986,
+     "T_restr": 45.97519999999986,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.3432622940909855,
+     "d_recta": 3.137925622126822,
+     "inv_sis_min": 7.847394338105106,
+     "inv_dec_min": 18.310586788911916,
+     "frac_parado": 0.3616557734204793,
+     "giro_sitio": 0.14596949891067537,
+     "escudo": 0.35947712418300654,
+     "tick_p95_ms": 61.55699999999998,
+     "pista_lidar_min": 0.402
+    },
+    "4": {
+     "T": 46.707000000000335,
+     "T_restr": 46.707000000000335,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.2126826632031127,
+     "d_recta": 3.0014940446384366,
+     "inv_sis_min": 5.149441071083696,
+     "inv_dec_min": 7.724161606625544,
+     "frac_parado": 0.3348623853211009,
+     "giro_sitio": 0.16059957173447537,
+     "escudo": 0.3683083511777302,
+     "tick_p95_ms": 48.35599999999997,
+     "pista_lidar_min": 0.376
+    }
+   }
+  },
+  {
+   "tag": "mrc_ORCA_A_MN_7",
+   "brazo": "ORCA_A|MN",
+   "sentido": "ida",
+   "valida_script": true,
+   "decision": false,
+   "M1": 4,
+   "M1_90": 4,
+   "contacto": false,
+   "centros_min": 0.46674911090434873,
+   "huella_min": 0.20739604844231146,
+   "exito_real": true,
+   "makespan": 42.70000000000027,
+   "robots": {
+    "1": {
+     "T": 40.846300000001065,
+     "T_restr": 40.846300000001065,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.1086565287932544,
+     "d_recta": 3.0065278062908383,
+     "inv_sis_min": 11.780210718519024,
+     "inv_dec_min": 14.72526339814878,
+     "frac_parado": 0.4117647058823529,
+     "giro_sitio": 0.13725490196078433,
+     "escudo": 0.49264705882352944,
+     "tick_p95_ms": 66.09199999999996,
+     "pista_lidar_min": 0.495
+    },
+    "2": {
+     "T": 23.300000000000182,
+     "T_restr": 23.300000000000182,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 0.9963313995506771,
+     "d_recta": 3.006156657594544,
+     "inv_sis_min": 2.586206896551744,
+     "inv_dec_min": 2.586206896551744,
+     "frac_parado": 0.1630901287553648,
+     "giro_sitio": 0.0,
+     "escudo": 0.17167381974248927,
+     "tick_p95_ms": 57.248999999999995,
+     "pista_lidar_min": 0.465
+    },
+    "3": {
+     "T": 35.046800000000076,
+     "T_restr": 35.046800000000076,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.432581891060908,
+     "d_recta": 3.0111794964764225,
+     "inv_sis_min": 6.867581581146256,
+     "inv_dec_min": 3.433790790573128,
+     "frac_parado": 0.034482758620689655,
+     "giro_sitio": 0.011494252873563218,
+     "escudo": 0.06896551724137931,
+     "tick_p95_ms": 66.21199999999999,
+     "pista_lidar_min": 0.554
+    },
+    "4": {
+     "T": 42.70000000000027,
+     "T_restr": 42.70000000000027,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.1952896404746494,
+     "d_recta": 2.970987332520959,
+     "inv_sis_min": 5.633816041821673,
+     "inv_dec_min": 5.633816041821673,
+     "frac_parado": 0.27634660421545665,
+     "giro_sitio": 0.17330210772833723,
+     "escudo": 0.24121779859484777,
+     "tick_p95_ms": 46.39899999999999,
+     "pista_lidar_min": 0.489
+    }
+   }
+  },
+  {
+   "tag": "mrc_V15a_M15_1",
+   "brazo": "V15a|M15",
+   "sentido": "ida",
+   "valida_script": false,
+   "decision": true,
+   "M1": 2,
+   "M1_90": 1,
+   "contacto": true,
+   "centros_min": 0.1972019532002663,
+   "huella_min": -0.05076500234781722,
+   "exito_real": false,
+   "makespan": null,
+   "robots": {
+    "1": {
+     "T": 34.84299999999985,
+     "T_restr": 34.84299999999985,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.3659897433035644,
+     "d_recta": 3.1086594747575687,
+     "inv_sis_min": 3.4539232250432774,
+     "inv_dec_min": 20.723539350259664,
+     "frac_parado": 0.1925287356321839,
+     "giro_sitio": 0.10344827586206896,
+     "escudo": 0.15517241379310345,
+     "tick_p95_ms": 65.02599999999997,
+     "pista_lidar_min": 0.484
+    },
+    "2": {
+     "T": null,
+     "T_restr": 90.0,
+     "llega": false,
+     "llega_90": false,
+     "recorrido_recta": null,
+     "d_recta": 3.0638374059339375,
+     "inv_sis_min": 0.46765393608729555,
+     "inv_dec_min": 2.8059236165237733,
+     "frac_parado": 0.9244253992987924,
+     "giro_sitio": 0.044799376704324115,
+     "escudo": 0.897156213478769,
+     "tick_p95_ms": 53.451999999999984,
+     "pista_lidar_min": 0.208
+    },
+    "3": {
+     "T": 90.0036,
+     "T_restr": 90.0,
+     "llega": true,
+     "llega_90": false,
+     "recorrido_recta": 2.5161203078085843,
+     "d_recta": 2.9907731926710857,
+     "inv_sis_min": 1.334761528168476,
+     "inv_dec_min": 15.349757573937472,
+     "frac_parado": 0.3811111111111111,
+     "giro_sitio": 0.13777777777777778,
+     "escudo": 0.38666666666666666,
+     "tick_p95_ms": 57.14,
+     "pista_lidar_min": 0.367
+    },
+    "4": {
+     "T": null,
+     "T_restr": 90.0,
+     "llega": false,
+     "llega_90": false,
+     "recorrido_recta": null,
+     "d_recta": 3.1857633700574817,
+     "inv_sis_min": 0.0,
+     "inv_dec_min": 29.00584795321637,
+     "frac_parado": 0.9033515198752923,
+     "giro_sitio": 0.029618082618862042,
+     "escudo": 0.872564302416212,
+     "tick_p95_ms": 46.12,
+     "pista_lidar_min": 0.179
+    }
+   }
+  },
+  {
+   "tag": "mrc_V15a_M15_3",
+   "brazo": "V15a|M15",
+   "sentido": "regreso",
+   "valida_script": true,
+   "decision": false,
+   "M1": 4,
+   "M1_90": 4,
+   "contacto": false,
+   "centros_min": 0.4768920233679737,
+   "huella_min": 0.2365471458533328,
+   "exito_real": true,
+   "makespan": 40.9998999999998,
+   "robots": {
+    "1": {
+     "T": 27.5,
+     "T_restr": 27.5,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.0472035600737355,
+     "d_recta": 3.0569834314238604,
+     "inv_sis_min": 0.0,
+     "inv_dec_min": 6.5693430656933,
+     "frac_parado": 0.15636363636363637,
+     "giro_sitio": 0.06909090909090909,
+     "escudo": 0.29454545454545455,
+     "tick_p95_ms": 61.8125,
+     "pista_lidar_min": 0.537
+    },
+    "2": {
+     "T": 23.5,
+     "T_restr": 23.5,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.0927348517790512,
+     "d_recta": 3.0319948103517596,
+     "inv_sis_min": 0.0,
+     "inv_dec_min": 2.564102564102604,
+     "frac_parado": 0.10212765957446808,
+     "giro_sitio": 0.05531914893617021,
+     "escudo": 0.11914893617021277,
+     "tick_p95_ms": 54.285,
+     "pista_lidar_min": 0.557
+    },
+    "3": {
+     "T": 39.412999999999556,
+     "T_restr": 39.412999999999556,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.2214173411828764,
+     "d_recta": 3.1398790709197706,
+     "inv_sis_min": 0.0,
+     "inv_dec_min": 10.683488922239436,
+     "frac_parado": 0.26649746192893403,
+     "giro_sitio": 0.12436548223350254,
+     "escudo": 0.37817258883248733,
+     "tick_p95_ms": 63.44099999999998,
+     "pista_lidar_min": 0.459
+    },
+    "4": {
+     "T": 40.9998999999998,
+     "T_restr": 40.9998999999998,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.7138782549746976,
+     "d_recta": 3.1203088004234454,
+     "inv_sis_min": 2.9339925036491286,
+     "inv_dec_min": 16.136958770070205,
+     "frac_parado": 0.12926829268292683,
+     "giro_sitio": 0.08536585365853659,
+     "escudo": 0.09268292682926829,
+     "tick_p95_ms": 45.055,
+     "pista_lidar_min": 0.503
+    }
+   }
+  },
+  {
+   "tag": "mrc_V15a_M15_4",
+   "brazo": "V15a|M15",
+   "sentido": "ida",
+   "valida_script": true,
+   "decision": false,
+   "M1": 4,
+   "M1_90": 4,
+   "contacto": false,
+   "centros_min": 0.40687386079963406,
+   "huella_min": 0.14215521957709928,
+   "exito_real": true,
+   "makespan": 26.900000000000034,
+   "robots": {
+    "1": {
+     "T": 25.54160000000047,
+     "T_restr": 25.54160000000047,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.0098091865444203,
+     "d_recta": 3.1583970380558557,
+     "inv_sis_min": 0.0,
+     "inv_dec_min": 14.150109073757497,
+     "frac_parado": 0.16470588235294117,
+     "giro_sitio": 0.06666666666666667,
+     "escudo": 0.3333333333333333,
+     "tick_p95_ms": 67.9125,
+     "pista_lidar_min": 0.437
+    },
+    "2": {
+     "T": 26.399900000000343,
+     "T_restr": 26.399900000000343,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 0.9824848739988035,
+     "d_recta": 3.0798418092492996,
+     "inv_sis_min": 0.0,
+     "inv_dec_min": 20.532397461587323,
+     "frac_parado": 0.23484848484848486,
+     "giro_sitio": 0.0946969696969697,
+     "escudo": 0.3181818181818182,
+     "tick_p95_ms": 56.379999999999995,
+     "pista_lidar_min": 0.407
+    },
+    "3": {
+     "T": 25.113800000000083,
+     "T_restr": 25.113800000000083,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.03456166536724,
+     "d_recta": 2.9789653136617757,
+     "inv_sis_min": 0.0,
+     "inv_dec_min": 23.986471630000366,
+     "frac_parado": 0.1394422310756972,
+     "giro_sitio": 0.043824701195219126,
+     "escudo": 0.3545816733067729,
+     "tick_p95_ms": 61.220499999999994,
+     "pista_lidar_min": 0.544
+    },
+    "4": {
+     "T": 26.900000000000034,
+     "T_restr": 26.900000000000034,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.1918007495155702,
+     "d_recta": 3.062758973540033,
+     "inv_sis_min": 0.0,
+     "inv_dec_min": 11.194029850746263,
+     "frac_parado": 0.08178438661710037,
+     "giro_sitio": 0.04460966542750929,
+     "escudo": 0.08921933085501858,
+     "tick_p95_ms": 48.26899999999999,
+     "pista_lidar_min": 0.37
+    }
+   }
+  },
+  {
+   "tag": "mrc_V15a_M15_5",
+   "brazo": "V15a|M15",
+   "sentido": "regreso",
+   "valida_script": true,
+   "decision": false,
+   "M1": 4,
+   "M1_90": 4,
+   "contacto": false,
+   "centros_min": 0.4681496232883244,
+   "huella_min": 0.16809792673661653,
+   "exito_real": true,
+   "makespan": 46.409599999999955,
+   "robots": {
+    "1": {
+     "T": 39.385699999998906,
+     "T_restr": 39.385699999998906,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.0613928159800925,
+     "d_recta": 3.0883660825750567,
+     "inv_sis_min": 0.0,
+     "inv_dec_min": 16.800006109093754,
+     "frac_parado": 0.35368956743002544,
+     "giro_sitio": 0.09669211195928754,
+     "escudo": 0.49363867684478374,
+     "tick_p95_ms": 66.3385,
+     "pista_lidar_min": 0.513
+    },
+    "2": {
+     "T": 28.5,
+     "T_restr": 28.5,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.2880070589757346,
+     "d_recta": 3.2025182169661424,
+     "inv_sis_min": 0.0,
+     "inv_dec_min": 14.788732394366386,
+     "frac_parado": 0.12280701754385964,
+     "giro_sitio": 0.0912280701754386,
+     "escudo": 0.12280701754385964,
+     "tick_p95_ms": 54.8375,
+     "pista_lidar_min": 0.579
+    },
+    "3": {
+     "T": 46.409599999999955,
+     "T_restr": 46.409599999999955,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.7127377982109548,
+     "d_recta": 2.9969128682696136,
+     "inv_sis_min": 0.0,
+     "inv_dec_min": 19.434415326411592,
+     "frac_parado": 0.21982758620689655,
+     "giro_sitio": 0.08620689655172414,
+     "escudo": 0.15301724137931033,
+     "tick_p95_ms": 62.57599999999994,
+     "pista_lidar_min": 0.445
+    },
+    "4": {
+     "T": 43.200000000000045,
+     "T_restr": 43.200000000000045,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.4251047303318742,
+     "d_recta": 3.037025521789371,
+     "inv_sis_min": 9.74477958236661,
+     "inv_dec_min": 27.842227378190312,
+     "frac_parado": 0.26157407407407407,
+     "giro_sitio": 0.18055555555555555,
+     "escudo": 0.09490740740740741,
+     "tick_p95_ms": 47.678,
+     "pista_lidar_min": 0.455
+    }
+   }
+  },
+  {
+   "tag": "mrc_V15a_M15_6",
+   "brazo": "V15a|M15",
+   "sentido": "ida",
+   "valida_script": true,
+   "decision": false,
+   "M1": 4,
+   "M1_90": 4,
+   "contacto": false,
+   "centros_min": 0.39325215230180244,
+   "huella_min": 0.11904659217955624,
+   "exito_real": true,
+   "makespan": 43.5,
+   "robots": {
+    "1": {
+     "T": 19.69930000000022,
+     "T_restr": 19.69930000000022,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.0089199165095544,
+     "d_recta": 3.035892254346323,
+     "inv_sis_min": 3.061333823146767,
+     "inv_dec_min": 21.42933676202737,
+     "frac_parado": 0.08121827411167512,
+     "giro_sitio": 0.050761421319796954,
+     "escudo": 0.06598984771573604,
+     "tick_p95_ms": 67.14949999999996,
+     "pista_lidar_min": 0.534
+    },
+    "2": {
+     "T": 34.11970000000019,
+     "T_restr": 34.11970000000019,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.099590834772669,
+     "d_recta": 3.086669319833273,
+     "inv_sis_min": 0.0,
+     "inv_dec_min": 28.221930203639012,
+     "frac_parado": 0.25806451612903225,
+     "giro_sitio": 0.10850439882697947,
+     "escudo": 0.28152492668621704,
+     "tick_p95_ms": 54.3885,
+     "pista_lidar_min": 0.407
+    },
+    "3": {
+     "T": 43.5,
+     "T_restr": 43.5,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.4295644732087034,
+     "d_recta": 3.1510020707705033,
+     "inv_sis_min": 2.764976958525311,
+     "inv_dec_min": 19.35483870967718,
+     "frac_parado": 0.2689655172413793,
+     "giro_sitio": 0.12183908045977011,
+     "escudo": 0.10804597701149425,
+     "tick_p95_ms": 64.53,
+     "pista_lidar_min": 0.526
+    },
+    "4": {
+     "T": 37.10030000000006,
+     "T_restr": 37.10030000000006,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.272395824668276,
+     "d_recta": 3.0483639054417373,
+     "inv_sis_min": 3.243243243243243,
+     "inv_dec_min": 6.486486486486486,
+     "frac_parado": 0.21293800539083557,
+     "giro_sitio": 0.21024258760107817,
+     "escudo": 0.2371967654986523,
+     "tick_p95_ms": 47.59449999999998,
+     "pista_lidar_min": 0.409
+    }
+   }
+  },
+  {
+   "tag": "mrc_V15a_M15_7",
+   "brazo": "V15a|M15",
+   "sentido": "regreso",
+   "valida_script": true,
+   "decision": false,
+   "M1": 3,
+   "M1_90": 3,
+   "contacto": false,
+   "centros_min": 0.38583946619935083,
+   "huella_min": 0.1922115171751274,
+   "exito_real": false,
+   "makespan": null,
+   "robots": {
+    "1": {
+     "T": 46.152500000000146,
+     "T_restr": 46.152500000000146,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.9916294204108687,
+     "d_recta": 2.962371862207714,
+     "inv_sis_min": 0.0,
+     "inv_dec_min": 10.422909555202224,
+     "frac_parado": 0.1843817787418655,
+     "giro_sitio": 0.0824295010845987,
+     "escudo": 0.19088937093275488,
+     "tick_p95_ms": 69.68999999999998,
+     "pista_lidar_min": 0.254
+    },
+    "2": {
+     "T": null,
+     "T_restr": 90.0,
+     "llega": false,
+     "llega_90": false,
+     "recorrido_recta": null,
+     "d_recta": 2.9670235051310265,
+     "inv_sis_min": 1.675977653631285,
+     "inv_dec_min": 7.039106145251396,
+     "frac_parado": 0.751535455053043,
+     "giro_sitio": 0.4148520379676159,
+     "escudo": 0.27191513121161365,
+     "tick_p95_ms": 53.900000000000006,
+     "pista_lidar_min": 0.459
+    },
+    "3": {
+     "T": 41.800100000000384,
+     "T_restr": 41.800100000000384,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.1051279455294085,
+     "d_recta": 3.0656115230080934,
+     "inv_sis_min": 1.4388489208633157,
+     "inv_dec_min": 20.14388489208642,
+     "frac_parado": 0.45215311004784686,
+     "giro_sitio": 0.22488038277511962,
+     "escudo": 0.43779904306220097,
+     "tick_p95_ms": 62.26299999999999,
+     "pista_lidar_min": 0.415
+    },
+    "4": {
+     "T": 36.5,
+     "T_restr": 36.5,
+     "llega": true,
+     "llega_90": true,
+     "recorrido_recta": 1.2700943911920637,
+     "d_recta": 3.0870443939146712,
+     "inv_sis_min": 0.0,
+     "inv_dec_min": 13.186740732193764,
+     "frac_parado": 0.13150684931506848,
+     "giro_sitio": 0.12054794520547946,
+     "escudo": 0.0027397260273972603,
+     "tick_p95_ms": 52.805,
+     "pista_lidar_min": 0.51
+    }
+   }
+  }
+ ],
+ "sim_gui4": {
+  "V15a|M15": {
+   "n": 400,
+   "exito_real": 0.71,
+   "robots_llegan": 0.91875,
+   "contacto": 0.0025,
+   "T_restr": 35.0814375,
+   "T_llegada_med": 32.8,
+   "makespan_med": 41.3,
+   "recorrido_recta_med": 1.428999618949599,
+   "inv_dec_min": 11.990583478832995,
+   "inv_sis_min": 0.5152173193830505,
+   "frac_parado": 0.1939211821830446,
+   "giro_sitio": 0.06690140845070422,
+   "escudo": 0.18069135187507418
+  },
+  "ORCA_A|MN": {
+   "n": 400,
+   "exito_real": 0.4725,
+   "robots_llegan": 0.673125,
+   "contacto": 0.0,
+   "T_restr": 66.64581249999999,
+   "T_llegada_med": 56.6,
+   "makespan_med": 77.45,
+   "recorrido_recta_med": 1.4201494362542835,
+   "inv_dec_min": 16.78773377829054,
+   "inv_sis_min": 13.1820831702224,
+   "frac_parado": 0.4366126388825653,
+   "giro_sitio": 0.18522396257319118,
+   "escudo": 0.36932266172141964
+  },
+  "AVOCADO_A|MN": {
+   "n": 400,
+   "exito_real": 0.5375,
+   "robots_llegan": 0.755,
+   "contacto": 0.0,
+   "T_restr": 63.81418750000001,
+   "T_llegada_med": 55.849999999999994,
+   "makespan_med": 75.05,
+   "recorrido_recta_med": 1.6595262416546612,
+   "inv_dec_min": 16.474753941861696,
+   "inv_sis_min": 12.594579491559118,
+   "frac_parado": 0.32232085891219187,
+   "giro_sitio": 0.11263518152948244,
+   "escudo": 0.32115116617486966
+  },
+  "BBPSO_A|MN": {
+   "n": 400,
+   "exito_real": 0.5025,
+   "robots_llegan": 0.8325,
+   "contacto": 0.0,
+   "T_restr": 53.445562499999994,
+   "T_llegada_med": 48.3,
+   "makespan_med": 69.6,
+   "recorrido_recta_med": 1.7068861299264717,
+   "inv_dec_min": 33.364187808127774,
+   "inv_sis_min": 27.43452453064445,
+   "frac_parado": 0.2910185079524391,
+   "giro_sitio": 0.18365491651205937,
+   "escudo": 0.17669154518245542
+  },
+  "ORCA_0|M0": {
+   "n": 400,
+   "exito_real": 0.53,
+   "robots_llegan": 0.70875,
+   "contacto": 0.03,
+   "T_restr": 63.1473125,
+   "T_llegada_med": 52.2,
+   "makespan_med": 75.0,
+   "recorrido_recta_med": 1.7200173180856255,
+   "inv_dec_min": 25.49438675992409,
+   "inv_sis_min": 25.49438675992409,
+   "frac_parado": 0.3296261766566404,
+   "giro_sitio": 0.30033114940891614,
+   "escudo": 0.0
+  },
+  "AVOCADO_0|M0": {
+   "n": 400,
+   "exito_real": 0.54,
+   "robots_llegan": 0.73,
+   "contacto": 0.0225,
+   "T_restr": 66.30925,
+   "T_llegada_med": 58.25,
+   "makespan_med": 79.44999999999999,
+   "recorrido_recta_med": 1.9299877192504056,
+   "inv_dec_min": 28.38341675532688,
+   "inv_sis_min": 28.38341675532688,
+   "frac_parado": 0.29953828312766495,
+   "giro_sitio": 0.3708438859666212,
+   "escudo": 0.0
+  },
+  "BBPSO_0|M0": {
+   "n": 400,
+   "exito_real": 0.5975,
+   "robots_llegan": 0.835625,
+   "contacto": 0.0975,
+   "T_restr": 52.809000000000005,
+   "T_llegada_med": 44.7,
+   "makespan_med": 71.25,
+   "recorrido_recta_med": 2.1337977222277145,
+   "inv_dec_min": 43.96805087025303,
+   "inv_sis_min": 43.96805087025303,
+   "frac_parado": 0.1360469056565397,
+   "giro_sitio": 0.18844373624705973,
+   "escudo": 0.0
+  },
+  "V15a|MN": {
+   "n": 400,
+   "exito_real": 0.68,
+   "robots_llegan": 0.898125,
+   "contacto": 0.0,
+   "T_restr": 39.202937500000004,
+   "T_llegada_med": 35.6,
+   "makespan_med": 44.95,
+   "recorrido_recta_med": 1.4542412779301583,
+   "inv_dec_min": 11.509909063557926,
+   "inv_sis_min": 0.49936469023896796,
+   "frac_parado": 0.2514306619228794,
+   "giro_sitio": 0.071875,
+   "escudo": 0.26676244780746844
+  }
+ }
+}
